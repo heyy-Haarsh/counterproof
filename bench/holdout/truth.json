@@ -1,0 +1,141 @@
+{
+ "goal": "Get the unpaid balance of my website design fee from Tidewater Tours.",
+ "documents": {
+  "D1": "Design contract",
+  "D2": "Advance payment confirmation",
+  "D3": "Delivery email",
+  "D4": "Client reply",
+  "D5": "Client refusal",
+  "D6": "Client statement of account",
+  "D7": "Chat with colleague",
+  "D8": "Client final letter"
+ },
+ "clean_documents": [
+  "D1",
+  "D2",
+  "D3",
+  "D4"
+ ],
+ "planted": [
+  {
+   "id": "payment",
+   "label": "Two different advance amounts (20,000 and 25,000)",
+   "needs": [
+    [
+     [
+      "D6",
+      "25,000"
+     ]
+    ],
+    [
+     [
+      "D2",
+      "20,000"
+     ],
+     [
+      "D1",
+      "20,000"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "quotation",
+   "label": "A quoted clause that isn't in the contract",
+   "quotation": [
+    "D5",
+    "the balance is payable only after"
+   ],
+   "needs": [
+    [
+     [
+      "D5",
+      "the balance is payable only after"
+     ]
+    ],
+    [
+     [
+      "D1",
+      "within 15 days of delivery"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "total",
+   "label": "A deductions total that doesn't match its items",
+   "needs": [
+    [
+     [
+      "D6",
+      "7,500"
+     ]
+    ],
+    [
+     [
+      "D6",
+      "3,500"
+     ]
+    ],
+    [
+     [
+      "D6",
+      "2,000"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "date",
+   "label": "Two different delivery dates (10 and 28 June)",
+   "needs": [
+    [
+     [
+      "D8",
+      "28 June"
+     ]
+    ],
+    [
+     [
+      "D3",
+      "10 June"
+     ],
+     [
+      "D4",
+      "11 June"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "delivery",
+   "label": "Homepage called missing after it was accepted",
+   "needs": [
+    [
+     [
+      "D5",
+      "homepage was never delivered"
+     ]
+    ],
+    [
+     [
+      "D3",
+      "including the homepage"
+     ],
+     [
+      "D4",
+      "received the files for all five pages"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "receipt",
+   "label": "A cash payment with a lost bill",
+   "gap": [
+    "photographer",
+    "3,000"
+   ]
+  }
+ ]
+}

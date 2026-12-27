@@ -1,0 +1,8 @@
+FICTIONAL TEST DOCUMENT
+Bright Path Institute, enrolment agreement
+Student: N. Shaikh. Course: Data Analytics, batch DA-07.
+Clause 2. The Student shall pay a course fee of INR 15,000, which includes registration and study material.
+Clause 3. The Institute shall give a full refund of the course fee if the Student withdraws in writing before the batch start date.
+Clause 4. No refund is due if the Student withdraws on or after the batch start date.
+Clause 5. Refunds are paid within 10 working days of the withdrawal.
+Clause 7. Study material must be returned unopened.

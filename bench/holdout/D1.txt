@@ -1,0 +1,7 @@
+FICTIONAL TEST DOCUMENT
+Website design contract
+Designer: M. Joshi. Client: Tidewater Tours.
+Clause 1. The Designer shall design a five-page website for a fee of INR 40,000.
+Clause 2. The Client shall pay INR 20,000 on signing and INR 20,000 within 15 days of delivery of the files.
+Clause 4. The fee includes two rounds of changes.
+Clause 5. The Client may deduct only costs that the Designer has agreed to in writing.

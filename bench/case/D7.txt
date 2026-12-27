@@ -1,0 +1,8 @@
+FICTIONAL TEST DOCUMENT
+Bright Path Institute, invoice 0731
+Date: 4 August 2026
+Student: N. Shaikh
+Tuition: INR 11,000
+Registration: INR 1,500
+Study material: INR 2,500
+Total: INR 17,500

@@ -1,0 +1,139 @@
+"""Exact-evidence helpers: locate quotes and compare numbers. No model involved."""
+import difflib
+import re
+from decimal import Decimal
+
+_SWAP = {"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-", "\u00a0": " "}
+
+
+def _normalise(text: str) -> tuple[str, list[int]]:
+    """Lowercase, straighten quotes and collapse whitespace, keeping original offsets."""
+    out, index = [], []
+    for i, ch in enumerate(text):
+        ch = _SWAP.get(ch, ch)
+        if ch.isspace():
+            if not out or out[-1] == " ":
+                continue
+            ch = " "
+        for low in ch.lower():
+            out.append(low)
+            index.append(i)
+    return "".join(out), index
+
+
+def find_quote(text: str, quote: str) -> dict | None:
+    """Return the span and line numbers of `quote` in `text`, or None if it isn't there."""
+    hay, index = _normalise(text)
+    needle = _normalise(quote)[0].strip()
+    if not needle:
+        return None
+    at = hay.find(needle)
+    if at < 0:
+        return None
+    start, end = index[at], index[at + len(needle) - 1] + 1
+    return {"start": start, "end": end, "line_start": text.count("\n", 0, start) + 1,
+            "line_end": text.count("\n", 0, end) + 1}
+
+
+def closest_line(text: str, quote: str) -> str | None:
+    """The line most like a quote that failed to match, to help an agent correct it."""
+    lines = {_normalise(line)[0]: line for line in text.split("\n") if line.strip()}
+    near = difflib.get_close_matches(_normalise(quote)[0], lines, n=1, cutoff=0.4)
+    return lines[near[0]] if near else None
+
+
+_UNITS = dict(zip("two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                  "sixteen seventeen eighteen nineteen".split(), range(2, 20)))
+_TENS = dict(zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10)))
+_NUM = re.compile(r"(\d[\d,]*(?:\.\d+)?)(?:\s?(k|lakhs?|crores?)\b)?", re.I)
+# Codes such as D6, F12 or DA-07 are names, not quantities. Currency codes stay, as in INR500.
+_CODE = re.compile(r"\b(?!(?:INR|RS|USD|EUR|GBP)\d)[A-Z]{1,4}-?\d{1,4}\b(?![,.]\d)")
+_WORD = re.compile(r"\b(?:(%s)(?:[- ](one|%s))?|(%s))\b" % (
+    "|".join(_TENS), "|".join(list(_UNITS)[:8]), "|".join(_UNITS)), re.I)
+_SCALE = {"k": 1_000, "l": 100_000, "c": 10_000_000}
+
+
+def numbers(text: str) -> set[Decimal]:
+    """Every number a sentence states, as digits or as common English words.
+
+    A bare "one" is skipped because it is usually a pronoun.
+    """
+    found, text = set(), _CODE.sub(" ", text)
+    for raw, scale in _NUM.findall(text):
+        value = Decimal(raw.replace(",", ""))
+        if scale:
+            value *= _SCALE[scale[0].lower()]
+        found.add(value.normalize())
+    for tens, unit, small in _WORD.findall(text):
+        if tens:
+            extra = 1 if unit.lower() == "one" else _UNITS.get(unit.lower(), 0)
+            found.add(Decimal(_TENS[tens.lower()] + extra).normalize())
+        else:
+            found.add(Decimal(_UNITS[small.lower()]).normalize())
+    return found
+
+
+_MONEY = re.compile(r"(?:INR|Rs\.?|USD|EUR|GBP|[₹$€£])\s?(\d[\d,]*(?:\.\d+)?)", re.I)
+
+
+def wrong_totals(text: str) -> list[dict]:
+    """Totals that differ from the sum of the money lines directly above them."""
+    found, items = [], []
+    for line in text.split("\n"):
+        money = _MONEY.findall(line)
+        if len(money) != 1:
+            items = []
+            continue
+        value = Decimal(money[0].replace(",", ""))
+        if re.search(r"\btotal\b", line, re.I):
+            if len(items) >= 2 and sum(items) != value:
+                found.append({"line": line.strip(), "total": value, "items": len(items), "sum": sum(items)})
+            items = []
+        else:
+            items.append(value)
+    return found
+
+
+def quoted_words(text: str) -> list[str]:
+    """Passages of three or more words inside double quotation marks."""
+    return [q for q in re.findall(r'["\u201c]([^"\u201c\u201d]+)["\u201d]', text) if len(q.split()) >= 3]
+
+
+_PROOF = re.compile(r"\b(receipt|bill|invoice|proof|voucher|photo|warranty|slip)s?\b", re.I)
+_ABSENT = re.compile(r"\b(lost|lose|misplaced|missing|no(?!\.)|not|never|without|don't|didn't|can't|cannot|haven't)\b", re.I)
+
+
+def missing_proof(text: str) -> list[str]:
+    """Places where someone mentions proof and its absence within the same or the next line."""
+    lines = [re.sub(r"^\[[^\]]*\]\s*", "", _normalise(l)[0]).strip() for l in text.split("\n")]
+    raw, found = text.split("\n"), []
+    for i, line in enumerate(lines):
+        window = " ".join(lines[i:i + 2])
+        if _PROOF.search(line) and _ABSENT.search(window):
+            found.append(" / ".join(l.strip() for l in raw[max(0, i - 1):i + 2] if l.strip()))
+    return found
+
+
+def reference_numbers(text: str) -> set[Decimal]:
+    """Numbers used as labels, such as "clause 9", "receipt no. 118" or "flat 12"."""
+    found = re.findall(r"\b(?:clause|section|article|invoice|receipt|order|flat|item|page|ref)s?"
+                       r"(?:\s+(?:no\.?|number|#))?\s+#?(\d+)\b", text, re.I)
+    return {Decimal(n).normalize() for n in found}
+
+
+def date_numbers(iso: str) -> set[Decimal]:
+    return {Decimal(p).normalize() for p in iso.split("-")}
+
+
+_MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+
+
+def date_in_text(iso: str, text: str) -> bool:
+    """True when the day and month of an ISO date both appear in the text."""
+    _, month, day = (int(p) for p in iso.split("-"))
+    nums = numbers(text)
+    named = re.search(r"\b" + _MONTHS[month - 1] + r"[a-z]*\b", text, re.I)
+    if not named:  # numeric date such as 30/09/2026 or 2026-09-30
+        return any({month, day} <= {int(a), int(b), int(c)} for a, b, c in
+                   re.findall(r"\b(\d{1,4})[/.-](\d{1,2})[/.-](\d{1,4})\b", text))
+    return Decimal(day).normalize() in nums or bool(re.search(rf"\b0?{day}(st|nd|rd|th)\b", text, re.I))

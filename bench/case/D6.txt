@@ -1,0 +1,9 @@
+FICTIONAL TEST DOCUMENT
+From: Bright Path Institute, Accounts
+To: N. Shaikh
+Date: 5 September 2026
+Subject: Your refund request
+
+Our records show a payment of INR 12,000 for batch DA-07.
+Clause 3 of your agreement states "no refund is payable once a seat has been reserved".
+We are therefore unable to process a refund.

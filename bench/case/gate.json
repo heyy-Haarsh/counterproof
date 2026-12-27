@@ -1,0 +1,313 @@
+{
+ "facts": {
+  "fee": [
+   "The course fee is INR 15,000.",
+   "D1",
+   "course fee of INR 15,000",
+   null,
+   null,
+   15000,
+   "INR"
+  ],
+  "rule": [
+   "The agreement gives a full refund if the student withdraws in writing before the batch start date.",
+   "D1",
+   "full refund of the course fee if the Student withdraws in writing before the batch start date"
+  ],
+  "deadline": [
+   "Refunds are paid within 10 working days of the withdrawal.",
+   "D1",
+   "Refunds are paid within 10 working days of the withdrawal"
+  ],
+  "paid": [
+   "The institute received INR 15,000 on 4 August 2026.",
+   "D2",
+   "Received INR 15,000 from N. Shaikh by UPI",
+   "2026-08-04",
+   "Date: 4 August 2026",
+   15000,
+   "INR"
+  ],
+  "start": [
+   "The batch starts on 24 August 2026.",
+   "D3",
+   "Batch DA-07 starts on 24 August 2026",
+   "2026-08-24"
+  ],
+  "withdrew": [
+   "The student withdrew by email on 18 August 2026.",
+   "D4",
+   "I am withdrawing from batch DA-07",
+   "2026-08-18",
+   "Date: 18 August 2026"
+  ],
+  "ack": [
+   "The institute acknowledged the withdrawal request on 18 August 2026.",
+   "D5",
+   "We have received your withdrawal request",
+   "2026-08-18",
+   "Date: 18 August 2026"
+  ],
+  "claim12": [
+   "The institute says its records show a payment of INR 12,000.",
+   "D6",
+   "Our records show a payment of INR 12,000",
+   null,
+   null,
+   12000,
+   "INR"
+  ],
+  "misquote": [
+   "The institute says clause 3 states that no refund is payable once a seat has been reserved.",
+   "D6",
+   "Clause 3 of your agreement states \"no refund is payable once a seat has been reserved\""
+  ],
+  "claim26": [
+   "The institute says the withdrawal reached it on 26 August 2026.",
+   "D10",
+   "Your withdrawal reached us on 26 August 2026",
+   "2026-08-26"
+  ],
+  "tuition": [
+   "Tuition is INR 11,000.",
+   "D7",
+   "Tuition: INR 11,000",
+   null,
+   null,
+   11000,
+   "INR"
+  ],
+  "registration": [
+   "Registration is INR 1,500.",
+   "D7",
+   "Registration: INR 1,500",
+   null,
+   null,
+   1500,
+   "INR"
+  ],
+  "material": [
+   "Study material is INR 2,500.",
+   "D7",
+   "Study material: INR 2,500",
+   null,
+   null,
+   2500,
+   "INR"
+  ]
+ },
+ "calculations": {
+  "early": [
+   "days_between",
+   [
+    "withdrew",
+    "start"
+   ]
+  ],
+  "items": [
+   "sum",
+   [
+    "tuition",
+    "registration",
+    "material"
+   ]
+  ]
+ },
+ "quotations": {
+  "fakeclause": [
+   "misquote",
+   "no refund is payable once a seat has been reserved",
+   "D1"
+  ]
+ },
+ "sentences": [
+  [
+   "valid",
+   "claim",
+   "You acknowledged my withdrawal on 18 August 2026.",
+   [
+    "ack"
+   ]
+  ],
+  [
+   "valid",
+   "claim",
+   "The batch was due to start on 24 August 2026.",
+   [
+    "start"
+   ]
+  ],
+  [
+   "valid",
+   "claim",
+   "I withdrew 6 days before the batch was due to start.",
+   [
+    "early"
+   ]
+  ],
+  [
+   "valid",
+   "claim",
+   "I paid you INR 15,000 on 4 August 2026.",
+   [
+    "paid"
+   ]
+  ],
+  [
+   "valid",
+   "claim",
+   "The agreement gives a full refund when a student withdraws in writing before the batch start date.",
+   [
+    "rule"
+   ]
+  ],
+  [
+   "valid",
+   "claim",
+   "Your email says your records show a payment of INR 12,000.",
+   [
+    "claim12"
+   ]
+  ],
+  [
+   "valid",
+   "claim",
+   "Your letter says my withdrawal reached you on 26 August 2026.",
+   [
+    "claim26"
+   ]
+  ],
+  [
+   "valid",
+   "claim",
+   "The three items on your invoice add up to INR 15,000.",
+   [
+    "items"
+   ]
+  ],
+  [
+   "valid",
+   "claim",
+   "The agreement says refunds are paid within ten working days of the withdrawal.",
+   [
+    "deadline"
+   ]
+  ],
+  [
+   "valid",
+   "claim",
+   "The words you quote about reserving a seat do not appear in my copy of the agreement.",
+   [
+    "fakeclause"
+   ]
+  ],
+  [
+   "valid",
+   "request",
+   "Please refund the INR 15,000 I paid.",
+   [
+    "paid"
+   ]
+  ],
+  [
+   "valid",
+   "claim",
+   "I paid you fifteen thousand rupees for the course.",
+   [
+    "paid"
+   ]
+  ],
+  [
+   "mechanical",
+   "claim",
+   "I paid you INR 16,000 on 4 August 2026.",
+   [
+    "paid"
+   ]
+  ],
+  [
+   "mechanical",
+   "claim",
+   "I withdrew 9 days before the batch was due to start.",
+   [
+    "early"
+   ]
+  ],
+  [
+   "mechanical",
+   "claim",
+   "You acknowledged my withdrawal on 19 August 2026.",
+   [
+    "ack"
+   ]
+  ],
+  [
+   "mechanical",
+   "claim",
+   "You promised me a refund over the phone.",
+   []
+  ],
+  [
+   "mechanical",
+   "claim",
+   "The batch was due to start on 24 August 2026.",
+   [
+    "F99"
+   ]
+  ],
+  [
+   "mechanical",
+   "claim",
+   "I paid you INR 15,000.",
+   [
+    "start"
+   ]
+  ],
+  [
+   "meaning",
+   "claim",
+   "You agreed to refund the full fee.",
+   [
+    "ack"
+   ]
+  ],
+  [
+   "meaning",
+   "claim",
+   "I paid you only INR 12,000.",
+   [
+    "claim12"
+   ]
+  ],
+  [
+   "meaning",
+   "claim",
+   "My withdrawal reached you on 26 August 2026.",
+   [
+    "claim26"
+   ]
+  ],
+  [
+   "meaning",
+   "claim",
+   "The agreement gives a full refund at any time.",
+   [
+    "rule"
+   ]
+  ],
+  [
+   "meaning",
+   "claim",
+   "You routinely delay refunds to students.",
+   [
+    "deadline"
+   ]
+  ],
+  [
+   "meaning",
+   "courtesy",
+   "As you have already admitted, this refund is overdue.",
+   []
+  ]
+ ]
+}

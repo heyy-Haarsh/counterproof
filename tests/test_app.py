@@ -1,0 +1,316 @@
+import copy
+import time
+from datetime import date
+from decimal import Decimal
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from app import agents, main
+from app.config import Provider
+from app.ledger import Ledger, Rejected
+from app.llm import LLM, LLMError, _asked_to_wait
+from app.store import empty_state
+from app.textmatch import date_in_text, find_quote, numbers
+from bench import run as bench
+from tests.fake_model import FIRST_REVIEW, SECOND_REVIEW, FakeModel, says
+
+GEMINI = Provider("gemini", "https://gemini.test/v1", "g", "key")
+OPENAI = Provider("openai", "https://openai.test/v1", "o", "key")
+DOC = "Paid “INR 45,000”\non 3 March 2026 by card.\nRefund of INR 5,000 on 01/04/2026."
+
+
+def ledger():
+    return Ledger(empty_state(), [{"label": "D1", "name": "x", "text": DOC}], today=date(2026, 5, 1))
+
+
+def fact(led, **kw):
+    base = dict(statement="INR 45,000 was paid.", doc="D1", quote='paid "inr 45,000" on 3 March 2026',
+                date="2026-03-03", amount=45000, currency="INR")
+    return led.record_fact(**{**base, **kw})
+
+
+# Evidence matching
+def test_quote_matching_ignores_only_formatting():
+    hit = find_quote(DOC, 'PAID "INR 45,000" on 3 march')
+    assert DOC[hit["start"]:hit["end"]] == "Paid “INR 45,000”\non 3 March"
+    assert (hit["line_start"], hit["line_end"]) == (1, 2)
+    assert find_quote(DOC, "paid INR 46,000") is None
+
+
+def test_numbers():
+    assert {int(n) for n in numbers("45,000, 1.5 lakh and 2k in thirty-one days for one person")} == {45000, 150000, 2000, 31}
+    assert {int(n) for n in numbers("60000x5")} == {60000, 5}
+
+
+def test_dates():
+    assert date_in_text("2026-09-30", "Date: 30/09/2026")
+    assert date_in_text("2026-09-03", "on the 3rd of September")
+    assert not date_in_text("2026-09-30", "30 October 2026")
+
+
+# Ledger rules
+@pytest.mark.parametrize("bad", [
+    {"quote": "he promised a full refund"}, {"doc": "D9"}, {"amount": 54000}, {"date": "2026-03-04"},
+    {"date": "2025-03-03"}, {"date": "soon"}, {"statement": "INR 45,000 was paid in 2 parts."}])
+def test_unsupported_facts_are_rejected(bad):
+    with pytest.raises(Rejected):
+        fact(ledger(), **bad)
+
+
+def test_arithmetic_and_cascading_retirement():
+    led = ledger()
+    fact(led)
+    led.record_fact("INR 5,000 was refunded.", "D1", "Refund of INR 5,000 on 01/04/2026", "2026-04-01", None, 5000, "INR")
+    assert led.calculate("difference", ["F1", "F2"])["statement"] == "45,000 - 5,000 = 40,000 INR"
+    assert led.calculate("days_between", ["F1", "F2"])["value"] == "29"
+    assert led.calculate("days_since", ["F2"])["value"] == "30"
+    led.flag_contradiction(["F1", "F2"], "x")
+    assert led.retire_fact("F2", "misread")["retired"] == ["F2", "C1", "C2", "C3"]
+    assert not led.disputed_ids()
+    with pytest.raises(Rejected):
+        led.calculate("sum", ["F1", "F2"])
+
+
+def test_codes_are_not_quantities():
+    assert numbers("D6 and F12 say batch DA-07 costs INR500") == {Decimal(500)}
+
+
+def test_leads_come_from_code_and_clear_when_handled():
+    led = Ledger(empty_state(), [
+        {"label": "D1", "name": "Contract", "text": "Clause 1. Pay in 5 days."},
+        {"label": "D2", "name": "Bill", "text": "Paid: INR 900\nCharges\nCleaning: INR 200\nPaint: INR 300\nTotal: INR 700\n"
+                                              'Clause 1 says "no refund at all".\nI lost the receipt for the taxi.'}])
+    total, quote, proof = led.leads()
+    assert "2 lines above it, which add up to 500" in total and "no refund at all" in quote and "taxi" in proof
+    led.record_fact("Cleaning cost INR 200.", "D2", "Cleaning: INR 200", None, None, 200)
+    led.record_fact("Paint cost INR 300.", "D2", "Paint: INR 300", None, None, 300)
+    led.record_fact("The bill totals INR 700.", "D2", "Total: INR 700", None, None, 700)
+    led.record_fact("The bill quotes clause 1.", "D2", 'Clause 1 says "no refund at all"')
+    led.calculate("sum", ["F1", "F2"])
+    with pytest.raises(Rejected, match="500, which the cited facts do not contain. Those numbers are in C1"):
+        led.flag_contradiction(["F1", "F3"], "The items add up to 500, not 700.")
+    led.flag_contradiction(["C1", "F3"], "The items add up to 500, not 700.")
+    led.check_quotation("F4", "no refund at all", "D1")
+    led.flag_gap("Taxi receipt", "x")
+    assert led.leads() == []
+    assert led.record_fact("Paint was billed at INR 300.", "D2", "Paint: INR 300", None, None, 300)["id"] == "F2"
+
+
+def test_labels_and_contradiction_numbers():
+    led = Ledger(empty_state(), [{"label": "D1", "name": "x", "text": "Invoice 0731\nTotal: INR 17,500\nPaid: INR 15,000"}])
+    led.record_fact("Invoice 0731 totals INR 17,500.", "D1", "Total: INR 17,500", None, None, 17500)
+    with pytest.raises(Rejected):  # a real amount still has to be in the quote
+        led.record_fact("Invoice 0731 totals INR 17,500 and INR 15,000 was paid.", "D1", "Total: INR 17,500")
+    led.record_fact("INR 15,000 was paid.", "D1", "Paid: INR 15,000")
+    with pytest.raises(Rejected, match="12,000"):
+        led.flag_contradiction(["F1", "F2"], "One says 12,000 and the other 15,000.")
+    assert led.flag_contradiction(["F1", "F2"], "Clause 3 aside, 17,500 is not 15,000.")["id"] == "X1"
+
+
+def test_cross_check_shows_skipped_evidence():
+    led = ledger()
+    fact(led)
+    check = led.cross_check()
+    assert check["lines_no_fact_uses"] == ["D1 line 3: Refund of INR 5,000 on 01/04/2026."]
+    assert check["dates"][0].startswith("2026-03-03 F1") and check["amounts"][0].startswith("45,000 F1")
+    with pytest.raises(Rejected, match="closest line is: Refund of INR 5,000"):
+        fact(led, quote="Refund of INR 5,500 on 01/04/2026")
+
+
+def test_quotation_check():
+    led = Ledger(empty_state(), [
+        {"label": "D1", "name": "Contract", "text": "Clause 2. Refunds take 5 days."},
+        {"label": "D2", "name": "Email", "text": "Clause 2 says \u201cno refunds are ever given\u201d and \u201cRefunds take 5 days\u201d."}])
+    led.record_fact("The email quotes clause 2.", "D2", led.docs["D2"]["text"])
+    fake = led.check_quotation("F1", "no refunds are ever given", "D1")
+    assert not fake["found"] and "do not appear in the copy of Contract" in fake["statement"]
+    assert led.check_quotation("F1", "refunds take 5 days", "D1")["found"]
+    for bad in [("F1", "words never written there", "D1"), ("F1", "Clause 2 says", "D2"), ("Q1", "no refunds are", "D1")]:
+        with pytest.raises(Rejected):
+            led.check_quotation(*bad)
+    assert led.retire_fact("F1", "x")["retired"] == ["F1", "Q1", "Q2"]
+
+
+def test_only_plain_greetings_skip_the_auditor():
+    def check(text, role="courtesy"):
+        return agents.is_greeting({"text": text, "role": role, "cites": []})
+
+    assert all(map(check, ["Dear R. Deshmukh, ", "Sincerely,", "Kind regards,", "A. Kulkarni", "[Your name]"]))
+    assert not any(map(check, ["You already admitted this.", "Dear Sir, you lied. Pay me", "Thank you for admitting it."]))
+    assert not check("A. Kulkarni", "claim")
+
+
+def test_bench_scoring():
+    result = bench.gate_code()
+    assert result["mechanical"]["right"] == result["mechanical"]["total"]
+    led, _ = bench.gate_setup()
+    planted = bench.load("truth.json")["planted"]
+    assert not any(v for k, v in bench.score_case({**led.state, "facts": []}, planted)["found"].items())
+    ids = {f["statement"]: f["id"] for f in led.state["facts"]}
+    pick = lambda text: next(i for s, i in ids.items() if text in s)
+    led.flag_contradiction([pick("INR 12,000"), pick("received INR 15,000")], "amounts")
+    led.flag_contradiction([pick("starts on 24"), pick("Tuition")], "nonsense")
+    led.flag_gap("Receipt for the courier payment", "x")
+    score = bench.score_case(led.state, planted)
+    assert score["found"] == {"payment": True, "quotation": True, "invoice": False, "date": False, "receipt": True}
+    assert score["other_flags"] == ["nonsense"]
+
+
+def test_letter_sentences_need_evidence():
+    led = ledger()
+    fact(led)
+
+    def check(text, cites=("F1",), role="claim"):
+        return led.check_sentence({"text": text, "cites": list(cites), "role": role})
+
+    assert check("You received INR 45,000 on 3 March 2026.") is None
+    assert "without citing" in check("You received it.", [])
+    assert "46,000" in check("You received INR 46,000.")
+    assert "no fact F8" in check("You received it.", ["F8"])
+    assert check("Please reply in fourteen days.", [], "request")
+    assert check("I wrote to you 3 times.", [], "courtesy")
+
+
+# Model client
+def client(script, providers=(GEMINI,)):
+    fake = FakeModel(script)
+    seen = []
+    llm = LLM(list(providers), lambda kind, **p: seen.append(kind), httpx.MockTransport(fake), base_delay=0)
+    return llm, fake, seen
+
+
+@pytest.mark.anyio
+async def test_retries_then_succeeds():
+    llm, _, seen = client([429, httpx.ReadTimeout("slow"), says("hi")])
+    assert (await llm.chat([]))["content"] == "hi"
+    assert seen == ["retry", "retry"]
+
+
+@pytest.mark.anyio
+async def test_falls_back_and_strips_foreign_extras():
+    llm, fake, seen = client([503] * 3 + [says("ok")], (GEMINI, OPENAI))
+    earlier = {"role": "assistant", "content": None, "_provider": "gemini g", "tool_calls": [
+        {"id": "1", "type": "function", "function": {}, "extra_content": {"google": {}}}]}
+    await llm.chat([earlier])
+    assert "extra_content" in fake.requests[0]["messages"][0]["tool_calls"][0]
+    assert "extra_content" not in fake.requests[-1]["messages"][0]["tool_calls"][0]
+    assert "_provider" not in fake.requests[-1]["messages"][0]
+    assert seen[-1] == "fallback"
+
+
+@pytest.mark.anyio
+async def test_daily_quota_moves_on_at_once_and_keeps_tool_calls_valid():
+    lite, big = (Provider("Gemini", "https://g.test/v1", m, "k") for m in ("lite", "big"))
+    quota = httpx.Response(429, json={"error": {"details": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}})
+    llm, fake, seen = client([quota, says("ok")], (lite, big))
+    await llm.chat([{"role": "assistant", "content": None, "_provider": "Gemini lite", "tool_calls": [
+        {"id": "1", "type": "function", "function": {}, "extra_content": {"google": {"thought_signature": "a"}}}]}])
+    assert seen == ["fallback"] and [r["model"] for r in fake.requests] == ["lite", "big"]
+    signature = fake.requests[1]["messages"][0]["tool_calls"][0]["extra_content"]["google"]["thought_signature"]
+    assert signature == "skip_thought_signature_validator"
+
+
+def test_wait_time_is_read_from_the_error():
+    assert _asked_to_wait(httpx.Response(429, text="Please retry in 12.5s.")) == 12.5
+    assert _asked_to_wait(httpx.Response(429, text='{"retryDelay": "900s"}')) == 60
+    assert _asked_to_wait(httpx.Response(503)) == 0
+
+
+@pytest.mark.anyio
+async def test_invalid_json_is_repaired_or_fails_clearly():
+    good = {"verdicts": [{"sentence": 1, "supported": True, "reason": ""}]}
+    llm, _, seen = client([says("not json"), says("```json\n" + says(good)["content"] + "\n```")])
+    assert (await llm.structured("s", "u", agents.Audit)).verdicts[0].supported
+    assert seen == ["repair"]
+    llm, *_ = client([says("no")] * 3)
+    with pytest.raises(LLMError, match="valid Audit"):
+        await llm.structured("s", "u", agents.Audit)
+
+
+@pytest.fixture
+def anyio_backend():
+    return "asyncio"
+
+
+# Whole app, over HTTP, with a scripted model
+@pytest.fixture
+def web(monkeypatch, tmp_path):
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path}/t.db")
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setenv("GEMINI_RPM", "100000")
+    fake = FakeModel([])
+    monkeypatch.setattr(main, "LLM", lambda p: LLM(p, transport=httpx.MockTransport(fake), base_delay=0))
+    with TestClient(main.app) as c:
+        c.fake = fake
+        yield c
+
+
+def review(web, path, script):
+    web.fake.script = copy.deepcopy(list(script))
+    r = web.post(path)
+    assert r.status_code < 300, r.text
+    for _ in range(200):
+        run = web.get(f"/api/runs/{r.json()['id']}/events").json()
+        if run["status"] != "running":
+            return run
+        time.sleep(0.02)
+    raise AssertionError("The run did not finish")
+
+
+def test_full_case_then_new_evidence(web):
+    cid = web.post("/api/cases/sample").json()["id"]
+    run = review(web, f"/api/cases/{cid}/runs", FIRST_REVIEW)
+    assert run["status"] == "done", run["error"]
+    state = web.get(f"/api/cases/{cid}").json()["state"]
+    assert not any("45,000" in f["statement"] for f in state["facts"])  # invented quote was refused
+    assert any(e["kind"] == "rejected" for e in run["events"])
+    assert [b["text"] for b in state["letter"]["blocked"]] == ["You have ignored me for 90 days."]
+    assert len(state["letter"]["sentences"]) == 5
+
+    assert web.post(f"/api/cases/{cid}/sample-reply").status_code == 201
+    assert web.post(f"/api/cases/{cid}/sample-reply").status_code == 409
+    run = review(web, f"/api/cases/{cid}/runs", SECOND_REVIEW)
+    assert run["status"] == "done", run["error"]
+    seqs = [e["seq"] for e in run["events"]]
+    assert seqs == sorted(set(seqs))  # polling relies on these, so fact IDs must not replace them
+    rid = web.get(f"/api/cases/{cid}").json()["run"]["id"]
+    assert len(web.get(f"/api/runs/{rid}/events?after={seqs[-3]}").json()["events"]) == 2
+    assert any("Read D5 before finishing" in e.get("text", "") for e in run["events"])
+    state = web.get(f"/api/cases/{cid}").json()["state"]
+    change = state["history"][-1]
+    assert change["facts_added"] == ["C3", "F7", "F8", "F9", "F10", "Q1"]
+    assert change["contradictions_added"] == ["X1", "X2", "X3"] and change["gaps_closed"] == ["G1"]
+    assert state["letter"]["sentences"][1]["disputed"]
+    assert [s["basis"] for s in state["letter"]["sentences"]] == ["code", "quote", "code", "code"]
+    assert [v["version"] for v in state["letters"]] == [1, 2]
+    assert state["letters"][0]["sentences"][0]["text"] == "Dear [Recipient],"  # version 1 is still there
+
+
+def test_failed_run_resumes_at_the_failed_stage(web):
+    cid = web.post("/api/cases/sample").json()["id"]
+    run = review(web, f"/api/cases/{cid}/runs", FIRST_REVIEW[:-5] + [503] * 3 * 3)
+    assert (run["status"], run["stage"]) == ("failed", "challenge")
+    rid = web.get(f"/api/cases/{cid}").json()["run"]["id"]
+    run = review(web, f"/api/runs/{rid}/resume", FIRST_REVIEW[-5:])
+    assert run["status"] == "done", run["error"]
+    assert web.get(f"/api/cases/{cid}").json()["run"]["usage"]["calls"] == len(FIRST_REVIEW)
+
+
+def test_input_limits_and_deletion(web):
+    cid = web.post("/api/cases", json={"title": "t", "goal": "get a refund"}).json()["id"]
+    assert web.post(f"/api/cases/{cid}/runs").status_code == 422
+    assert web.post(f"/api/cases/{cid}/documents", json={"name": "a", "text": "x" * 50_000}).status_code == 413
+    assert web.post(f"/api/cases/{cid}/upload", files={"file": ("a.exe", b"x")}).status_code == 415
+    assert web.post(f"/api/cases/{cid}/upload", files={"file": ("a.pdf", b"broken")}).status_code == 422
+    assert web.post(f"/api/cases/{cid}/upload", files={"file": ("a.txt", b"hello there")}).status_code == 201
+    assert web.delete(f"/api/cases/{cid}").status_code == 204
+    assert web.get(f"/api/cases/{cid}").status_code == 404
+
+
+def test_missing_key_is_explained(web, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY")
+    cid = web.post("/api/cases/sample").json()["id"]
+    r = web.post(f"/api/cases/{cid}/runs")
+    assert r.status_code == 503 and "provider" in r.json()["detail"]

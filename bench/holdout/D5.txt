@@ -1,0 +1,9 @@
+FICTIONAL TEST DOCUMENT
+From: Tidewater Tours
+To: M. Joshi
+Date: 8 July 2026
+Subject: Your invoice
+
+The homepage was never delivered, so the work is incomplete.
+Clause 2 says "the balance is payable only after the website receives one thousand visitors".
+We will not pay the balance.

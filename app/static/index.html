@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counterproof</title>
+<meta name="description" content="Build a dispute case where every claim is tied to your evidence.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b2a5c'/><rect x='6' y='13' width='20' height='8' fill='%23ffe14d'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#dfe6ee;--paper:#fff;--ink:#1b2a5c;--soft:#56628a;--line:#bcc7d8;--mark:#ffe14d;--red:#b3261e;--redbg:#fbe4e1;--green:#17694f;
+--ui:"Familjen Grotesk",system-ui,sans-serif;--letter:"Literata",Georgia,serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 16px/1.45 var(--ui)}
+h1,h2,h3,p{margin:0}h2{font-size:20px;line-height:1.25}h3{font-size:16px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1.5px solid var(--ink);background:transparent;border-radius:6px;padding:8px 14px;font-weight:600}
+button:hover{background:#ffffff90}button:disabled{opacity:.45;cursor:default}
+.main{background:var(--ink);color:#fff}.main:hover{background:#2c3f80}
+.plain{border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-weight:500}.plain:hover{background:none}
+:focus-visible{outline:3px solid #3f6fe0;outline-offset:2px}
+input,textarea{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:10px 12px}
+label{display:block;font-weight:600;margin:14px 0 5px}
+.quiet{color:var(--soft)}
+#error{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--red);color:#fff;padding:12px 18px;border-radius:6px;max-width:min(560px,92vw);z-index:9}
+/* start */
+#start{max-width:1080px;margin:auto;padding:9vh 24px 60px;display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:start}
+#start h1{font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+#start .lead{font-size:19px;margin:22px 0 28px;max-width:34em}
+.demo{font:400 18px/1.75 var(--letter);background:var(--paper);padding:24px 28px;max-width:32em}
+.demo mark,.src mark{background:var(--mark);color:inherit;padding:2px 1px}
+.demo s{color:var(--red);text-decoration-thickness:2px}
+form.new{background:#eef2f7;padding:26px 28px;border-radius:10px}
+.or{display:flex;gap:18px;align-items:center;margin-top:20px;flex-wrap:wrap}
+#recent{margin-top:26px}#recent button{display:block;text-align:left}
+/* case */
+header{display:flex;gap:20px;align-items:center;padding:14px 24px;background:var(--ink);color:#fff}
+header .home{border:0;color:#fff;padding:0;font-size:18px}header .home:hover{background:none}
+header .t{flex:1;min-width:0}header h1{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header p{font-size:14px;color:#c9d3ee;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#run{background:var(--mark);color:var(--ink);border-color:var(--mark)}#run:hover{background:#ffec85}
+#status{padding:12px 24px;background:#cbd6e6;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#status.bad{background:var(--redbg)}
+.desk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:24px;align-items:start;max-width:1500px;margin:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+nav button{border-color:transparent;font-weight:500;padding:7px 12px}
+nav button[aria-selected=true]{background:var(--ink);color:#fff}
+.sheet{background:var(--paper);padding:34px clamp(20px,4vw,48px);min-height:420px}
+.right{position:sticky;top:16px}
+.letter{font:400 17.5px/1.75 var(--letter);max-width:38em}
+.letter h2{font:600 20px/1.35 var(--letter);margin-bottom:18px}.letter p{margin:0 0 1em}
+.sen{cursor:pointer;border-bottom:2px solid var(--mark);transition:background .15s}
+.sen:hover,.sen.on{background:var(--mark)}
+.sen.disputed{border-bottom:2px dashed var(--red)}
+.sen.free{border:0;cursor:default;background:none}
+.key{font-size:14px;color:var(--soft);display:flex;gap:18px;flex-wrap:wrap;margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.key i{font-style:normal;border-bottom:2px solid var(--mark)}.key i.d{border-bottom:2px dashed var(--red)}
+.blocked{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+.blocked li,.list li{margin:0 0 16px}.blocked s{color:var(--red)}
+.blocked ul,.list{list-style:none;padding:0;margin:12px 0 0}
+.acts{display:flex;gap:12px;margin-top:24px}
+.list button.fact{display:block;width:100%;text-align:left;border:0;padding:10px 12px;margin:0 -12px;font-weight:400}
+.list button.fact:hover,.list button.fact.on{background:#fff6bf}
+.list .id{font-weight:700;display:inline-block;min-width:2.4em}
+.retired{opacity:.6;text-decoration:line-through}
+.sec{margin-top:32px}.sec:first-child{margin-top:0}
+.ref{border:0;padding:0 2px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.docs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.docs button{font-weight:500;padding:6px 11px;border-color:var(--line);background:#eef2f7;font-size:15px}
+.vers{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.vers button{padding:4px 10px;font-weight:500;font-size:15px;border-color:var(--line)}
+.vers button[aria-pressed=true]{border-color:var(--ink)}.why{margin-bottom:8px}.why .quiet{font-size:14.5px}
+.docs button[aria-pressed=true]{border-color:var(--ink);background:#fff}
+.src{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.65;max-height:62vh;overflow:auto;padding:26px 28px;background:#fff}
+.src mark{animation:swipe .35s ease-out}
+@keyframes swipe{from{background-size:0 100%}to{background-size:100% 100%}}
+.src mark{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 0/100% 100%}
+.proof{margin-bottom:12px;background:#eef2f7;padding:12px 16px;border-radius:6px}
+.log{list-style:none;margin:0;padding:0}.log li{padding:7px 0;border-bottom:1px solid #e6ebf2;overflow-wrap:anywhere}
+.log b{font-weight:600}.log .bad{color:var(--red)}.log .st{font-size:18px;font-weight:700;padding-top:22px}
+dialog{border:0;border-radius:10px;padding:26px 28px;width:min(600px,94vw);color:var(--ink);background:#eef2f7}
+dialog::backdrop{background:#1b2a5c99}
+.foot{padding:0 24px 32px;max-width:1500px;margin:auto;font-size:14px;color:var(--soft)}
+@media(max-width:860px){#start,.desk{grid-template-columns:minmax(0,1fr);gap:32px}#start{padding-top:36px}.desk{padding:16px}.right{position:static}header{flex-wrap:wrap;padding:12px 16px}header .t{order:3;flex-basis:100%}#run{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="start" hidden>
+  <div>
+    <h1>Win the argument with what you can prove</h1>
+    <p class="lead">Add the messages, receipts and emails from a dispute. Counterproof finds the facts, argues the other side against you, and drafts a letter in which every claim points to your evidence.</p>
+    <p class="demo"><mark>You received both sets of keys on 30 September.</mark> <s>You ignored me for months.</s></p>
+    <p class="quiet" style="margin-top:10px">Claims without proof are struck out before you see the letter.</p>
+    <div id="recent"></div>
+  </div>
+  <form class="new" id="new">
+    <h2>Start a case</h2>
+    <label for="title">What is the dispute about?</label>
+    <input id="title" maxlength="120" required placeholder="Refund for a cancelled course">
+    <label for="goal">What do you want to happen?</label>
+    <textarea id="goal" rows="3" minlength="5" maxlength="600" required placeholder="Get a full refund of the fee I paid in August"></textarea>
+    <div class="or"><button class="main">Start case</button><button type="button" class="plain" id="sample">Open the sample case</button></div>
+    <p class="quiet" style="margin-top:20px;font-size:14px">Your documents are sent to an AI model provider. Leave out ID, bank account and card numbers. Anyone with a case link can open it, and you can delete a case at any time. This is not legal advice.</p>
+  </form>
+</main>
+
+<div id="case" hidden>
+  <header><button class="home" id="home">Counterproof</button><div class="t"><h1 id="ctitle"></h1><p id="cgoal"></p></div><button id="run">Review case</button></header>
+  <div id="status" role="status" hidden></div>
+  <div class="desk">
+    <section><nav role="tablist" id="tabs"></nav><div class="sheet" id="view"></div></section>
+    <section class="right">
+      <div class="docs" id="docs"></div>
+      <div class="proof" id="proof" hidden></div>
+      <div class="src" id="src" tabindex="0" aria-label="Document text"></div>
+    </section>
+  </div>
+  <p class="foot"><span id="usage"></span> <button class="plain" id="del">Delete this case</button></p>
+</div>
+
+<dialog id="add"><form id="addf">
+  <h2>Add a document</h2>
+  <label for="dname">Name</label><input id="dname" maxlength="120" placeholder="Email from the seller">
+  <label for="dtext">Paste the text</label><textarea id="dtext" rows="9"></textarea>
+  <label for="dfile">Or choose a PDF or text file</label><input type="file" id="dfile" accept=".pdf,.txt,.md,.csv,.eml">
+  <div class="or"><button class="main">Add document</button><button type="button" class="plain" id="cancel">Cancel</button></div>
+</form></dialog>
+<div id="error" role="alert" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id), el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null));return e};
+let C=null,ver=null,tab="letter",doc=null,marks=[],log=[],last=0,timer=null,on=null,cid=null;
+const TABS={letter:"Letter",facts:"Facts",other:"Other side",log:"Activity"};
+const STAGE={investigate:"Reading the evidence",examine:"Comparing dates, amounts and proof",challenge:"Arguing the other side",draft:"Drafting and checking the letter"};
+
+async function api(path,opt={}){
+  if(opt.json){opt.method="POST";opt.body=JSON.stringify(opt.json);opt.headers={"Content-Type":"application/json"}}
+  let r;try{r=await fetch("/api"+path,opt)}catch{throw Error("The server could not be reached. Check your connection and try again.")}
+  if(r.status==204)return null;
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(typeof d.detail=="string"?d.detail:"Check the fields and try again.");
+  return d}
+function fail(e){$("error").textContent=e.message;$("error").hidden=false;clearTimeout(fail.t);fail.t=setTimeout(()=>$("error").hidden=true,7000)}
+const guard=f=>async ev=>{ev?.preventDefault?.();const b=ev?.submitter||ev?.currentTarget;if(b?.tagName=="BUTTON")b.disabled=true;try{await f(ev)}catch(e){fail(e)}finally{if(b?.tagName=="BUTTON")b.disabled=false;if(C)head()}};
+const recent=()=>{try{return JSON.parse(localStorage.cp||"[]")}catch{return[]}};
+const remember=l=>{try{localStorage.cp=JSON.stringify(l.slice(0,6))}catch{}};
+
+async function route(){
+  clearTimeout(timer);ver=null;cid=location.hash.slice(1);const mine=cid;C=null;on=null;marks=[];log=[];last=0;doc=null;
+  if(cid){try{const d=await api("/cases/"+cid);if(mine!=cid)return;C=d;remember([{id:cid,title:C.title},...recent().filter(x=>x.id!=cid)]);
+    if(C.run)await pull(C.run.id);tab=C.state.letter?"letter":C.run?"log":"letter"}
+    catch(e){fail(e);remember(recent().filter(x=>x.id!=cid));history.replaceState(null,"","/");cid=""}}
+  $("start").hidden=!!C;$("case").hidden=!C;
+  if(C){doc=C.documents[0]?.label;render();if(C.run?.status=="running")poll()}
+  else{const r=recent();$("recent").replaceChildren(...(r.length?[el("h3",{textContent:"Your recent cases"}),...r.map(x=>el("button",{className:"plain",textContent:x.title,onclick:()=>location.hash=x.id}))]:[]))}
+}
+async function pull(rid){const d=await api(`/runs/${rid}/events?after=${last}`);log.push(...d.events);if(d.events.length)last=d.events.at(-1).seq;return d}
+async function poll(){
+  const mine=cid;
+  try{const d=await pull(C.run.id);if(mine!=cid)return;Object.assign(C.run,{status:d.status,stage:d.stage,error:d.error});
+    if(d.status!="running"){C=await api("/cases/"+cid);if(d.status=="done"){tab="letter";ver=null;on=null;marks=[];$("proof").hidden=true};return render()}
+    head();if(tab=="log")view();timer=setTimeout(poll,1200)}
+  catch(e){if(mine==cid){fail(e);timer=setTimeout(poll,4000)}}}
+
+function render(){head();view();docs()}
+function head(){
+  const run=C.run,busy=run?.status=="running",fresh=C.documents.filter(d=>!C.state.read_docs.includes(d.label));
+  $("ctitle").textContent=C.title;$("cgoal").textContent=C.goal;
+  $("run").textContent=busy?"Reviewing":C.state.letter?(fresh.length?"Review new evidence":"Review again"):"Review case";
+  $("run").disabled=busy||!C.documents.length;
+  const s=$("status");s.className="";s.hidden=true;
+  if(busy){s.hidden=false;const l=log.at(-1);s.replaceChildren(el("b",{textContent:STAGE[run.stage]}),el("span",{textContent:l?.kind!="stage"?l?.text||"":""}))}
+  else if(run?.status=="failed"){s.hidden=false;s.className="bad";s.replaceChildren(el("span",{textContent:run.error}),el("button",{textContent:"Resume review",onclick:guard(async()=>{await api(`/runs/${run.id}/resume`,{method:"POST"});C.run.status="running";tab="log";render();poll()})}))}
+  else if(C.state.letter&&fresh.length){s.hidden=false;s.textContent=`${fresh.map(d=>d.name).join(", ")} is not in the letter yet. Review the new evidence to update the case.`}
+  const u=run?.usage;$("usage").textContent=u?.calls?`Last review: ${u.calls} model calls, ${(u.input_tokens+u.output_tokens).toLocaleString()} tokens.`:"";
+  $("tabs").replaceChildren(...Object.entries(TABS).map(([k,v])=>el("button",{role:"tab",ariaSelected:String(tab==k),textContent:v,onclick:()=>{tab=k;head();view()}})));
+}
+const many=(l,w)=>`${l.length} ${w}${l.length==1?"":"s"}`;
+const fact=id=>C.state.facts.find(f=>f.id==id);
+const sources=f=>!f?[]:f.kind=="quote"?[f]:f.inputs.flatMap(i=>sources(fact(i)));
+const dname=l=>C.documents.find(d=>d.label==l)?.name;
+const BASIS={quote:f=>`Exact quote: found in ${dname(f.doc)}, line ${f.span.line_start}`,calculation:f=>`Calculated in code from ${f.inputs.join(", ")}`,quotation:f=>`Checked in code against ${dname(f.checked_doc)}`};
+const TAG={quote:"Exact quote",calculation:"Calculated",quotation:"Quotation check"};
+function prove(ids,key,letter){
+  on=key;const all=ids.map(fact).filter(Boolean),src=all.flatMap(sources);
+  marks=src.flatMap(f=>[f.span,f.date_span].filter(Boolean).map(s=>({doc:f.doc,...s})));if(src[0]&&!src.some(f=>f.doc==doc))doc=src[0].doc;
+  $("proof").hidden=!all.length;$("proof").replaceChildren(...all.map(f=>el("div",{className:"why"},el("b",{textContent:f.id+" "}),f.statement,f.status=="retired"?" (since retired)":"",el("div",{className:"quiet",textContent:BASIS[f.kind](f)}))),letter?el("div",{className:"quiet",textContent:"Wording: judged by the AI auditor, so read it yourself before sending."}):"");
+  view();docs();$("src").querySelector("mark")?.scrollIntoView({block:"nearest"});
+  if(innerWidth<=860)$("docs").scrollIntoView({behavior:"smooth"})}
+const refs=ids=>ids.map(i=>el("button",{className:"ref",textContent:i,onclick:()=>prove([i],i)}));
+const press=(e,f)=>{e.tabIndex=0;e.role="button";e.onclick=f;e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}};return e};
+
+function view(){$("view").replaceChildren(...VIEW[tab]())}
+const empty=(h,p)=>[el("h2",{textContent:h}),el("p",{textContent:p,className:"quiet",style:"margin-top:8px;max-width:36em"})];
+const VIEW={
+ letter(){
+  const all=C.state.letters?.length?C.state.letters:C.state.letter?[C.state.letter]:[],n=ver??all.length-1,L=all[n],P=all[n-1];if(!L)return empty(C.documents.length?"Ready to review":"Add your evidence first",C.documents.length?"Review the case to get a fact ledger, the other side's best objections and a letter you can send.":"Agreements, chats, receipts and emails all help. Then review the case.");
+  const ps={};L.sentences.forEach((s,i)=>(ps[s.paragraph]??=[]).push([s,i]));
+  const body=el("div",{className:"letter"},el("h2",{textContent:L.subject}),...Object.values(ps).map(p=>el("p",{},...p.flatMap(([s,i])=>{
+    const e=el("span",{textContent:s.text,className:"sen"+(s.cites.length?"":" free")+(s.disputed?" disputed":"")+(on=="s"+i?" on":"")});if(s.cites.length)press(e,()=>prove(s.cites,"s"+i,true));return[e," "]}))));
+  const h=C.state.history.find(x=>x.run==L.run),gone=P?P.sentences.filter(s=>s.role!="courtesy"&&!L.sentences.some(t=>t.text==s.text)):[],diff=P&&h?[h.docs.length&&`New evidence: ${h.docs.map(l=>C.documents.find(d=>d.label==l)?.name).join(", ")}`,h.facts_added.length&&many(h.facts_added,"fact")+" added",h.contradictions_added.length&&many(h.contradictions_added,"contradiction")+" found",h.facts_retired.length&&many(h.facts_retired,"fact")+" retired",h.gaps_closed.length&&many(h.gaps_closed,"gap")+" filled"].filter(Boolean).join(". "):"";
+  return[all.length>1?el("div",{className:"vers",role:"group",ariaLabel:"Letter versions"},...all.map((_,i)=>el("button",{textContent:"Version "+(i+1),ariaPressed:String(i==n),onclick:()=>{ver=i;on=null;marks=[];$("proof").hidden=true;view();docs()}}))):"",diff?el("p",{className:"proof",textContent:"What changed in this version. "+diff+"."}):"",
+   el("p",{className:"key"},el("span",{},el("i",{textContent:"Backed by your documents"})),el("span",{},el("i",{className:"d",textContent:"Disputed by the other side"})),el("span",{textContent:"Select a sentence to see its proof"})),body,
+   el("div",{className:"acts"},el("button",{className:"main",textContent:"Copy letter",onclick:guard(async()=>{await navigator.clipboard.writeText(L.subject+"\n\n"+Object.values(ps).map(p=>p.map(([s])=>s.text).join(" ")).join("\n\n"));$("view").querySelector(".acts button").textContent="Copied"})})),
+   gone.length?el("div",{className:"blocked"},el("h2",{textContent:`Changed or dropped from version ${n}`}),el("ul",{},...gone.map(s=>el("li",{className:"quiet",textContent:s.text})))):"",
+   L.blocked.length?el("div",{className:"blocked"},el("h2",{textContent:`Blocked while drafting: ${L.blocked.length}`}),el("ul",{},...L.blocked.map(b=>el("li",{},el("s",{textContent:b.text}),el("div",{textContent:(b.by=="code"?"Evidence check: ":"Auditor: ")+b.reason}))))):""]},
+ facts(){
+  const S=C.state;if(!S.facts.length)return empty("No facts yet","Review the case to extract facts from your documents.");
+  const live=S.contradictions.filter(c=>c.status=="active"),open=S.gaps.filter(g=>g.status=="open");
+  const row=f=>el("li",{},el("button",{className:"fact"+(on==f.id?" on":""),onclick:()=>prove([f.id],f.id)},el("span",{className:"id",textContent:f.id}),el("span",{className:f.status=="retired"?"retired":"",textContent:f.statement}),f.status=="retired"?el("div",{className:"quiet",textContent:f.retired_because}):el("div",{className:"quiet",textContent:TAG[f.kind]+(f.inputs?" using "+f.inputs.join(", "):", "+dname(f.doc))})));
+  return[live.length?el("div",{className:"sec"},el("h2",{textContent:"Contradictions"}),el("ul",{className:"list"},...live.map(c=>el("li",{},c.explanation+" ",...refs(c.facts))))):"",
+   open.length?el("div",{className:"sec"},el("h2",{textContent:"Missing evidence"}),el("ul",{className:"list"},...open.map(g=>el("li",{},el("b",{textContent:g.missing+" "}),el("div",{textContent:g.why}))))):"",
+   el("div",{className:"sec"},el("h2",{textContent:"Fact ledger"}),el("ul",{className:"list"},...S.facts.map(row)))]},
+ other(){
+  const c=C.state.challenges;if(!c.length)return empty("No objections yet","After a review, this shows the strongest arguments the other side could make.");
+  return[el("h2",{textContent:"What the other side could say"}),el("ul",{className:"list"},...c.map(x=>el("li",{style:"margin-bottom:26px"},el("h3",{textContent:`${x.title} (${x.strength})`}),el("p",{},x.objection+" ",...refs(x.targets)),el("p",{style:"margin-top:6px"},el("b",{textContent:"To answer it: "}),x.answer_with))))]},
+ log(){
+  if(!log.length)return empty("No activity yet","Each step the agents take appears here during a review.");
+  const N={read_document:"Read",search_evidence:"Searched",record_fact:"Recorded",calculate:"Calculated",check_quotation:"Quotation check",flag_contradiction:"Contradiction",flag_gap:"Missing",close_gap:"Gap",retire_fact:"Retired",rejected:"Rejected by a check",blocked:"Blocked",challenge:"Objection",retry:"Retry",repair:"Correction",fallback:"Switched model",failed:"Stopped",verified:"Checked",letter:"Letter",cross_check:"Coverage check",finish:"Summary"};
+  return[el("ul",{className:"log"},...log.map(e=>e.kind=="stage"?el("li",{className:"st",textContent:STAGE[e.stage]}):el("li",{className:["rejected","blocked","failed"].includes(e.kind)?"bad":""},el("b",{textContent:N[e.kind]?`${N[e.kind]}${e.id?" "+e.id:""}: `:""}),e.text||"",e.kind=="blocked"?el("div",{textContent:e.reason}):"")))]}
+};
+function docs(){
+  $("docs").replaceChildren(...C.documents.map(d=>el("button",{textContent:d.name,ariaPressed:String(d.label==doc),onclick:()=>{doc=d.label;docs()}})),
+   el("button",{textContent:"Add document",onclick:()=>{$("addf").reset();$("add").showModal()}}),
+   C.sample_reply_available&&C.state.letter?el("button",{textContent:"Add the landlord's reply",onclick:guard(async()=>{const r=await api(`/cases/${cid}/sample-reply`,{method:"POST"});await reload(r.label)})}):"");
+  const d=C.documents.find(x=>x.label==doc);if(!d){$("src").textContent="Your documents will appear here.";return}
+  const cuts=marks.filter(m=>m.doc==doc).sort((a,b)=>a.start-b.start),out=[],T=d.text;let at=0;
+  for(const m of cuts){if(m.end<=at)continue;const s=Math.max(at,m.start);out.push(T.slice(at,s),el("mark",{textContent:T.slice(s,m.end)}));at=m.end}
+  $("src").replaceChildren(...out,T.slice(at))}
+async function reload(label){C=await api("/cases/"+cid);if(label)doc=label;marks=[];on=null;$("proof").hidden=true;render()}
+
+$("new").onsubmit=guard(async()=>{const r=await api("/cases",{json:{title:$("title").value,goal:$("goal").value}});location.hash=r.id});
+$("sample").onclick=guard(async()=>{const r=await api("/cases/sample",{method:"POST"});location.hash=r.id});
+$("home").onclick=()=>{location.hash=""};$("cancel").onclick=()=>$("add").close();
+$("run").onclick=guard(async()=>{const r=await api(`/cases/${cid}/runs`,{method:"POST"});C.run={id:r.id,status:"running",stage:"investigate"};log=[];last=0;tab="log";render();poll()});
+$("addf").onsubmit=guard(async()=>{const f=$("dfile").files[0];let r;
+  if(f){const b=new FormData;b.append("file",f);r=await api(`/cases/${cid}/upload`,{method:"POST",body:b})}
+  else r=await api(`/cases/${cid}/documents`,{json:{name:$("dname").value.trim()||"Document "+(C.documents.length+1),text:$("dtext").value}});
+  $("add").close();await reload(r.label)});
+$("del").onclick=guard(async()=>{if(!confirm("Delete this case and its documents? This cannot be undone."))return;await api("/cases/"+cid,{method:"DELETE"});remember(recent().filter(x=>x.id!=cid));location.hash=""});
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>

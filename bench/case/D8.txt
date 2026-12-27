@@ -1,0 +1,6 @@
+FICTIONAL TEST DOCUMENT
+[06/09/2026, 20:14] N. Shaikh: They refused the refund.
+[06/09/2026, 20:15] Friend: Did you pay anything else?
+[06/09/2026, 20:17] N. Shaikh: Yes, I paid INR 800 in cash for the material courier.
+[06/09/2026, 20:18] Friend: Do you have the receipt?
+[06/09/2026, 20:19] N. Shaikh: They gave me one but I can't find it.

@@ -1,0 +1,8 @@
+FICTIONAL SAMPLE DOCUMENT
+[30/09/2026, 17:12] A. Kulkarni: Hi sir, I have vacated the flat. Both sets of keys given to Suresh (caretaker) at 5 pm today.
+[30/09/2026, 18:40] R. Deshmukh: Ok noted. Will check the flat and send deposit.
+[14/10/2026, 10:05] A. Kulkarni: Sir any update on the deposit?
+[14/10/2026, 13:31] R. Deshmukh: Painting is needed in bedroom. Will deduct some amount.
+[14/10/2026, 13:35] A. Kulkarni: Please share the bill sir. Only small nail holes were there.
+[02/11/2026, 09:20] R. Deshmukh: Sent 30,000. Rest is gone in painting.
+[02/11/2026, 09:26] A. Kulkarni: I have not received any bill. Please send the remaining deposit.

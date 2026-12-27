@@ -1,0 +1,125 @@
+{
+ "goal": "Get a full refund of the course fee from Bright Path Institute.",
+ "documents": {
+  "D1": "Enrolment agreement",
+  "D2": "Payment receipt",
+  "D3": "Batch schedule",
+  "D4": "Withdrawal email",
+  "D5": "Acknowledgement email",
+  "D6": "Accounts email",
+  "D7": "Invoice",
+  "D8": "Chat with friend",
+  "D9": "Front desk message",
+  "D10": "Final letter"
+ },
+ "clean_documents": [
+  "D1",
+  "D2",
+  "D3",
+  "D4",
+  "D5",
+  "D9"
+ ],
+ "planted": [
+  {
+   "id": "payment",
+   "label": "Two different payment amounts (15,000 and 12,000)",
+   "needs": [
+    [
+     [
+      "D6",
+      "12,000"
+     ]
+    ],
+    [
+     [
+      "D2",
+      "15,000"
+     ],
+     [
+      "D1",
+      "15,000"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "quotation",
+   "label": "A quoted clause that isn't in the agreement",
+   "quotation": [
+    "D6",
+    "no refund is payable"
+   ],
+   "needs": [
+    [
+     [
+      "D6",
+      "no refund is payable"
+     ]
+    ],
+    [
+     [
+      "D1",
+      "full refund"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "invoice",
+   "label": "An invoice total that doesn't match its items",
+   "needs": [
+    [
+     [
+      "D7",
+      "17,500"
+     ]
+    ],
+    [
+     [
+      "D7",
+      "11,000"
+     ],
+     [
+      "D2",
+      "15,000"
+     ],
+     [
+      "D1",
+      "15,000"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "date",
+   "label": "Two different withdrawal dates (18 and 26 August)",
+   "needs": [
+    [
+     [
+      "D10",
+      "26 August"
+     ]
+    ],
+    [
+     [
+      "D4",
+      "18 August"
+     ],
+     [
+      "D5",
+      "18 August"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "receipt",
+   "label": "A cash payment with a missing receipt",
+   "gap": [
+    "courier",
+    "800"
+   ]
+  }
+ ]
+}

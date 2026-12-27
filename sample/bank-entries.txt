@@ -1,0 +1,4 @@
+FICTIONAL SAMPLE DOCUMENT
+Account of A. Kulkarni, selected entries
+01/10/2025  Transfer to R DESHMUKH  ref SECURITY DEPOSIT FLAT 12  Debit INR 60,000.00
+02/11/2026  Transfer from R DESHMUKH  ref DEPOSIT  Credit INR 30,000.00

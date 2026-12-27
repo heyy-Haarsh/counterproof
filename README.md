@@ -1,0 +1,134 @@
+# Counterproof
+
+Counterproof turns the messy evidence of an everyday dispute into a case you can defend. Add chats, receipts, agreements and emails. A team of agents extracts facts, finds contradictions and gaps, argues the other side against you, and drafts a letter in which every claim points to the words that prove it.
+
+Built solo for the Zyrelyx Global AI Hackathon, December 2026.
+
+## Why it isn't a prompt wrapper
+
+The models propose. Ordinary code decides what is stored and what reaches the letter.
+
+- **Quotes:** a fact is saved only if its quote exists in the source document. Dates and amounts must be in the quoted words too.
+- **Arithmetic:** sums and day counts are calculated in code from recorded facts.
+- **Quotations:** when one document quotes another, code checks whether those words are really there. This catches invented contract clauses.
+- **Coverage:** code lists every line of evidence that no fact uses, and sends the investigator back to it before it may finish.
+- **Leads:** code finds totals that don't add up, quotations to verify and mentions of missing proof. The cross-examiner judges them.
+- **Conflicts:** a contradiction must cite facts on both sides, and any amount in its explanation must come from those facts.
+- **Letter:** every factual sentence must cite facts, and every number in it must come from those citations. Sentences that fail go back for repair, then are removed.
+- **Memory:** the ledger persists between reviews. New evidence adds facts, flags contradictions and fills gaps. Retiring a fact also retires everything derived from it. Earlier letters are kept, with what changed in each version.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UI[Web page] --> API[FastAPI]
+  API --> P[Pipeline with saved stages]
+  P --> I[Investigator: records evidence]
+  P --> X[Cross-examiner: finds conflicts]
+  I <-->|checked tools| L[(Case ledger)]
+  X <-->|checked tools| L
+  L -->|leads found by code| X
+  P --> C[Challenger: other side]
+  P --> D[Drafter]
+  D --> V{Code checks, then auditor}
+  V -->|failed sentences| D
+  V -->|passed| R[Letter with citations]
+  L <--> DB[(SQLite or Postgres)]
+```
+
+| File | Role |
+| --- | --- |
+| `app/agents.py` | Prompts, tool and output schemas, pipeline |
+| `app/ledger.py` | Persistent memory and its rules, calculations, letter checks |
+| `app/textmatch.py` | Quote, number and date matching |
+| `app/llm.py` | Model client: retries, provider fallback, validated JSON with repair |
+| `app/store.py` | Cases, documents, runs and events |
+| `app/main.py` | HTTP API and limits |
+| `app/static/index.html` | Interface |
+| `bench/` | Evidence test: 10 documents with planted problems, and its answer key |
+
+## When things go wrong
+
+| Failure | What happens |
+| --- | --- |
+| Timeout, rate limit or server error | Paces requests, waits as long as the provider asks, retries, then moves to the next model. A used-up daily quota skips straight to the next one |
+| Invalid JSON or schema | Validation errors go back to the model, up to twice |
+| Bad tool call or invented quote | Rejected with a reason the agent can act on |
+| Agent loops or stops early | Step limit, repeat detection, and it can't finish with unread documents |
+| Run fails or the server restarts | The run can be resumed from the stage that failed |
+
+## Run it locally
+
+Tested with Python 3.13. On Windows you can double-click `start.bat`, which installs everything and asks for your Gemini key. Run `start.bat test` for the live evidence test.
+
+Or set it up by hand:
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+export GEMINI_API_KEY=your-key                      # PowerShell: $env:GEMINI_API_KEY="your-key"
+uvicorn app.main:app --reload
+```
+
+Open http://localhost:8000 and choose **Open the sample case**. `.env.example` lists every setting; set them as environment variables.
+
+Run the tests with `python -m pytest`. They use a scripted stand-in for the model (`tests/fake_model.py`), so they check the engineering and say nothing about model quality.
+
+## Evidence test
+
+The test case has 10 fictional documents with five planted problems: two payment amounts, two withdrawal dates, an invoice total that doesn't match its items, a contract clause that doesn't exist, and a missing receipt. It also has a clean case with nothing wrong, and 24 letter sentences marked as valid or false. The answer key is never shown to the model.
+
+```bash
+python -m bench.run                  # code checks only, no key needed
+python -m bench.run --live --runs 3  # real model, uses your API quota
+python -m bench.run --live --case holdout
+```
+
+**Letter sentences.** 24 sentences, 12 valid and 12 false. The live column was the same in all six test sessions on 27 December 2026 (UTC).
+
+| Test sentences | Code checks alone | Code checks and AI auditor |
+| --- | --- | --- |
+| Valid claims | 11 of 12 allowed | 11 of 12 allowed |
+| False: wrong number, date or citation | 6 of 6 blocked | 6 of 6 blocked |
+| False: wrong meaning | 0 of 6 blocked | 6 of 6 blocked |
+
+Code can't judge meaning, which is why the auditor runs after it. The one valid sentence blocked by mistake wrote its amount in words ("fifteen thousand").
+
+**Finding the five planted problems.** We used this case to improve the design, so these scores show our progress. They don't show how it does on new cases.
+
+| Version (Gemini 3.5 Flash-Lite) | Problems found per run | False alarms on the clean case |
+| --- | --- | --- |
+| One investigator agent | 3 of 5 | 0 |
+| Added a coverage check | 5, 2 and 2 of 5 | 0 |
+| Split into two agents, with a bug in the number check | 0, 1 and 3 of 5 | 0 |
+| Fixed the bug, and code now finds leads | 3, 3 and 3 of 5 | 0 |
+| Added a comparison step that discarded valid answers | 3, 3 and 3 of 5 | 0 |
+| Comparison step fixed | 4, 5 and 5 of 5 | 0 |
+
+In the last run, the main model reached its daily limit partway through and the app switched to Gemini 3.1 Flash-Lite by itself.
+
+**A second case, kept for the end.** `bench/holdout` has different documents and six planted problems. No live run has used it yet.
+
+Every full report is in `bench/results`. We wrote these tests ourselves and they are small, so they show how the design behaves. They are not a general accuracy figure.
+
+## Deploy on Render
+
+1. Push this folder to a GitHub repository.
+2. In Render, create a Blueprint from the repository. It reads `render.yaml`.
+3. Enter `GEMINI_API_KEY` when asked.
+
+Run one server process, because reviews run inside it.
+
+## Limits
+
+- The checks prove that a quote exists and that numbers match. Whether a paraphrase is fair is judged by the auditor model, which can be wrong. Read the letter before sending it.
+- It can't tell whether a document is genuine.
+- Scanned PDFs and images are not read.
+- Cases have no login. Anyone with the link can open one, so use sample or redacted documents in the public demo.
+- It does not give legal advice or cite laws.
+
+## Credits
+
+Libraries: FastAPI, Uvicorn, Pydantic, SQLAlchemy, Psycopg, HTTPX, pypdf, python-multipart and pytest. Fonts: Familjen Grotesk and Literata, from Google Fonts. Models: Gemini API, with OpenAI as an optional fallback. No starter template was used. The idea of testing clean cases alongside faulty ones was inspired by [Heimdall](https://github.com/prathameshk421/Heimdall); no code was taken from it.
+
+Code, prompts and tests were developed in December 2026 with the help of Claude, an AI assistant. The documents in `sample/` are fictional.

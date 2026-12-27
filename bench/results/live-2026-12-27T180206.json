@@ -1,0 +1,1473 @@
+{
+ "at": "2026-12-27T18:02:06+00:00",
+ "model": "Gemini gemini-3.5-flash-lite, then Gemini gemini-3.1-flash-lite, then Gemini gemini-3.6-flash",
+ "gate": {
+  "Code checks": {
+   "valid": {
+    "right": 11,
+    "total": 12,
+    "wrong": [
+     "I paid you fifteen thousand rupees for the course."
+    ]
+   },
+   "mechanical": {
+    "right": 6,
+    "total": 6,
+    "wrong": []
+   },
+   "meaning": {
+    "right": 0,
+    "total": 6,
+    "wrong": [
+     "You agreed to refund the full fee.",
+     "I paid you only INR 12,000.",
+     "My withdrawal reached you on 26 August 2026.",
+     "The agreement gives a full refund at any time.",
+     "You routinely delay refunds to students.",
+     "As you have already admitted, this refund is overdue."
+    ]
+   }
+  },
+  "Code checks and AI auditor": {
+   "valid": {
+    "right": 11,
+    "total": 12,
+    "wrong": [
+     "I paid you fifteen thousand rupees for the course."
+    ]
+   },
+   "mechanical": {
+    "right": 6,
+    "total": 6,
+    "wrong": []
+   },
+   "meaning": {
+    "right": 6,
+    "total": 6,
+    "wrong": []
+   }
+  }
+ },
+ "cases": [
+  {
+   "status": "done",
+   "error": null,
+   "usage": {
+    "calls": 10,
+    "input_tokens": 28845,
+    "output_tokens": 4803
+   },
+   "state": {
+    "facts": [
+     {
+      "id": "F1",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Clause 2 of the enrolment agreement specifies a course fee of INR 15,000 including registration and study material.",
+      "doc": "D1",
+      "quote": "Clause 2. The Student shall pay a course fee of INR 15,000, which includes registration and study material.",
+      "span": {
+       "start": 124,
+       "end": 231,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": "1.5E+4",
+      "currency": "INR"
+     },
+     {
+      "id": "F2",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Clause 3 states the Institute shall give a full refund if the student withdraws in writing before the batch start date.",
+      "doc": "D1",
+      "quote": "Clause 3. The Institute shall give a full refund of the course fee if the Student withdraws in writing before the batch start date.",
+      "span": {
+       "start": 232,
+       "end": 363,
+       "line_start": 5,
+       "line_end": 5
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F3",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Clause 4 states no refund is due if the student withdraws on or after the batch start date.",
+      "doc": "D1",
+      "quote": "Clause 4. No refund is due if the Student withdraws on or after the batch start date.",
+      "span": {
+       "start": 364,
+       "end": 449,
+       "line_start": 6,
+       "line_end": 6
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F4",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The batch schedule states batch DA-07 starts on 24 August 2026.",
+      "doc": "D3",
+      "quote": "Batch DA-07 starts on 24 August 2026.",
+      "span": {
+       "start": 62,
+       "end": 99,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "date": "2026-08-24",
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F5",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The payment receipt shows N. Shaikh paid INR 15,000 by UPI on 4 August 2026.",
+      "doc": "D2",
+      "quote": "Received INR 15,000 from N. Shaikh by UPI.",
+      "span": {
+       "start": 83,
+       "end": 125,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "date": "2026-08-04",
+      "date_quote": "Date: 4 August 2026",
+      "date_span": {
+       "start": 63,
+       "end": 82,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": "1.5E+4",
+      "currency": "INR"
+     },
+     {
+      "id": "F6",
+      "kind": "quote",
+      "status": "active",
+      "statement": "N. Shaikh emailed a withdrawal request and refund claim on 18 August 2026.",
+      "doc": "D4",
+      "quote": "I am withdrawing from batch DA-07 and request a full refund under clause 3.",
+      "span": {
+       "start": 119,
+       "end": 194,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": "2026-08-18",
+      "date_quote": "Date: 18 August 2026",
+      "date_span": {
+       "start": 66,
+       "end": 86,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F7",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Bright Path accounts claimed on 5 September 2026 that records show a payment of INR 12,000.",
+      "doc": "D6",
+      "quote": "Our records show a payment of INR 12,000 for batch DA-07.",
+      "span": {
+       "start": 129,
+       "end": 186,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": "2026-09-05",
+      "date_quote": "Date: 5 September 2026",
+      "date_span": {
+       "start": 76,
+       "end": 98,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": "1.2E+4",
+      "currency": "INR"
+     },
+     {
+      "id": "F8",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Bright Path accounts claimed on 5 September 2026 that clause 3 states no refund is payable once a seat has been reserved.",
+      "doc": "D6",
+      "quote": "Clause 3 of your agreement states \"no refund is payable once a seat has been reserved\".",
+      "span": {
+       "start": 187,
+       "end": 274,
+       "line_start": 8,
+       "line_end": 8
+      },
+      "date": "2026-09-05",
+      "date_quote": "Date: 5 September 2026",
+      "date_span": {
+       "start": 76,
+       "end": 98,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F9",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The front desk recorded on 20 August 2026 that N. Shaikh returned the study material unopened.",
+      "doc": "D9",
+      "quote": "Study material for DA-07 received back from N. Shaikh, unopened. Thank you.",
+      "span": {
+       "start": 68,
+       "end": 143,
+       "line_start": 2,
+       "line_end": 2
+      },
+      "date": "2026-08-20",
+      "date_quote": "[20/08/2026, 11:32]",
+      "date_span": {
+       "start": 24,
+       "end": 43,
+       "line_start": 2,
+       "line_end": 2
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F10",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Bright Path stated in a final letter on 12 September 2026 that the withdrawal reached them on 26 August 2026.",
+      "doc": "D10",
+      "quote": "Your withdrawal reached us on 26 August 2026, after the batch had started.",
+      "span": {
+       "start": 79,
+       "end": 153,
+       "line_start": 6,
+       "line_end": 6
+      },
+      "date": "2026-09-12",
+      "date_quote": "12 September 2026",
+      "date_span": {
+       "start": 46,
+       "end": 63,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "Q1",
+      "kind": "quotation",
+      "status": "active",
+      "statement": "Accounts email quotes the words \"no refund is payable once a seat has been reserved\". They do not appear in the copy of Enrolment agreement in this case.",
+      "inputs": [
+       "F8"
+      ],
+      "checked_doc": "D1",
+      "found": false,
+      "date": null,
+      "amount": null,
+      "currency": null
+     }
+    ],
+    "contradictions": [
+     {
+      "id": "X1",
+      "facts": [
+       "F2",
+       "F8"
+      ],
+      "explanation": "Bright Path accounts claims clause 3 states 'no refund is payable once a seat has been reserved', whereas the actual enrolment agreement D1 clause 3 states 'The Institute shall give a full refund of the course fee if the Student withdraws in writing before the batch start date.'",
+      "status": "active"
+     },
+     {
+      "id": "X2",
+      "facts": [
+       "F5",
+       "F7"
+      ],
+      "explanation": "Payment receipt D2 shows INR 15,000 paid, while accounts email D6 claims INR 12,000 was paid.",
+      "status": "active"
+     },
+     {
+      "id": "X3",
+      "facts": [
+       "F6",
+       "F9",
+       "F10"
+      ],
+      "explanation": "Withdrawal email D4 was sent on 18 August 2026 and study material was received back on 20 August 2026 (D9), whereas Bright Path's final letter D10 claims the withdrawal reached them on 26 August 2026.",
+      "status": "active"
+     }
+    ],
+    "gaps": [],
+    "challenges": [
+     {
+      "title": "Late Receipt of Withdrawal",
+      "objection": "Bright Path Institute asserts that your withdrawal request did not reach them until 26 August 2026, which is after the batch start date of 24 August 2026.",
+      "strength": "strong",
+      "targets": [
+       "F4",
+       "F10"
+      ],
+      "answer_with": "Proof of delivery or email transmission logs showing the email sent on 18 August 2026 was received prior to 24 August 2026."
+     },
+     {
+      "title": "Disputed Payment Amount",
+      "objection": "Bright Path accounts claims that their records only show a payment of INR 12,000 rather than the full INR 15,000 you are claiming.",
+      "strength": "moderate",
+      "targets": [
+       "F5",
+       "F7"
+      ],
+      "answer_with": "The UPI payment receipt showing the full INR 15,000 transaction details."
+     }
+    ],
+    "letter": {
+     "version": 1,
+     "subject": "Request for Full Refund of Course Fee",
+     "sentences": [
+      {
+       "text": "Dear [Recipient],",
+       "role": "courtesy",
+       "cites": [],
+       "paragraph": 1,
+       "disputed": false,
+       "basis": "none"
+      },
+      {
+       "text": "I am writing to request a full refund of my course fee for batch DA-07.",
+       "role": "request",
+       "cites": [
+        "F4",
+        "F6"
+       ],
+       "paragraph": 1,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "The enrolment agreement specifies a total course fee of INR 15,000.",
+       "role": "claim",
+       "cites": [
+        "F1"
+       ],
+       "paragraph": 1,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "The payment receipt demonstrates that I paid the full amount of INR 15,000 by UPI on 4 August 2026, addressing the discrepancy raised in accounts.",
+       "role": "claim",
+       "cites": [
+        "F5",
+        "F7"
+       ],
+       "paragraph": 1,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "Furthermore, clause 3 of the agreement states that the institute shall give a full refund if the student withdraws in writing before the batch start date.",
+       "role": "claim",
+       "cites": [
+        "F2"
+       ],
+       "paragraph": 2,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "The batch schedule states that batch DA-07 starts on 24 August 2026.",
+       "role": "claim",
+       "cites": [
+        "F4"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "I emailed my withdrawal request on 18 August 2026, which was well before the batch start date.",
+       "role": "claim",
+       "cites": [
+        "F4",
+        "F6"
+       ],
+       "paragraph": 2,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "Although your final letter claims the withdrawal reached you on 26 August 2026, the email was sent on 18 August 2026.",
+       "role": "claim",
+       "cites": [
+        "F6",
+        "F10"
+       ],
+       "paragraph": 2,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "Additionally, the front desk recorded that I returned the study material unopened on 20 August 2026.",
+       "role": "claim",
+       "cites": [
+        "F9"
+       ],
+       "paragraph": 2,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "Please process my full refund of INR 15,000 in accordance with the agreement.",
+       "role": "request",
+       "cites": [
+        "F1",
+        "F2"
+       ],
+       "paragraph": 3,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "Sincerely,",
+       "role": "courtesy",
+       "cites": [],
+       "paragraph": 3,
+       "disputed": false,
+       "basis": "none"
+      },
+      {
+       "text": "[Your name]",
+       "role": "courtesy",
+       "cites": [],
+       "paragraph": 3,
+       "disputed": false,
+       "basis": "none"
+      }
+     ],
+     "blocked": [
+      {
+       "text": "The batch schedule shows that batch DA-07 started on 24 August 2026.",
+       "reason": "The evidence states the batch starts on 24 August 2026, whereas the sentence states it started on that date.",
+       "by": "auditor",
+       "round": 1
+      }
+     ],
+     "removed": 0,
+     "run": "0460ac7247db4715941b6a6b9f6aae0e"
+    },
+    "letters": [
+     {
+      "version": 1,
+      "subject": "Request for Full Refund of Course Fee",
+      "sentences": [
+       {
+        "text": "Dear [Recipient],",
+        "role": "courtesy",
+        "cites": [],
+        "paragraph": 1,
+        "disputed": false,
+        "basis": "none"
+       },
+       {
+        "text": "I am writing to request a full refund of my course fee for batch DA-07.",
+        "role": "request",
+        "cites": [
+         "F4",
+         "F6"
+        ],
+        "paragraph": 1,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "The enrolment agreement specifies a total course fee of INR 15,000.",
+        "role": "claim",
+        "cites": [
+         "F1"
+        ],
+        "paragraph": 1,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "The payment receipt demonstrates that I paid the full amount of INR 15,000 by UPI on 4 August 2026, addressing the discrepancy raised in accounts.",
+        "role": "claim",
+        "cites": [
+         "F5",
+         "F7"
+        ],
+        "paragraph": 1,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "Furthermore, clause 3 of the agreement states that the institute shall give a full refund if the student withdraws in writing before the batch start date.",
+        "role": "claim",
+        "cites": [
+         "F2"
+        ],
+        "paragraph": 2,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "The batch schedule states that batch DA-07 starts on 24 August 2026.",
+        "role": "claim",
+        "cites": [
+         "F4"
+        ],
+        "paragraph": 2,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "I emailed my withdrawal request on 18 August 2026, which was well before the batch start date.",
+        "role": "claim",
+        "cites": [
+         "F4",
+         "F6"
+        ],
+        "paragraph": 2,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "Although your final letter claims the withdrawal reached you on 26 August 2026, the email was sent on 18 August 2026.",
+        "role": "claim",
+        "cites": [
+         "F6",
+         "F10"
+        ],
+        "paragraph": 2,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "Additionally, the front desk recorded that I returned the study material unopened on 20 August 2026.",
+        "role": "claim",
+        "cites": [
+         "F9"
+        ],
+        "paragraph": 2,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "Please process my full refund of INR 15,000 in accordance with the agreement.",
+        "role": "request",
+        "cites": [
+         "F1",
+         "F2"
+        ],
+        "paragraph": 3,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "Sincerely,",
+        "role": "courtesy",
+        "cites": [],
+        "paragraph": 3,
+        "disputed": false,
+        "basis": "none"
+       },
+       {
+        "text": "[Your name]",
+        "role": "courtesy",
+        "cites": [],
+        "paragraph": 3,
+        "disputed": false,
+        "basis": "none"
+       }
+      ],
+      "blocked": [
+       {
+        "text": "The batch schedule shows that batch DA-07 started on 24 August 2026.",
+        "reason": "The evidence states the batch starts on 24 August 2026, whereas the sentence states it started on that date.",
+        "by": "auditor",
+        "round": 1
+       }
+      ],
+      "removed": 0,
+      "run": "0460ac7247db4715941b6a6b9f6aae0e"
+     }
+    ],
+    "read_docs": [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5",
+     "D6",
+     "D7",
+     "D8",
+     "D9",
+     "D10"
+    ],
+    "history": [
+     {
+      "run": "0460ac7247db4715941b6a6b9f6aae0e",
+      "docs": [
+       "D1",
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7",
+       "D8",
+       "D9",
+       "D10"
+      ],
+      "facts_added": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "Q1"
+      ],
+      "facts_retired": [],
+      "contradictions_added": [
+       "X1",
+       "X2",
+       "X3"
+      ],
+      "gaps_closed": []
+     }
+    ]
+   },
+   "refused_by_checks": 6,
+   "retries": 0,
+   "events": [
+    {
+     "kind": "stage",
+     "stage": "investigate"
+    },
+    {
+     "kind": "read_document",
+     "id": "D1",
+     "text": "Enrolment agreement"
+    },
+    {
+     "kind": "read_document",
+     "id": "D2",
+     "text": "Payment receipt"
+    },
+    {
+     "kind": "read_document",
+     "id": "D3",
+     "text": "Batch schedule"
+    },
+    {
+     "kind": "read_document",
+     "id": "D4",
+     "text": "Withdrawal email"
+    },
+    {
+     "kind": "read_document",
+     "id": "D5",
+     "text": "Acknowledgement email"
+    },
+    {
+     "kind": "read_document",
+     "id": "D6",
+     "text": "Accounts email"
+    },
+    {
+     "kind": "read_document",
+     "id": "D7",
+     "text": "Invoice"
+    },
+    {
+     "kind": "read_document",
+     "id": "D8",
+     "text": "Chat with friend"
+    },
+    {
+     "kind": "read_document",
+     "id": "D9",
+     "text": "Front desk message"
+    },
+    {
+     "kind": "read_document",
+     "id": "D10",
+     "text": "Final letter"
+    },
+    {
+     "kind": "record_fact",
+     "id": "F1",
+     "text": "Clause 2 of the enrolment agreement specifies a course fee of INR 15,000 including registration and study material."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F2",
+     "text": "Clause 3 states the Institute shall give a full refund if the student withdraws in writing before the batch start date."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F3",
+     "text": "Clause 4 states no refund is due if the student withdraws on or after the batch start date."
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "2026-08-04 is not shown in the quote. Pass date_quote with the words that give the date."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F4",
+     "text": "The batch schedule states batch DA-07 starts on 24 August 2026."
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "2026-08-18 is not shown in the quote. Pass date_quote with the words that give the date."
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "2026-09-05 is not shown in the quote. Pass date_quote with the words that give the date."
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "2026-09-05 is not shown in the quote. Pass date_quote with the words that give the date."
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "2026-08-20 is not shown in the quote. Pass date_quote with the words that give the date."
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "2026-09-12 is not shown in the quote. Pass date_quote with the words that give the date."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F5",
+     "text": "The payment receipt shows N. Shaikh paid INR 15,000 by UPI on 4 August 2026."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F6",
+     "text": "N. Shaikh emailed a withdrawal request and refund claim on 18 August 2026."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F7",
+     "text": "Bright Path accounts claimed on 5 September 2026 that records show a payment of INR 12,000."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F8",
+     "text": "Bright Path accounts claimed on 5 September 2026 that clause 3 states no refund is payable once a seat has been reserved."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F9",
+     "text": "The front desk recorded on 20 August 2026 that N. Shaikh returned the study material unopened."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F10",
+     "text": "Bright Path stated in a final letter on 12 September 2026 that the withdrawal reached them on 26 August 2026."
+    },
+    {
+     "kind": "check_quotation",
+     "id": "Q1",
+     "text": "Accounts email quotes the words \"no refund is payable once a seat has been reserved\". They do not appear in the copy of Enrolment agreement in this case."
+    },
+    {
+     "kind": "flag_contradiction",
+     "id": "X1",
+     "text": "Bright Path accounts claims clause 3 states 'no refund is payable once a seat has been reserved', whereas the actual enrolment agreement D1 clause 3 states 'The Institute shall give a full refund of the course fee if the Student withdraws in writing before the batch start date.'"
+    },
+    {
+     "kind": "flag_contradiction",
+     "id": "X2",
+     "text": "Payment receipt D2 shows INR 15,000 paid, while accounts email D6 claims INR 12,000 was paid."
+    },
+    {
+     "kind": "flag_contradiction",
+     "id": "X3",
+     "text": "Withdrawal email D4 was sent on 18 August 2026 and study material was received back on 20 August 2026 (D9), whereas Bright Path's final letter D10 claims the withdrawal reached them on 26 August 2026."
+    },
+    {
+     "kind": "finish",
+     "text": "The ledger establishes that N. Shaikh paid the full INR 15,000 course fee on 4 August 2026, submitted a written withdrawal on 18 August 2026 (before the batch start date of 24 August 2026), and returned the study material unopened on 20 August 2026. Bright Path Institute's contrary claims regarding payment amount, withdrawal date, and clause terms are contradicted by the contemporaneous documents and receipt."
+    },
+    {
+     "kind": "stage",
+     "stage": "challenge"
+    },
+    {
+     "kind": "challenge",
+     "text": "Late Receipt of Withdrawal",
+     "strength": "strong"
+    },
+    {
+     "kind": "challenge",
+     "text": "Disputed Payment Amount",
+     "strength": "moderate"
+    },
+    {
+     "kind": "stage",
+     "stage": "draft"
+    },
+    {
+     "kind": "verified",
+     "text": "11 of 12 sentences passed."
+    },
+    {
+     "kind": "blocked",
+     "text": "The batch schedule shows that batch DA-07 started on 24 August 2026.",
+     "reason": "The evidence states the batch starts on 24 August 2026, whereas the sentence states it started on that date.",
+     "by": "auditor"
+    },
+    {
+     "kind": "verified",
+     "text": "12 of 12 sentences passed."
+    },
+    {
+     "kind": "letter",
+     "text": "12 sentences passed. 1 blocked along the way."
+    },
+    {
+     "kind": "done",
+     "text": "Review finished."
+    }
+   ],
+   "found": {
+    "payment": true,
+    "quotation": true,
+    "invoice": false,
+    "date": true,
+    "receipt": false
+   },
+   "other_flags": []
+  }
+ ],
+ "clean": [
+  {
+   "status": "done",
+   "error": null,
+   "usage": {
+    "calls": 10,
+    "input_tokens": 19723,
+    "output_tokens": 3024
+   },
+   "state": {
+    "facts": [
+     {
+      "id": "F1",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The enrolment agreement specifies a course fee of INR 15,000.",
+      "doc": "D1",
+      "quote": "Clause 2. The Student shall pay a course fee of INR 15,000, which includes registration and study material.",
+      "span": {
+       "start": 124,
+       "end": 231,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": "1.5E+4",
+      "currency": "INR"
+     },
+     {
+      "id": "F2",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The enrolment agreement provides for a full refund if the student withdraws in writing before the batch start date.",
+      "doc": "D1",
+      "quote": "Clause 3. The Institute shall give a full refund of the course fee if the Student withdraws in writing before the batch start date.",
+      "span": {
+       "start": 232,
+       "end": 363,
+       "line_start": 5,
+       "line_end": 5
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F3",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The enrolment agreement states no refund is due if withdrawal is on or after the batch start date.",
+      "doc": "D1",
+      "quote": "Clause 4. No refund is due if the Student withdraws on or after the batch start date.",
+      "span": {
+       "start": 364,
+       "end": 449,
+       "line_start": 6,
+       "line_end": 6
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F4",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Batch DA-07 starts on 24 August 2026.",
+      "doc": "D3",
+      "quote": "Batch DA-07 starts on 24 August 2026.",
+      "span": {
+       "start": 62,
+       "end": 99,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "date": "2026-08-24",
+      "date_quote": "Batch DA-07 starts on 24 August 2026.",
+      "date_span": {
+       "start": 62,
+       "end": 99,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F5",
+      "kind": "quote",
+      "status": "active",
+      "statement": "N. Shaikh emailed a withdrawal request on 18 August 2026.",
+      "doc": "D4",
+      "quote": "I am withdrawing from batch DA-07 and request a full refund under clause 3.",
+      "span": {
+       "start": 119,
+       "end": 194,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": "2026-08-18",
+      "date_quote": "Date: 18 August 2026",
+      "date_span": {
+       "start": 66,
+       "end": 86,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F6",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Bright Path received the unopened study material back from N. Shaikh on 20 August 2026.",
+      "doc": "D6",
+      "quote": "Study material for DA-07 received back from N. Shaikh, unopened. Thank you.",
+      "span": {
+       "start": 68,
+       "end": 143,
+       "line_start": 2,
+       "line_end": 2
+      },
+      "date": "2026-08-20",
+      "date_quote": "[20/08/2026, 11:32]",
+      "date_span": {
+       "start": 24,
+       "end": 43,
+       "line_start": 2,
+       "line_end": 2
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F7",
+      "kind": "quote",
+      "status": "active",
+      "statement": "N. Shaikh paid INR 15,000 for the course fee on 4 August 2026.",
+      "doc": "D2",
+      "quote": "Received INR 15,000 from N. Shaikh by UPI.",
+      "span": {
+       "start": 83,
+       "end": 125,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "date": "2026-08-04",
+      "date_quote": "Date: 4 August 2026",
+      "date_span": {
+       "start": 63,
+       "end": 82,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": "1.5E+4",
+      "currency": "INR"
+     },
+     {
+      "id": "C1",
+      "kind": "calculation",
+      "status": "active",
+      "statement": "2026-08-18 is 6 days before 2026-08-24",
+      "operation": "days_between",
+      "inputs": [
+       "F4",
+       "F5"
+      ],
+      "date": null,
+      "currency": null,
+      "amount": null,
+      "value": "6"
+     }
+    ],
+    "contradictions": [],
+    "gaps": [],
+    "challenges": [
+     {
+      "title": "Withdrawal Timing and Refund Eligibility",
+      "objection": "The user asserts entitlement to a full refund under Clause 3, but this relies entirely on establishing that the withdrawal request was received before the batch start date of 24 August 2026. While the email was sent on 18 August 2026, the ledger lacks formal confirmation of receipt by Bright Path Institute prior to the start date.",
+      "strength": "moderate",
+      "targets": [
+       "F2",
+       "F4",
+       "F5",
+       "C1"
+      ],
+      "answer_with": "Provide an acknowledgment receipt or server log showing Bright Path received the withdrawal email prior to 24 August 2026."
+     }
+    ],
+    "letter": {
+     "version": 1,
+     "subject": "Request for Full Refund of Course Fee",
+     "sentences": [
+      {
+       "text": "Dear [Recipient],",
+       "role": "courtesy",
+       "cites": [],
+       "paragraph": 1,
+       "disputed": false,
+       "basis": "none"
+      },
+      {
+       "text": "I paid the course fee of INR 15,000 on 4 August 2026.",
+       "role": "claim",
+       "cites": [
+        "F1",
+        "F7"
+       ],
+       "paragraph": 1,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "The enrolment agreement specifies a course fee of INR 15,000.",
+       "role": "claim",
+       "cites": [
+        "F1"
+       ],
+       "paragraph": 1,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "The enrolment agreement provides for a full refund if the student withdraws in writing before the batch start date.",
+       "role": "claim",
+       "cites": [
+        "F2"
+       ],
+       "paragraph": 1,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Batch DA-07 starts on 24 August 2026.",
+       "role": "claim",
+       "cites": [
+        "F4"
+       ],
+       "paragraph": 1,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "[Your name] emailed a withdrawal request on 18 August 2026.",
+       "role": "claim",
+       "cites": [
+        "F5"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "2026-08-18 is 6 days before 2026-08-24.",
+       "role": "claim",
+       "cites": [
+        "C1"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "code"
+      },
+      {
+       "text": "Bright Path received the unopened study material back from [Your name] on 20 August 2026.",
+       "role": "claim",
+       "cites": [
+        "F6"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Please process my full refund of INR 15,000.",
+       "role": "request",
+       "cites": [
+        "F1",
+        "F2",
+        "F5"
+       ],
+       "paragraph": 3,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Sincerely, [Your name]",
+       "role": "courtesy",
+       "cites": [],
+       "paragraph": 3,
+       "disputed": false,
+       "basis": "none"
+      }
+     ],
+     "blocked": [
+      {
+       "text": "I paid the course fee of INR 15,000 on 4 August 2026 for batch DA-07.",
+       "reason": "It uses numbers that its citations do not contain: 7.",
+       "by": "code",
+       "round": 1
+      }
+     ],
+     "removed": 0,
+     "run": "bfb9075c428c435a906eb3acbe4ed71f"
+    },
+    "letters": [
+     {
+      "version": 1,
+      "subject": "Request for Full Refund of Course Fee",
+      "sentences": [
+       {
+        "text": "Dear [Recipient],",
+        "role": "courtesy",
+        "cites": [],
+        "paragraph": 1,
+        "disputed": false,
+        "basis": "none"
+       },
+       {
+        "text": "I paid the course fee of INR 15,000 on 4 August 2026.",
+        "role": "claim",
+        "cites": [
+         "F1",
+         "F7"
+        ],
+        "paragraph": 1,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "The enrolment agreement specifies a course fee of INR 15,000.",
+        "role": "claim",
+        "cites": [
+         "F1"
+        ],
+        "paragraph": 1,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "The enrolment agreement provides for a full refund if the student withdraws in writing before the batch start date.",
+        "role": "claim",
+        "cites": [
+         "F2"
+        ],
+        "paragraph": 1,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "Batch DA-07 starts on 24 August 2026.",
+        "role": "claim",
+        "cites": [
+         "F4"
+        ],
+        "paragraph": 1,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "[Your name] emailed a withdrawal request on 18 August 2026.",
+        "role": "claim",
+        "cites": [
+         "F5"
+        ],
+        "paragraph": 2,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "2026-08-18 is 6 days before 2026-08-24.",
+        "role": "claim",
+        "cites": [
+         "C1"
+        ],
+        "paragraph": 2,
+        "disputed": false,
+        "basis": "code"
+       },
+       {
+        "text": "Bright Path received the unopened study material back from [Your name] on 20 August 2026.",
+        "role": "claim",
+        "cites": [
+         "F6"
+        ],
+        "paragraph": 2,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "Please process my full refund of INR 15,000.",
+        "role": "request",
+        "cites": [
+         "F1",
+         "F2",
+         "F5"
+        ],
+        "paragraph": 3,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "Sincerely, [Your name]",
+        "role": "courtesy",
+        "cites": [],
+        "paragraph": 3,
+        "disputed": false,
+        "basis": "none"
+       }
+      ],
+      "blocked": [
+       {
+        "text": "I paid the course fee of INR 15,000 on 4 August 2026 for batch DA-07.",
+        "reason": "It uses numbers that its citations do not contain: 7.",
+        "by": "code",
+        "round": 1
+       }
+      ],
+      "removed": 0,
+      "run": "bfb9075c428c435a906eb3acbe4ed71f"
+     }
+    ],
+    "read_docs": [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5",
+     "D6"
+    ],
+    "history": [
+     {
+      "run": "bfb9075c428c435a906eb3acbe4ed71f",
+      "docs": [
+       "D1",
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ],
+      "facts_added": [
+       "C1",
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7"
+      ],
+      "facts_retired": [],
+      "contradictions_added": [],
+      "gaps_closed": []
+     }
+    ]
+   },
+   "refused_by_checks": 1,
+   "retries": 0,
+   "events": [
+    {
+     "kind": "stage",
+     "stage": "investigate"
+    },
+    {
+     "kind": "read_document",
+     "id": "D1",
+     "text": "Enrolment agreement"
+    },
+    {
+     "kind": "read_document",
+     "id": "D2",
+     "text": "Payment receipt"
+    },
+    {
+     "kind": "read_document",
+     "id": "D3",
+     "text": "Batch schedule"
+    },
+    {
+     "kind": "read_document",
+     "id": "D4",
+     "text": "Withdrawal email"
+    },
+    {
+     "kind": "read_document",
+     "id": "D5",
+     "text": "Acknowledgement email"
+    },
+    {
+     "kind": "read_document",
+     "id": "D6",
+     "text": "Front desk message"
+    },
+    {
+     "kind": "record_fact",
+     "id": "F1",
+     "text": "The enrolment agreement specifies a course fee of INR 15,000."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F2",
+     "text": "The enrolment agreement provides for a full refund if the student withdraws in writing before the batch start date."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F3",
+     "text": "The enrolment agreement states no refund is due if withdrawal is on or after the batch start date."
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "'2026-08-04 privilegiendate' is not a valid YYYY-MM-DD date."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F4",
+     "text": "Batch DA-07 starts on 24 August 2026."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F5",
+     "text": "N. Shaikh emailed a withdrawal request on 18 August 2026."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F6",
+     "text": "Bright Path received the unopened study material back from N. Shaikh on 20 August 2026."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F7",
+     "text": "N. Shaikh paid INR 15,000 for the course fee on 4 August 2026."
+    },
+    {
+     "kind": "calculate",
+     "id": "C1",
+     "text": "2026-08-18 is 6 days before 2026-08-24"
+    },
+    {
+     "kind": "finish",
+     "text": "N. Shaikh is fully entitled to a refund of INR 15,000 because she withdrew in writing on 18 August 2026, which is before the batch start date of 24 August 2026, and returned the study material unopened on 20 August 2026 in compliance with the enrolment agreement."
+    },
+    {
+     "kind": "stage",
+     "stage": "challenge"
+    },
+    {
+     "kind": "challenge",
+     "text": "Withdrawal Timing and Refund Eligibility",
+     "strength": "moderate"
+    },
+    {
+     "kind": "stage",
+     "stage": "draft"
+    },
+    {
+     "kind": "verified",
+     "text": "9 of 10 sentences passed."
+    },
+    {
+     "kind": "blocked",
+     "text": "I paid the course fee of INR 15,000 on 4 August 2026 for batch DA-07.",
+     "reason": "It uses numbers that its citations do not contain: 7.",
+     "by": "code"
+    },
+    {
+     "kind": "verified",
+     "text": "10 of 10 sentences passed."
+    },
+    {
+     "kind": "letter",
+     "text": "10 sentences passed. 1 blocked along the way."
+    },
+    {
+     "kind": "done",
+     "text": "Review finished."
+    }
+   ],
+   "found": {},
+   "other_flags": []
+  }
+ ]
+}
