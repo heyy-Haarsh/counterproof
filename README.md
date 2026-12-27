@@ -139,7 +139,7 @@ Download the official PDF, for example from [India Code](https://www.indiacode.n
 python -m app.law act.pdf --id ICA --act "Indian Contract Act, 1872" --source https://the-page-you-used
 ```
 
-This splits the Act into sections and saves them in `law/`. It removes page numbers, amendment footnotes and editorial brackets, so compare the sections you rely on with the PDF. Without any Act in `law/`, the law tools are switched off.
+This splits the Act into sections and saves them in `law/`. It removes page numbers, amendment footnotes, editorial brackets and amendments made by a single state, so compare the sections you rely on with the PDF. Without any Act in `law/`, the law tools are switched off.
 
 ## Deploy on Render
 

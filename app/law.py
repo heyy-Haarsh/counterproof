@@ -71,34 +71,61 @@ class Library:
 
 
 # Turning an official PDF into sections
-_START = re.compile(r"^\s*(?:\d{0,2}\[)?(\d+[A-Z]{0,2})\.\s+([^\n]{3,220}?)\.?\s*[\u2014\u2013-]{1,2}\s*(?=\S)", re.M)
-_NOTE = re.compile(r"^\s*\d+\.\s+(?:Subs|Ins|Added|Rep|Omitted|The words?|The original|For |See |Cf|Inserted|This )", re.I)
+_START = re.compile(r"^\s*(?:\d{0,2}\[)?(\d+)([A-Z]{0,2})\.\s*(?:([^\s\d(\[][^\u2014]{2,260}?)\.?\s*\u2014|(\[[^\n]*))", re.M)
+_NOTE = re.compile(r"^\s*\d{1,2}\.\s+(?:(?:Subs|Ins|Added|Rep|Omitted|Inserted)\b[. ]|(?:The words?|The original|For|See|Cf|This)\b)")
 
 
 def parse_act(pages: list[str]) -> list[dict]:
-    """Split an Act into sections. Drops page numbers, amendment footnotes and editorial brackets."""
+    """Split an Act into sections. Drops page numbers, amendment footnotes and editorial marks."""
     kept = []
     for page in pages:
         for line in page.split("\n"):
-            if _NOTE.match(line):
+            if _NOTE.match(line) or re.fullmatch(r"\s{40,}", line):
                 break  # Footnotes run to the end of the page.
-            if line.strip() and not re.fullmatch(r"\s*[\d_* ]+\s*", line):
+            if line.strip() and not re.fullmatch(r"\s*(?:[\d_* ]+|IndiaCode)\s*", line):
                 kept.append(line.rstrip())
     text = "\n".join(kept)
-    starts, sections, last = list(_START.finditer(text)), {}, 0
-    for i, m in enumerate(starts):
-        number = int(re.match(r"\d+", m[1])[0])
-        if not last <= number <= last + 40:  # A numbered list inside a section is not a new section.
+    found = list(_START.finditer(text))
+    begin = next((i for i, m in enumerate(found) if int(m[1]) == 1 and m[3]), 0)
+    found = found[begin:]  # Skip the contents page.
+    # Section numbers run in order, so a numbered list inside a section is not mistaken for a new one.
+    # A footnote marker can stick to a number, so "1151." may really be section 151.
+    def readings(m):
+        return {int(m[1][k:]) for k in range(3) if m[1][k:]}
+
+    starts, last = [], 0
+    for i, m in enumerate(found):
+        if last + 1 in readings(m):
+            n = last + 1
+        elif int(m[1]) == last and m[2]:
+            n = last
+        elif last < int(m[1]) < last + 60 and not any(last + 1 in readings(x) for x in found[i:]):
+            n = int(m[1])  # A gap left by repealed sections.
+        else:
             continue
-        body = text[m.end():next((n.start() for n in starts[i + 1:]
-                                  if number <= int(re.match(r"\d+", n[1])[0]) <= number + 40), len(text))]
-        body = re.split(r"\n\s*(?:\d?\[)?CHAPTER\s+[IVXLC]+", body)[0]
-        body = re.sub(r"\d{0,2}\[|\]", "", " ".join(body.split()))
-        body = re.sub(r"\s+(?=(?:Explanation|Illustrations?|Exception|Proviso)\b[^a-z]{0,6})", "\n", body)
-        body = re.sub(r"\s+(?=\([a-z]\)\s?[A-Z])", "\n", body)
-        sections[m[1]] = {"number": m[1], "title": " ".join(re.sub(r"\d{0,2}\[|\]", "", m[2]).split()), "text": body.strip()}
-        last = number
-    return [s for s in sections.values() if len(s["text"].split()) > 5]
+        starts.append((n, m))
+        last = n
+    sections = []
+    for (n, m), after in zip(starts, [*(x.start() for _, x in starts[1:]), len(text)]):
+        if not m[3]:
+            continue  # A repealed section: it only marks where the previous one ends.
+        # Amendments made by a single state are left out, because they are not national law.
+        body = re.split(r"\n\s*(?:\d{0,2}\[)?(?:CHAPTER\s+[IVXLC]+|STATE AMENDMENTS?)", text[m.end():after])[0].strip().split("\n")
+        while len(body) > 1 and not re.search(r"[.;:)\]\u2014*\u201d]\d{0,2}\s*$", body[-1]):
+            body.pop()  # A heading that belongs to the next group of sections.
+        sections.append({"number": f"{n}{m[2]}", "title": _tidy(m[3]), "text": _paragraphs(_tidy(" ".join(body)))})
+    return [s for s in sections if len(s["text"].split()) > 5]
+
+
+def _tidy(text: str) -> str:
+    text = re.sub(r"\d{0,2}\[|\]", "", text)
+    text = re.sub(r"(?<=[A-Za-z.])\d{1,2}(?=[\s.,;:]|$)", "", text)  # footnote markers, as in "forbidden by law4"
+    return " ".join(text.split())
+
+
+def _paragraphs(text: str) -> str:
+    text = re.sub(r"\s+(?=(?:Explanation|Illustrations?|Exception)\b[^a-z]{0,6})", "\n", text)
+    return re.sub(r"\s+(?=\([a-z]\)\s?[A-Z])", "\n", text)
 
 
 def main():
