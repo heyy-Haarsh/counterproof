@@ -307,8 +307,10 @@ class Pipeline:
             await self.llm.close()
 
     def _usage(self):
-        earlier = self.run.get("usage") or {}
-        return {k: v + earlier.get(k, 0) for k, v in self.llm.usage.items()}
+        """This run's usage, including any earlier attempt that it resumed."""
+        earlier, now = self.run.get("usage") or {}, self.llm.usage
+        models = list(dict.fromkeys([*earlier.get("models", []), *now["models"]]))
+        return {**{k: now[k] + earlier.get(k, 0) for k in now if k != "models"}, "models": models}
 
     def _fail(self, message):
         self.save()
@@ -519,10 +521,14 @@ class Pipeline:
         brief = self._brief() + "\n\nObjections from the other side:\n" + json.dumps(
             self.ledger.state["challenges"], ensure_ascii=False)
         letter = await self.llm.structured(DRAFTER, brief, Letter)
-        blocked_log = []
+        blocked_log, trace = [], []
         for round_no in range(MAX_REPAIR_ROUNDS + 1):
             sentences = [s.model_dump() for s in letter.sentences]
             problems = await self._verify(sentences)
+            trace.append([{"text": s["text"], "cites": s["cites"], "passed": i not in problems,
+                           "greeting": is_greeting(s),
+                           "reason": problems[i][0] if i in problems else None,
+                           "by": problems[i][1] if i in problems else None} for i, s in enumerate(sentences)])
             for i, (reason, by) in problems.items():
                 blocked_log.append({"text": sentences[i]["text"], "reason": reason, "by": by, "round": round_no + 1})
                 self.log("blocked", text=sentences[i]["text"], reason=reason, by=by)
@@ -539,6 +545,7 @@ class Pipeline:
             s["basis"] = self.ledger.basis(s["cites"])
         letters = self.ledger.state.setdefault("letters", [])
         self.ledger.state["letter"] = {"version": len(letters) + 1, "subject": letter.subject, "sentences": kept, "blocked": blocked_log,
+                                       "trace": trace,
                                        "removed": len(problems), "run": self.run["id"]}
         letters.append(self.ledger.state["letter"])  # Earlier versions are never overwritten.
         self.log("letter", text=f"{len(kept)} sentences passed. {len(blocked_log)} blocked along the way.")

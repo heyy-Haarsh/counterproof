@@ -1,9 +1,11 @@
 """HTTP API and static page."""
 import asyncio
 import io
+import json
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.responses import FileResponse
@@ -16,11 +18,17 @@ from .llm import LLM
 from .store import Store
 
 ROOT = Path(__file__).parent
-SAMPLE = ROOT.parent / "sample"
-SAMPLE_TITLE = "Sample: withheld rental deposit"
-SAMPLE_GOAL = "Get the rest of my security deposit back from my former landlord."
-SAMPLE_DOCS = ["Rental agreement extract", "Chat with landlord", "Move-out checklist", "Bank entries"]
-SAMPLE_REPLY = "Landlord's reply email"
+SAMPLE, DEMO = ROOT.parent / "sample", ROOT.parent / "demo"
+SAMPLES = {
+    "deposit": {"title": "Withheld rental deposit", "folder": "",
+                "goal": "Get the rest of my security deposit back from my former landlord.",
+                "documents": ["Rental agreement extract", "Chat with landlord", "Move-out checklist", "Bank entries"],
+                "reply": "Landlord's reply email", "prompt": "The landlord has replied"},
+    "invoice": {"title": "Unpaid supplier invoice", "folder": "invoice",
+                "goal": "Get Veda Foods to pay the outstanding balance on invoice NP-204.",
+                "documents": ["Supply agreement", "Invoice NP-204", "Signed delivery note", "Bank entry"],
+                "reply": "Buyer's reply email", "prompt": "The buyer has replied"},
+}
 
 log = logging.getLogger("counterproof")
 store: Store
@@ -32,6 +40,8 @@ async def lifespan(_):
     global store
     store = Store(config.database_url())
     store.interrupt_running()
+    for path in sorted(DEMO.glob("*.json")):
+        store.import_case(json.loads(path.read_text(encoding="utf-8")))
     yield
     for t in tasks:
         t.cancel()
@@ -57,12 +67,20 @@ def need_case(cid):
     return case
 
 
+def editable(cid):
+    """Recorded demos are shared by every visitor, so nobody may change them."""
+    case = need_case(cid)
+    if case["state"].get("recorded"):
+        raise HTTPException(403, "This is a recorded review. Run your own copy to make changes.")
+    return case
+
+
 def busy(cid):
     return any(r["status"] == "running" for r in store.case_runs(cid))
 
 
 def add_document(cid, name, text):
-    need_case(cid)
+    editable(cid)
     if busy(cid):
         raise HTTPException(409, "Wait for the current review to finish before adding documents.")
     text = text.replace("\r\n", "\n").replace("\x00", "").strip()
@@ -78,8 +96,8 @@ def add_document(cid, name, text):
     return {"label": store.add_doc(cid, name, text)}
 
 
-def sample_text(name):
-    return (SAMPLE / (name.lower().replace(" ", "-").replace("'", "") + ".txt")).read_text(encoding="utf-8")
+def sample_text(key, name):
+    return (SAMPLE / SAMPLES[key]["folder"] / (name.lower().replace(" ", "-").replace("'", "") + ".txt")).read_text(encoding="utf-8")
 
 
 @app.get("/api/health")
@@ -92,13 +110,36 @@ def create_case(body: NewCase):
     return {"id": store.create_case(body.title.strip(), body.goal.strip())}
 
 
+@app.get("/api/demos")
+def demos():
+    """Finished reviews recorded from real runs. Opening one uses no model quota."""
+    found = []
+    for path in sorted(DEMO.glob("*.json")):
+        case = store.case(f"demo-{path.stem}")
+        if case:
+            state = case["state"]
+            found.append({"id": case["id"], "title": case["title"], "documents": len(state["read_docs"]),
+                          "contradictions": sum(c["status"] == "active" for c in state["contradictions"]),
+                          "versions": len(state["letters"])})
+    return found
+
+
 @app.post("/api/cases/sample", status_code=201)
-def create_sample():
+def create_sample(key: Literal["deposit", "invoice"] = "deposit"):
     """Loads fictional input documents only. Every result still comes from a live run."""
-    cid = store.create_case(SAMPLE_TITLE, SAMPLE_GOAL, sample=True)
-    for name in SAMPLE_DOCS:
-        add_document(cid, name, sample_text(name))
+    sample = SAMPLES[key]
+    cid = store.create_case("Sample: " + sample["title"].lower(), sample["goal"], sample=True)
+    store.save_state(cid, {**store.case(cid)["state"], "sample": key})
+    for name in sample["documents"]:
+        add_document(cid, name, sample_text(key, name))
     return {"id": cid}
+
+
+def pending_reply(case, docs):
+    """The sample's second act: the other side's reply, until it has been added."""
+    key = case["state"].get("sample", "deposit") if case["sample"] else None
+    if key and not case["state"].get("recorded") and all(d["name"] != SAMPLES[key]["reply"] for d in docs):
+        return key
 
 
 @app.get("/api/cases/{cid}")
@@ -109,12 +150,13 @@ def get_case(cid: str):
     return {"id": cid, "title": case["title"], "goal": case["goal"], "state": case["state"],
             "documents": [{k: d[k] for k in ("label", "name", "text")} for d in docs],
             "run": {k: history[-1][k] for k in ("id", "status", "stage", "error", "usage")} if history else None,
-            "sample_reply_available": bool(case["sample"]) and all(d["name"] != SAMPLE_REPLY for d in docs)}
+            "reply": SAMPLES[key]["prompt"] if (key := pending_reply(case, docs)) else None,
+            "sample": case["state"].get("sample"), "recorded": case["state"].get("recorded")}
 
 
 @app.delete("/api/cases/{cid}", status_code=204)
 def delete_case(cid: str):
-    need_case(cid)
+    editable(cid)
     if busy(cid):
         raise HTTPException(409, "Wait for the current review to finish before deleting.")
     store.delete_case(cid)
@@ -145,9 +187,10 @@ def upload(cid: str, file: UploadFile):
 
 @app.post("/api/cases/{cid}/sample-reply", status_code=201)
 def add_sample_reply(cid: str):
-    if not need_case(cid)["sample"]:
-        raise HTTPException(400, "Only the sample case has a sample reply.")
-    return add_document(cid, SAMPLE_REPLY, sample_text(SAMPLE_REPLY))
+    key = pending_reply(need_case(cid), store.docs(cid))
+    if not key:
+        raise HTTPException(409, "There is no sample reply left to add to this case.")
+    return add_document(cid, SAMPLES[key]["reply"], sample_text(key, SAMPLES[key]["reply"]))
 
 
 def launch(cid, rid):
@@ -164,7 +207,7 @@ def launch(cid, rid):
 
 
 def check_can_run(cid):
-    case = need_case(cid)
+    case = editable(cid)
     if busy(cid):
         raise HTTPException(409, "A review is already running.")
     if not config.providers():

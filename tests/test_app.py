@@ -268,6 +268,8 @@ def test_full_case_then_new_evidence(web):
     assert any(e["kind"] == "rejected" for e in run["events"])
     assert [b["text"] for b in state["letter"]["blocked"]] == ["You have ignored me for 90 days."]
     assert len(state["letter"]["sentences"]) == 5
+    first, second = state["letter"]["trace"]
+    assert [t["by"] for t in first if not t["passed"]] == ["code"] and all(t["passed"] for t in second)
 
     assert web.post(f"/api/cases/{cid}/sample-reply").status_code == 201
     assert web.post(f"/api/cases/{cid}/sample-reply").status_code == 409
@@ -286,6 +288,33 @@ def test_full_case_then_new_evidence(web):
     assert [s["basis"] for s in state["letter"]["sentences"]] == ["code", "quote", "code", "code"]
     assert [v["version"] for v in state["letters"]] == [1, 2]
     assert state["letters"][0]["sentences"][0]["text"] == "Dear [Recipient],"  # version 1 is still there
+
+
+def test_recorded_demo_is_shown_but_never_changed(web, monkeypatch, tmp_path):
+    from bench import dev
+    monkeypatch.setattr(main, "DEMO", tmp_path / "demo")
+    cid = web.post("/api/cases/sample").json()["id"]
+    assert review(web, f"/api/cases/{cid}/runs", FIRST_REVIEW)["status"] == "done"
+    dev.record_demo(cid)
+    assert web.get("/api/demos").json()[0]["id"] == "demo-deposit"
+    demo, live = (web.get(f"/api/cases/{i}").json() for i in ("demo-deposit", cid))
+    assert demo["recorded"]["models"] and not live["recorded"] and not demo["reply"]
+    assert demo["state"]["facts"] == live["state"]["facts"]
+    assert len(web.get("/api/runs/demo-deposit-1/events").json()["events"]) == len(
+        web.get(f"/api/runs/{live['run']['id']}/events").json()["events"])
+    url = "/api/cases/demo-deposit"
+    assert web.post(f"{url}/runs").status_code == web.delete(url).status_code == 403
+    assert web.post(f"{url}/documents", json={"name": "a", "text": "hello"}).status_code == 403
+    main.store.import_case(__import__("json").loads((tmp_path / "demo" / "deposit.json").read_text(encoding="utf-8")))
+    assert len(main.store.docs("demo-deposit")) == 4  # a restart replaces the copy, it does not duplicate it
+
+
+def test_every_sample_loads(web):
+    for key, sample in main.SAMPLES.items():
+        cid = web.post(f"/api/cases/sample?key={key}").json()["id"]
+        assert web.get(f"/api/cases/{cid}").json()["reply"] == sample["prompt"]
+        assert web.post(f"/api/cases/{cid}/sample-reply").status_code == 201
+        assert web.get(f"/api/cases/{cid}").json()["reply"] is None
 
 
 def test_failed_run_resumes_at_the_failed_stage(web):

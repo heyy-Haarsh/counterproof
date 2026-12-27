@@ -1,8 +1,18 @@
 # Counterproof
 
-Counterproof turns the messy evidence of an everyday dispute into a case you can defend. Add chats, receipts, agreements and emails. A team of agents extracts facts, finds contradictions and gaps, argues the other side against you, and drafts a letter in which every claim points to the words that prove it.
+**AI agents that may only say what they can prove.**
+
+Counterproof is a claim-checking pipeline for AI agents, shown on disputes. Agents propose facts and arguments. Code refuses quotes that don't exist, numbers that don't match and claims without a source. A separate auditor agent then judges whether the wording is fair.
+
+Add the chats, invoices, contracts and emails from a dispute. Five agents build the case, argue against it, and write a letter in which every claim points to the words that prove it. When the other side replies, the case updates and keeps its history.
+
+Two fictional cases are included: a withheld rental deposit, and a supplier invoice that a business customer refuses to pay in full.
 
 Built solo for the Zyrelyx Global AI Hackathon, December 2026.
+
+## Where it could go
+
+Unpaid invoices, chargebacks, insurance claims and audit responses share the same shape: documents from two sides, and a written answer that must not overstate them. Only the two dispute cases are built and tested. The others would need their own documents and tests.
 
 ## Why it isn't a prompt wrapper
 
@@ -45,7 +55,15 @@ flowchart LR
 | `app/store.py` | Cases, documents, runs and events |
 | `app/main.py` | HTTP API and limits |
 | `app/static/index.html` | Interface |
+| `sample/`, `demo/` | Fictional input documents, and finished reviews recorded from real runs |
 | `bench/` | Evidence test: 10 documents with planted problems, and its answer key |
+
+## What you can inspect
+
+- **Every check:** beside each letter, every sentence of every draft, whether it passed, and which check blocked it and why.
+- **Agents at work:** each agent's tool calls as they happen, including proposals that code refused.
+- **Letter versions:** switch between versions and see the facts that each review added.
+- **Finished cases:** recordings of real reviews, saved by `bench/dev.py` without edits. They open instantly and use no model quota.
 
 ## When things go wrong
 
@@ -124,6 +142,7 @@ Run one server process, because reviews run inside it.
 - The checks prove that a quote exists and that numbers match. Whether a paraphrase is fair is judged by the auditor model, which can be wrong. Read the letter before sending it.
 - It can't tell whether a document is genuine.
 - Scanned PDFs and images are not read.
+- Free Gemini quotas are small, so the public demo limits live reviews per day.
 - Cases have no login. Anyone with the link can open one, so use sample or redacted documents in the public demo.
 - It does not give legal advice or cite laws.
 

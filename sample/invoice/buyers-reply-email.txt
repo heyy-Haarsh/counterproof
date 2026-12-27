@@ -1,0 +1,14 @@
+FICTIONAL SAMPLE DOCUMENT
+From: Veda Foods, Accounts Payable
+To: Northline Packaging
+Date: 10 December 2026
+Subject: Re: Balance on NP-204
+
+We received only 4,600 cartons, and many were damaged.
+Clause 6 of the agreement says "the Buyer may withhold the full balance if any carton is damaged".
+Our deductions are:
+Short delivery: INR 16,000
+Damaged cartons: INR 24,000
+Handling charge: INR 10,000
+Total deductions: INR 80,000
+No further payment is due.

@@ -62,6 +62,20 @@ class Store:
                                        state=empty_state(), created_at=now()))
         return cid
 
+    # recorded demo cases
+    def export_case(self, cid) -> dict:
+        """Everything a finished case contains, so a real review can be shown again without a model call."""
+        history = self.case_runs(cid)
+        return {"case": self.case(cid), "documents": [{k: v for k, v in d.items() if k != "pk"} for d in self.docs(cid)],
+                "runs": history, "events": [{k: v for k, v in e.items() if k != "id"}
+                                            for r in history for e in self.events_after(r["id"])]}
+
+    def import_case(self, data: dict):
+        """Load a recorded case, replacing any earlier copy with the same ID."""
+        self.delete_case(data["case"]["id"])
+        rows = [(cases, [data["case"]]), (documents, data["documents"]), (runs, data["runs"]), (events, data["events"])]
+        self._run(*[insert(table).values(row) for table, group in rows for row in group])
+
     def case(self, cid):
         return self._one(select(cases).where(cases.c.id == cid))
 

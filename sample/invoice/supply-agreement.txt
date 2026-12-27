@@ -1,0 +1,7 @@
+FICTIONAL SAMPLE DOCUMENT
+Supply agreement (extract)
+Supplier: Northline Packaging. Buyer: Veda Foods.
+Clause 2. The price is INR 40 per carton.
+Clause 3. The Buyer shall pay each invoice in full within 30 days of delivery.
+Clause 6. The Buyer shall report damaged cartons in writing within 5 days of delivery. The Supplier shall credit damaged cartons at the carton price.
+Clause 9. The Buyer may not make any other deduction without the Supplier's written consent.

@@ -5,134 +5,232 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Counterproof</title>
 <meta name="description" content="Build a dispute case where every claim is tied to your evidence.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b2a5c'/><rect x='6' y='13' width='20' height='8' fill='%23ffe14d'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%232b1038'/><path d='M8 17l5 5L25 10' fill='none' stroke='%23ffd02e' stroke-width='4.5'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
 <style>
-:root{--desk:#dfe6ee;--paper:#fff;--ink:#1b2a5c;--soft:#56628a;--line:#bcc7d8;--mark:#ffe14d;--red:#b3261e;--redbg:#fbe4e1;--green:#17694f;
---ui:"Familjen Grotesk",system-ui,sans-serif;--letter:"Literata",Georgia,serif}
+:root{--plum:#2b1038;--plum2:#4a2a5e;--soft:#6a5678;--lilac:#e9e1fb;--lilac2:#d3c4f4;--paper:#fff;--mark:#ffd02e;--tom:#d4301a;--blush:#ffe2da;
+--ui:"Bricolage Grotesque",system-ui,sans-serif;--letter:"Literata",Georgia,serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--desk);color:var(--ink);font:400 16px/1.45 var(--ui)}
-h1,h2,h3,p{margin:0}h2{font-size:20px;line-height:1.25}h3{font-size:16px}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1.5px solid var(--ink);background:transparent;border-radius:6px;padding:8px 14px;font-weight:600}
-button:hover{background:#ffffff90}button:disabled{opacity:.45;cursor:default}
-.main{background:var(--ink);color:#fff}.main:hover{background:#2c3f80}
-.plain{border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-weight:500}.plain:hover{background:none}
-:focus-visible{outline:3px solid #3f6fe0;outline-offset:2px}
-input,textarea{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:10px 12px}
-label{display:block;font-weight:600;margin:14px 0 5px}
-.quiet{color:var(--soft)}
-#error{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--red);color:#fff;padding:12px 18px;border-radius:6px;max-width:min(560px,92vw);z-index:9}
-/* start */
-#start{max-width:1080px;margin:auto;padding:9vh 24px 60px;display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:start}
-#start h1{font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
-#start .lead{font-size:19px;margin:22px 0 28px;max-width:34em}
-.demo{font:400 18px/1.75 var(--letter);background:var(--paper);padding:24px 28px;max-width:32em}
-.demo mark,.src mark{background:var(--mark);color:inherit;padding:2px 1px}
-.demo s{color:var(--red);text-decoration-thickness:2px}
-form.new{background:#eef2f7;padding:26px 28px;border-radius:10px}
-.or{display:flex;gap:18px;align-items:center;margin-top:20px;flex-wrap:wrap}
-#recent{margin-top:26px}#recent button{display:block;text-align:left}
+body{margin:0;background:var(--lilac);color:var(--plum);font:400 16px/1.45 var(--ui)}
+body.home{background:var(--mark)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h2{font-size:30px;line-height:1.02;font-weight:800;font-stretch:86%;letter-spacing:-.012em}h3{font-size:18px;line-height:1.2;font-weight:700}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid #6a3df0;outline-offset:3px;border-radius:4px}
+.btn{background:var(--plum);color:#fff;font-weight:700;padding:13px 22px;border-radius:99px;transition:transform .15s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}.btn.y{background:var(--mark);color:var(--plum)}.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.link{text-decoration:underline;text-underline-offset:3px;font-weight:600}.quiet{color:var(--soft)}
+input,textarea{width:100%;background:#fff;border:2px solid var(--lilac2);border-radius:8px;padding:11px 13px}input:focus,textarea:focus{border-color:var(--plum);outline:0}
+label{display:block;font-weight:700;margin:16px 0 6px}
+.stk{display:inline-grid;place-items:center;min-width:1.65em;height:1.65em;padding:0 .3em;border-radius:3px;background:var(--mark);font:800 13px/1 var(--ui);color:var(--plum);transform:rotate(-4deg)}
+.stk.c{background:var(--plum);color:#fff}
+#thread{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#thread path{fill:none;stroke:var(--tom);stroke-width:2.5;stroke-linecap:round}#thread circle{fill:var(--tom)}
+#thread .new{stroke-dasharray:1;animation:pull .5s cubic-bezier(.3,.8,.3,1)}
+@keyframes pull{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#error{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--tom);color:#fff;font-weight:600;padding:14px 22px;border-radius:8px;max-width:min(580px,92vw);z-index:20}
+
+/* home */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px)}
+.logo{font-weight:800;font-size:21px;font-stretch:85%;letter-spacing:-.02em}
+.hero{padding:clamp(8px,2vh,28px) clamp(20px,4vw,56px) 64px}
+.hero h1{font-size:clamp(56px,12vw,196px);line-height:.88;font-weight:800;font-stretch:88%;letter-spacing:-.022em;margin-left:-.03em;text-wrap:balance}
+.hrow{display:grid;grid-template-columns:minmax(260px,.62fr) 1fr;gap:clamp(28px,5vw,84px);margin-top:clamp(28px,5vh,56px);align-items:start}
+.lead{font-size:20px;line-height:1.38;max-width:25em}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.stage{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(36px,6vw,96px);align-items:start}
+.sheet{background:var(--paper);box-shadow:0 2px 0 #2b103826}
+.stage .sheet{padding:26px 28px 30px;font:400 18px/1.62 var(--letter);rotate:-1.2deg}
+.stage .sheet button{display:block;margin:0 0 14px;position:relative}.stage .sheet button:last-of-type{margin:0}
+.stage .sheet span{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 0/0 100%;transition:background-size .5s;padding:1px 0}
+.stage .on span{background-size:100% 100%}.stage .bad.on span{background:none;text-decoration:line-through;text-decoration-color:var(--tom);text-decoration-thickness:3px;color:var(--soft)}
+.stamp{display:inline-block;font:800 17px/1 var(--ui);color:var(--tom);border:3px solid var(--tom);border-radius:6px;padding:7px 11px;rotate:-7deg;background:#fff}
+.stage .bad{width:fit-content}.stage .stamp{position:absolute;left:calc(100% - 4px);top:-3px;opacity:0;scale:1.7;transition:.22s cubic-bezier(.3,1.6,.5,1)}.stage .bad.on .stamp{opacity:1;scale:1}
+.minis{display:grid;gap:18px}.mini{background:#fff;padding:16px 18px;font-size:15px;line-height:1.5;position:relative;rotate:1.4deg;box-shadow:0 2px 0 #2b103826}.mini+.mini{rotate:-1deg}
+.mini .stk{background:var(--plum);color:var(--mark);position:absolute;right:-8px;top:-10px;font-size:18px}.mini b{display:block}.mini mark{background:none}.mini.on mark{background:var(--mark)}
+.cap{font-size:14px;margin-top:16px}
+.how{background:var(--plum);color:#fff;padding:64px clamp(20px,4vw,56px)}
+.how h2{font-size:clamp(36px,5vw,68px);max-width:13em}.how ol{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:44px}
+.how li p{color:#d9cbe6;margin-top:6px}.how li h3{margin-top:16px}
+.tok{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--mark);color:var(--plum);flex:none}
+.tok svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.tok.r{background:var(--tom);color:#fff}
+.after{background:var(--lilac);padding:44px clamp(20px,4vw,56px) 56px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.after li button{font-weight:600;padding:8px 0}
+
+.cases{background:#fff;padding:56px clamp(20px,4vw,56px) 60px}.cases h2{font-size:clamp(34px,4.4vw,58px)}
+.cases ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:28px}
+.cases li{background:var(--lilac);padding:26px 28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}.cases li:nth-child(even){background:var(--mark)}
+.cases h3{font-size:27px;font-weight:800;font-stretch:86%}.cases .or{margin-top:auto;padding-top:8px;flex-wrap:wrap}
 /* case */
-header{display:flex;gap:20px;align-items:center;padding:14px 24px;background:var(--ink);color:#fff}
-header .home{border:0;color:#fff;padding:0;font-size:18px}header .home:hover{background:none}
-header .t{flex:1;min-width:0}header h1{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-header p{font-size:14px;color:#c9d3ee;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#run{background:var(--mark);color:var(--ink);border-color:var(--mark)}#run:hover{background:#ffec85}
-#status{padding:12px 24px;background:#cbd6e6;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-#status.bad{background:var(--redbg)}
-.desk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:24px;align-items:start;max-width:1500px;margin:auto}
-nav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
-nav button{border-color:transparent;font-weight:500;padding:7px 12px}
-nav button[aria-selected=true]{background:var(--ink);color:#fff}
-.sheet{background:var(--paper);padding:34px clamp(20px,4vw,48px);min-height:420px}
-.right{position:sticky;top:16px}
-.letter{font:400 17.5px/1.75 var(--letter);max-width:38em}
-.letter h2{font:600 20px/1.35 var(--letter);margin-bottom:18px}.letter p{margin:0 0 1em}
-.sen{cursor:pointer;border-bottom:2px solid var(--mark);transition:background .15s}
-.sen:hover,.sen.on{background:var(--mark)}
-.sen.disputed{border-bottom:2px dashed var(--red)}
-.sen.free{border:0;cursor:default;background:none}
-.key{font-size:14px;color:var(--soft);display:flex;gap:18px;flex-wrap:wrap;margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.key i{font-style:normal;border-bottom:2px solid var(--mark)}.key i.d{border-bottom:2px dashed var(--red)}
-.blocked{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
-.blocked li,.list li{margin:0 0 16px}.blocked s{color:var(--red)}
-.blocked ul,.list{list-style:none;padding:0;margin:12px 0 0}
-.acts{display:flex;gap:12px;margin-top:24px}
-.list button.fact{display:block;width:100%;text-align:left;border:0;padding:10px 12px;margin:0 -12px;font-weight:400}
-.list button.fact:hover,.list button.fact.on{background:#fff6bf}
-.list .id{font-weight:700;display:inline-block;min-width:2.4em}
-.retired{opacity:.6;text-decoration:line-through}
-.sec{margin-top:32px}.sec:first-child{margin-top:0}
-.ref{border:0;padding:0 2px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.docs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.docs button{font-weight:500;padding:6px 11px;border-color:var(--line);background:#eef2f7;font-size:15px}
-.vers{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.vers button{padding:4px 10px;font-weight:500;font-size:15px;border-color:var(--line)}
-.vers button[aria-pressed=true]{border-color:var(--ink)}.why{margin-bottom:8px}.why .quiet{font-size:14.5px}
-.docs button[aria-pressed=true]{border-color:var(--ink);background:#fff}
-.src{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.65;max-height:62vh;overflow:auto;padding:26px 28px;background:#fff}
-.src mark{animation:swipe .35s ease-out}
-@keyframes swipe{from{background-size:0 100%}to{background-size:100% 100%}}
-.src mark{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 0/100% 100%}
-.proof{margin-bottom:12px;background:#eef2f7;padding:12px 16px;border-radius:6px}
-.log{list-style:none;margin:0;padding:0}.log li{padding:7px 0;border-bottom:1px solid #e6ebf2;overflow-wrap:anywhere}
-.log b{font-weight:600}.log .bad{color:var(--red)}.log .st{font-size:18px;font-weight:700;padding-top:22px}
-dialog{border:0;border-radius:10px;padding:26px 28px;width:min(600px,94vw);color:var(--ink);background:#eef2f7}
-dialog::backdrop{background:#1b2a5c99}
-.foot{padding:0 24px 32px;max-width:1500px;margin:auto;font-size:14px;color:var(--soft)}
-@media(max-width:860px){#start,.desk{grid-template-columns:minmax(0,1fr);gap:32px}#start{padding-top:36px}.desk{padding:16px}.right{position:static}header{flex-wrap:wrap;padding:12px 16px}header .t{order:3;flex-basis:100%}#run{margin-left:auto}}
+header{background:var(--plum);color:#fff;display:flex;align-items:center;gap:26px;padding:15px 26px}
+header .t{flex:1;min-width:0}header h1{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header p{font-size:15px;color:#d9cbe6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#status{padding:13px 26px;background:var(--mark);display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-weight:600}
+#status.rec{background:var(--lilac2)}#status.bad{background:var(--tom);color:#fff}#status .btn{padding:8px 16px}
+.desk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);padding:26px 26px 40px;align-items:start;max-width:1560px;margin:auto}
+nav{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:20px}
+nav button{font-size:clamp(21px,2vw,27px);font-weight:800;font-stretch:86%;letter-spacing:-.012em;color:#77628a;padding-bottom:3px}
+nav button:hover{color:var(--plum)}nav button[aria-selected=true]{color:var(--plum);box-shadow:inset 0 -.36em var(--mark)}
+nav sup{font-size:13px;font-weight:700;letter-spacing:0;margin-left:3px}
+.right{position:sticky;top:18px}
+.lsheet{padding:clamp(26px,3.6vw,54px)}
+.letter{font:400 18px/1.82 var(--letter);max-width:37em}.letter h2{font:600 23px/1.3 var(--letter);letter-spacing:0;margin-bottom:22px}.letter p{margin:0 0 1.05em}
+.sen{cursor:pointer;background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 100%/100% 3px;transition:background-size .22s;padding-bottom:1px}
+.sen:hover,.sen.on{background-size:100% 100%}
+.sen.disputed{background-image:linear-gradient(90deg,var(--tom) 62%,transparent 0);background-size:9px 2.5px;background-repeat:repeat-x}
+.sen.disputed:hover,.sen.disputed.on{background-color:var(--mark)}
+.sen .stk{font-size:11px;margin-left:4px;vertical-align:2px}
+.key{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;margin-bottom:20px}.key .sen{cursor:default}
+.vers{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.vers button{font-weight:700;padding:6px 14px;border-radius:99px;background:var(--lilac2)}.vers button[aria-pressed=true]{background:var(--plum);color:#fff}
+.diff{margin-bottom:18px;font-weight:600;max-width:44em}
+.cuts{margin-top:44px}.cuts ul{margin-top:18px;display:grid;gap:14px}
+.cut{background:#fff;padding:16px 20px;max-width:42em;clip-path:polygon(0 6%,2% 0,98% 3%,100% 95%,97% 100%,1% 97%)}.cut:nth-child(odd){rotate:-.6deg}.cut:nth-child(even){rotate:.5deg;margin-left:22px}
+.cut s{font-family:var(--letter);color:var(--soft);text-decoration-color:var(--tom);text-decoration-thickness:2px}.cut div{color:var(--tom);font-weight:600;margin-top:6px;font-size:15px}.cut.old s{text-decoration:none}
+.sec+.sec{margin-top:52px}.sec>h2{margin-bottom:18px}
+.vs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:26px;position:relative}
+.vs>button{padding:20px 22px;background:#fff;min-height:110px;font-size:17px;line-height:1.35}.vs>button:nth-child(1){padding-right:36px}.vs>button:nth-child(2){padding-left:38px;background:var(--plum);color:#fff}
+.vs>button{align-content:start}.vs>button:nth-child(2) .stk.c{background:#fff;color:var(--plum)}.vs>button:hover{box-shadow:inset 0 0 0 3px var(--mark)}.vs .stk{margin-bottom:10px;font-size:15px}
+.vs .bolt{position:absolute;left:50%;top:50%;translate:-50% -50%;width:42px;height:42px;border-radius:50%;background:var(--tom);color:#fff;display:grid;place-items:center;font-weight:800;pointer-events:none}
+.vs .why{grid-column:1/-1;background:var(--blush);padding:14px 22px}
+.gap{border:2.5px dashed var(--plum);padding:18px 22px;margin-bottom:14px}.gap p{margin-top:4px}
+.line{border-left:4px solid var(--plum);margin-left:8px}
+.line li{position:relative;padding:0 0 20px 26px}.line li:before{content:"";position:absolute;left:-10px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--mark);border:3px solid var(--plum)}
+.line li.hot:before{background:var(--tom)}.line b{display:block;font-size:15px}.line button:hover,.fact:hover{background:#ffe88f}
+.fact{display:grid;grid-template-columns:auto 1fr;gap:14px;width:100%;padding:11px 8px;border-bottom:1.5px solid var(--lilac2);align-items:start}.fact.on{background:var(--mark)}
+.retired{text-decoration:line-through;color:var(--soft)}
+.opp{background:var(--tom);color:#fff;padding:clamp(28px,4vw,58px)}.opp h2{font-size:clamp(34px,4.4vw,62px);line-height:.92}
+.opp li{margin-top:40px}.opp h3{font-size:25px;font-weight:800;font-stretch:85%}.opp p{font-size:18px;margin-top:8px;max-width:34em}
+.opp .ans{background:#fff;color:var(--plum);padding:14px 18px;margin-top:16px;font-size:16px}.opp .stk{margin-right:6px}
+.live{background:var(--plum);color:#fff;padding:clamp(24px,3vw,44px)}
+.crew{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center}.crew .tok{margin:0 auto 10px;opacity:.28;transition:.3s}.crew>div{font-size:15px;font-weight:600;color:#b9a6c9}
+.crew .done .tok{opacity:1}.crew .now .tok{opacity:1;animation:hop .8s infinite alternate cubic-bezier(.3,0,.4,1)}.crew .now{color:#fff}.crew .done{color:#fff}
+@keyframes hop{to{transform:translateY(-10px)}}
+.tally{display:flex;gap:44px;margin:34px 0 24px;flex-wrap:wrap}.tally b{display:block;font-size:58px;line-height:.9;font-weight:800;font-stretch:75%;letter-spacing:-.03em}.tally .no b{color:#ff8b76}
+.feed li{padding:9px 0;border-top:1.5px solid #ffffff2b;display:grid;grid-template-columns:132px 1fr;gap:14px;overflow-wrap:anywhere}.feed b{color:var(--mark)}.feed .bad b{color:#ff8b76}
+.feed .st{display:block;font-size:25px;font-weight:800;font-stretch:80%;padding:28px 0 10px;border:0}
+.feed small{display:block;font-size:15px;color:#d9cbe6}
+.tabsx{display:flex;gap:5px;flex-wrap:wrap;padding-left:10px}
+.tabsx button{background:var(--lilac2);font-weight:700;padding:9px 13px 8px;border-radius:9px 9px 0 0;display:flex;gap:8px;align-items:center}
+.tabsx button[aria-pressed=true]{background:#fff}.tabsx .add{background:var(--plum);color:#fff}
+.src{background:#fff;padding:26px 28px 30px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.7;max-height:64vh;overflow:auto}
+.src mark{color:inherit;background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 0/100% 100%;padding:3px 0;animation:swipe .45s ease-out}@keyframes swipe{from{background-size:0 100%}}
+.dn{font-size:21px;font-weight:800;font-stretch:82%;background:#fff;padding:22px 28px 0}
+.proof{background:var(--plum);color:#fff;padding:18px 22px;margin-bottom:18px}.proof>div+div{margin-top:12px}.proof small{display:block;font-size:14.5px;color:#d9cbe6}
+.land{background:var(--mark);display:block;width:100%;padding:18px 22px;margin-top:18px;font-weight:700;font-size:18px}.land small{display:block;font-weight:500;font-size:15px}.land:hover{background:#ffdb5e}
+.pane{display:flex;gap:22px;margin-bottom:14px}.pane button{font-weight:700;padding:2px 0;color:var(--soft)}.pane button[aria-pressed=true]{color:var(--plum);box-shadow:inset 0 -3px var(--plum)}
+.checks{background:#fff;padding:24px 26px;max-height:78vh;overflow:auto}.checks h3+p{margin:4px 0 14px}.checks ul+h3{margin-top:34px}
+.chk{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px 0;border-top:1.5px solid var(--lilac);width:100%;align-items:start}
+.chk i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 var(--ui);color:#fff;background:#14734a}.chk small{display:block;font-size:14.5px;margin-top:3px;color:#14734a;font-weight:600}
+.chk.no i{background:var(--tom)}.chk.no small{color:var(--tom)}.chk.no s{text-decoration-color:var(--tom)}.chk.na i{background:var(--lilac2)}.chk.na small{color:var(--soft)}button.chk:hover{background:#f6f1ff}
+.passed{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin-bottom:18px;font-weight:600}
+details{margin-bottom:20px}summary{cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}details .fact{background:#fff;padding:11px 14px}
+.foot{padding:0 26px 36px;max-width:1560px;margin:auto;font-size:15px;color:var(--soft)}
+.empty{padding:clamp(34px,6vw,84px)}.empty h2{font-size:clamp(38px,5vw,70px);line-height:.92}.empty p{font-size:18px;margin:16px 0 26px;max-width:30em}
+dialog{border:0;border-radius:0;padding:32px 34px;width:min(600px,94vw);color:var(--plum);background:var(--lilac)}dialog::backdrop{background:#2b1038cc}
+.or{display:flex;gap:20px;align-items:center;margin-top:24px}
+@media(max-width:940px){.hrow,.desk,.after{grid-template-columns:minmax(0,1fr)}.right{position:static}.how ol{grid-template-columns:1fr 1fr}#thread{display:none}.after{gap:32px}}
+@media(max-width:560px){.stage{grid-template-columns:1fr;gap:26px}.stage .stamp{left:calc(100% - 22px)}header{flex-wrap:wrap;gap:8px 14px;padding:14px 18px}header .t{order:3;flex-basis:100%}#run{margin-left:auto;padding:9px 16px}.desk{padding:20px 14px}nav{gap:16px}.vs{grid-template-columns:1fr}.how ol{grid-template-columns:1fr}.crew .tok{width:46px;height:46px}.crew .tok svg{width:23px;height:23px}.crew>div{font-size:12.5px}.feed li{grid-template-columns:1fr;gap:0}.tally{gap:26px}.tally b{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<main id="start" hidden>
-  <div>
-    <h1>Win the argument with what you can prove</h1>
-    <p class="lead">Add the messages, receipts and emails from a dispute. Counterproof finds the facts, argues the other side against you, and drafts a letter in which every claim points to your evidence.</p>
-    <p class="demo"><mark>You received both sets of keys on 30 September.</mark> <s>You ignored me for months.</s></p>
-    <p class="quiet" style="margin-top:10px">Claims without proof are struck out before you see the letter.</p>
-    <div id="recent"></div>
-  </div>
-  <form class="new" id="new">
-    <h2>Start a case</h2>
-    <label for="title">What is the dispute about?</label>
-    <input id="title" maxlength="120" required placeholder="Refund for a cancelled course">
-    <label for="goal">What do you want to happen?</label>
-    <textarea id="goal" rows="3" minlength="5" maxlength="600" required placeholder="Get a full refund of the fee I paid in August"></textarea>
-    <div class="or"><button class="main">Start case</button><button type="button" class="plain" id="sample">Open the sample case</button></div>
-    <p class="quiet" style="margin-top:20px;font-size:14px">Your documents are sent to an AI model provider. Leave out ID, bank account and card numbers. Anyone with a case link can open it, and you can delete a case at any time. This is not legal advice.</p>
-  </form>
-</main>
-
-<div id="case" hidden>
-  <header><button class="home" id="home">Counterproof</button><div class="t"><h1 id="ctitle"></h1><p id="cgoal"></p></div><button id="run">Review case</button></header>
-  <div id="status" role="status" hidden></div>
-  <div class="desk">
-    <section><nav role="tablist" id="tabs"></nav><div class="sheet" id="view"></div></section>
-    <section class="right">
-      <div class="docs" id="docs"></div>
-      <div class="proof" id="proof" hidden></div>
-      <div class="src" id="src" tabindex="0" aria-label="Document text"></div>
+<body class="home">
+<svg id="thread" aria-hidden="true"></svg>
+<div id="start" hidden>
+  <div class="top"><span class="logo">Counterproof</span><button class="link" data-new>Start your own case</button></div>
+  <main>
+    <section class="hero">
+      <h1>Say only what you can prove</h1>
+      <div class="hrow">
+        <div>
+          <p class="lead">Someone kept your deposit or refused your refund. Add your chats, receipts and emails. AI agents build your case, argue against it, and write a letter where every claim points to its proof.</p>
+          <div class="cta"><button class="btn" id="sample">Try the sample case</button><button class="btn o" data-new>Start your own</button></div>
+        </div>
+        <div>
+          <div class="stage" id="demo">
+            <div class="sheet">
+              <button data-to="m1"><span>You received both sets of keys on 30 September.</span></button>
+              <button data-to="m2"><span>You kept INR 30,000, but your own list adds up to INR 25,000.</span></button>
+              <button class="bad"><span>You ignored me for months.</span><i class="stamp" style="font-style:normal">Blocked</i></button>
+            </div>
+            <div class="minis">
+              <div class="mini" id="m1"><i class="stk" style="font-style:normal">A</i><b>Move-out checklist</b>Date: 30/09/2026<br><mark>Keys: 2 sets received</mark></div>
+              <div class="mini" id="m2"><i class="stk" style="font-style:normal">B</i><b>Landlord's reply</b><mark>Painting: INR 18,500<br>Cleaning: INR 6,500</mark></div>
+            </div>
+          </div>
+          <p class="cap">An example. Select a sentence to test it.</p>
+        </div>
+      </div>
     </section>
-  </div>
-  <p class="foot"><span id="usage"></span> <button class="plain" id="del">Delete this case</button></p>
+    <section class="how"><h2>Five agents. Two of them are trying to break your case.</h2><ol id="how"></ol></section>
+    <section class="cases"><h2>Two disputes to try</h2><ul id="cases"></ul></section>
+    <section class="after"><div id="recent"></div><p class="quiet">This is a public demo without logins, so use sample or redacted documents only. Anyone with a case link can open it, and your documents are sent to an AI model provider. You can delete your own cases at any time. This is not legal advice.</p></section>
+  </main>
 </div>
 
+<div id="case" hidden>
+  <header><button class="logo" id="home">Counterproof</button><div class="t"><h1 id="ctitle"></h1><p id="cgoal"></p></div><button class="btn y" id="run">Review case</button></header>
+  <div id="status" role="status" hidden></div>
+  <main class="desk">
+    <section><nav role="tablist" id="tabs"></nav><div id="view"></div></section>
+    <section class="right">
+      <div class="pane" id="pane" hidden></div>
+      <div class="checks" id="checks" hidden></div>
+      <div id="exh"><div class="proof" id="proof" hidden></div>
+      <div class="tabsx" id="docs"></div><p class="dn" id="dname2"></p>
+      <div class="src" id="src" tabindex="0" aria-label="Document text"></div>
+      <div id="land"></div></div>
+    </section>
+  </main>
+  <p class="foot"><span id="usage"></span> <button class="link" id="del">Delete this case</button></p>
+</div>
+
+<dialog id="newd"><form id="new">
+  <h2>Start your case</h2>
+  <p style="margin-top:12px">Public demo: use sample or redacted documents only. Anyone with the case link can read them.</p>
+  <label for="title">What is the dispute about?</label><input id="title" maxlength="120" required placeholder="Refund for a cancelled course">
+  <label for="goal">What do you want to happen?</label><textarea id="goal" rows="3" minlength="5" maxlength="600" required placeholder="Get a full refund of the fee I paid in August"></textarea>
+  <div class="or"><button class="btn">Start case</button><button type="button" class="link" data-close>Cancel</button></div>
+</form></dialog>
 <dialog id="add"><form id="addf">
-  <h2>Add a document</h2>
+  <h2>Add an exhibit</h2>
+  <p style="margin-top:12px">Public demo: use sample or redacted documents only. Anyone with the case link can read them.</p>
   <label for="dname">Name</label><input id="dname" maxlength="120" placeholder="Email from the seller">
-  <label for="dtext">Paste the text</label><textarea id="dtext" rows="9"></textarea>
+  <label for="dtext">Paste the text</label><textarea id="dtext" rows="8"></textarea>
   <label for="dfile">Or choose a PDF or text file</label><input type="file" id="dfile" accept=".pdf,.txt,.md,.csv,.eml">
-  <div class="or"><button class="main">Add document</button><button type="button" class="plain" id="cancel">Cancel</button></div>
+  <div class="or"><button class="btn">Add exhibit</button><button type="button" class="link" data-close>Cancel</button></div>
 </form></dialog>
 <div id="error" role="alert" hidden></div>
 
 <script>
-const $=id=>document.getElementById(id), el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null));return e};
-let C=null,ver=null,tab="letter",doc=null,marks=[],log=[],last=0,timer=null,on=null,cid=null;
-const TABS={letter:"Letter",facts:"Facts",other:"Other side",log:"Activity"};
-const STAGE={investigate:"Reading the evidence",examine:"Comparing dates, amounts and proof",challenge:"Arguing the other side",draft:"Drafting and checking the letter"};
+const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.flat().filter(x=>x!=null&&x!==""));return e};
+const NS="http://www.w3.org/2000/svg",many=(l,w)=>`${l.length??l} ${w}${(l.length??l)==1?"":"s"}`;
+let C=null,ver=null,tab="letter",doc=null,marks=[],log=[],last=0,timer=null,on=null,cid=null,anchor=null,pane="exhibits",demos=[];
+const CREW=[["investigate","Investigator","Reads every document and records facts, each with an exact quote.","M14 14m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M21 21l8 8"],
+ ["examine","Cross-examiner","Compares dates, sums and quotes to find what doesn't fit.","M4 11h20l-6-6M30 23H10l6 6"],
+ ["challenge","The other side","Argues against you, so nothing in their reply surprises you.","M5 6h24v16H16l-7 7v-7H5z",1],
+ ["draft","Letter writer","Writes your letter using only facts that are on record.","M6 28l2-8L23 5l6 6-15 15z"],
+ ["draft","Auditor","Blocks every sentence that your proof doesn't support.","M5 18l8 8L29 8"]];
+const STAGE={investigate:"Reading the evidence",examine:"Looking for what doesn't fit",challenge:"Arguing the other side",draft:"Writing and checking the letter"};
+const token=c=>{const s=document.createElementNS(NS,"svg"),p=document.createElementNS(NS,"path");s.setAttribute("viewBox","0 0 34 34");p.setAttribute("d",c[3]);s.append(p);return el("div",{className:"tok"+(c[4]?" r":"")},s)};
+$("how").append(...CREW.map(c=>el("li",{},token(c),el("h3",{textContent:c[1]}),el("p",{textContent:c[2]}))));
+
+/* the thread between a claim and its proof */
+function thread(fresh){
+  const svg=$("thread"),[a,b]=anchor||[];svg.replaceChildren();
+  if(!a?.isConnected||!b?.isConnected)return;
+  const r=[...a.getClientRects()].at(-1),q=b.getClientRects()[0];if(!r||!q)return;
+  const box=b.closest(".src")?.getBoundingClientRect(),y2=q.top+q.height/2,y1=r.top+r.height/2;
+  if(box&&(y2<box.top||y2>box.bottom)||y1<0||y1>innerHeight)return;
+  const x1=r.right+3,x2=q.left-5;if(x2<x1)return;const m=(x2-x1)*.5;
+  const p=document.createElementNS(NS,"path");p.setAttribute("d",`M${x1} ${y1}C${x1+m} ${y1+34} ${x2-m} ${y2+34} ${x2} ${y2}`);p.setAttribute("pathLength","1");if(fresh)p.classList.add("new");
+  svg.append(p,...[[x1,y1],[x2,y2]].map(([x,y])=>{const c=document.createElementNS(NS,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",5);return c}))}
+addEventListener("scroll",()=>thread(),{passive:true,capture:true});addEventListener("resize",()=>thread());
+
+const demo=[...$("demo").querySelectorAll("button")];
+function show(b){demo.forEach(x=>x.classList.toggle("on",x==b));document.querySelectorAll(".mini").forEach(m=>m.classList.toggle("on",m.id==b.dataset.to));
+  anchor=b.dataset.to?[b.firstChild,$(b.dataset.to).querySelector("mark")]:null;thread(true)}
+let playing=[];demo.forEach(b=>b.onclick=()=>{playing.forEach(clearTimeout);show(b)});
 
 async function api(path,opt={}){
   if(opt.json){opt.method="POST";opt.body=JSON.stringify(opt.json);opt.headers={"Content-Type":"application/json"}}
@@ -147,93 +245,132 @@ const recent=()=>{try{return JSON.parse(localStorage.cp||"[]")}catch{return[]}};
 const remember=l=>{try{localStorage.cp=JSON.stringify(l.slice(0,6))}catch{}};
 
 async function route(){
-  clearTimeout(timer);ver=null;cid=location.hash.slice(1);const mine=cid;C=null;on=null;marks=[];log=[];last=0;doc=null;
+  clearTimeout(timer);playing.forEach(clearTimeout);ver=null;cid=location.hash.slice(1);const mine=cid;C=null;on=null;marks=[];log=[];last=0;doc=null;anchor=null;thread();
   if(cid){try{const d=await api("/cases/"+cid);if(mine!=cid)return;C=d;remember([{id:cid,title:C.title},...recent().filter(x=>x.id!=cid)]);
-    if(C.run)await pull(C.run.id);tab=C.state.letter?"letter":C.run?"log":"letter"}
+    if(C.run)await pull(C.run.id);tab=C.run?.status=="running"?"log":C.state.letter?"letter":C.run?"log":"letter"}
     catch(e){fail(e);remember(recent().filter(x=>x.id!=cid));history.replaceState(null,"","/");cid=""}}
-  $("start").hidden=!!C;$("case").hidden=!C;
+  $("start").hidden=!!C;$("case").hidden=!C;document.body.className=C?"":"home";scrollTo(0,0);
   if(C){doc=C.documents[0]?.label;render();if(C.run?.status=="running")poll()}
-  else{const r=recent();$("recent").replaceChildren(...(r.length?[el("h3",{textContent:"Your recent cases"}),...r.map(x=>el("button",{className:"plain",textContent:x.title,onclick:()=>location.hash=x.id}))]:[]))}
-}
+  else{cases();const r=recent();$("recent").replaceChildren(...(r.length?[el("h2",{textContent:"Your recent cases"}),el("ul",{style:"margin-top:12px"},r.map(x=>el("li",{},el("button",{className:"link",textContent:x.title,onclick:()=>location.hash=x.id}))))]:[el("h2",{textContent:"No cases here yet"}),el("p",{textContent:"Cases you open in this browser will be listed here."})]));
+    playing=matchMedia("(prefers-reduced-motion:reduce)").matches?[setTimeout(()=>show(demo[0]),50)]:demo.map((b,i)=>setTimeout(()=>show(b),700+i*2100)).concat(setTimeout(()=>show(demo[1]),7400))}}
 async function pull(rid){const d=await api(`/runs/${rid}/events?after=${last}`);log.push(...d.events);if(d.events.length)last=d.events.at(-1).seq;return d}
 async function poll(){
   const mine=cid;
   try{const d=await pull(C.run.id);if(mine!=cid)return;Object.assign(C.run,{status:d.status,stage:d.stage,error:d.error});
-    if(d.status!="running"){C=await api("/cases/"+cid);if(d.status=="done"){tab="letter";ver=null;on=null;marks=[];$("proof").hidden=true};return render()}
-    head();if(tab=="log")view();timer=setTimeout(poll,1200)}
+    if(d.status!="running"){C=await api("/cases/"+cid);if(d.status=="done"){tab="letter";clear()}return render()}
+    head();if(tab=="log"&&d.events.length)view();timer=setTimeout(poll,1200)}
   catch(e){if(mine==cid){fail(e);timer=setTimeout(poll,4000)}}}
+function clear(){ver=null;on=null;marks=[];anchor=null;pane="exhibits";$("proof").hidden=true;thread()}
+
+/* names people see: exhibits, not internal IDs */
+const letterOf=l=>{const i=C.documents.findIndex(d=>d.label==l);return i<0?"?":String.fromCharCode(65+i)},dname=l=>C.documents.find(d=>d.label==l)?.name;
+const nice=t=>(t||"").replace(/\s?\((?:[FCQXG]\d+(?:,\s*)?)+\)/g,"").replace(/\\"/g,'"').replace(/\bD(\d+)\b/g,(m)=>dname(m)?`Exhibit ${letterOf(m)}`:m);
+const fact=id=>C.state.facts.find(f=>f.id==id),sources=f=>!f?[]:f.kind=="quote"?[f]:f.inputs.flatMap(i=>sources(fact(i)));
+const day=iso=>new Date(iso+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+const sticker=f=>f.kind=="quote"?el("span",{className:"stk",textContent:letterOf(f.doc),title:"Exhibit "+letterOf(f.doc)}):el("span",{className:"stk c",textContent:f.kind=="calculation"?"=":"“”",title:f.kind=="calculation"?"Calculated":"Quotation check"});
+const stickers=ids=>{const seen=new Set;return ids.map(fact).filter(Boolean).filter(f=>{const k=f.kind=="quote"?f.doc:f.kind;return!seen.has(k)&&seen.add(k)}).map(sticker)};
+const BASIS={quote:f=>`Exact words, Exhibit ${letterOf(f.doc)}, line ${f.span.line_start}`,calculation:()=>"Calculated by code from recorded facts",quotation:f=>`Checked by code against Exhibit ${letterOf(f.checked_doc)}`};
 
 function render(){head();view();docs()}
+function go(k){tab=k;on=null;anchor=null;thread();head();view();side()}
 function head(){
-  const run=C.run,busy=run?.status=="running",fresh=C.documents.filter(d=>!C.state.read_docs.includes(d.label));
+  const run=C.run,busy=run?.status=="running",S=C.state,fresh=C.documents.filter(d=>!S.read_docs.includes(d.label));
   $("ctitle").textContent=C.title;$("cgoal").textContent=C.goal;
-  $("run").textContent=busy?"Reviewing":C.state.letter?(fresh.length?"Review new evidence":"Review again"):"Review case";
-  $("run").disabled=busy||!C.documents.length;
+  const rec=C.recorded;$("del").hidden=!!rec;
+  $("run").textContent=rec?"Run it live":busy?"Reviewing":S.letter?(fresh.length?"Review new evidence":"Review again"):"Review case";$("run").disabled=!rec&&(busy||!C.documents.length);
   const s=$("status");s.className="";s.hidden=true;
-  if(busy){s.hidden=false;const l=log.at(-1);s.replaceChildren(el("b",{textContent:STAGE[run.stage]}),el("span",{textContent:l?.kind!="stage"?l?.text||"":""}))}
-  else if(run?.status=="failed"){s.hidden=false;s.className="bad";s.replaceChildren(el("span",{textContent:run.error}),el("button",{textContent:"Resume review",onclick:guard(async()=>{await api(`/runs/${run.id}/resume`,{method:"POST"});C.run.status="running";tab="log";render();poll()})}))}
-  else if(C.state.letter&&fresh.length){s.hidden=false;s.textContent=`${fresh.map(d=>d.name).join(", ")} is not in the letter yet. Review the new evidence to update the case.`}
-  const u=run?.usage;$("usage").textContent=u?.calls?`Last review: ${u.calls} model calls, ${(u.input_tokens+u.output_tokens).toLocaleString()} tokens.`:"";
-  $("tabs").replaceChildren(...Object.entries(TABS).map(([k,v])=>el("button",{role:"tab",ariaSelected:String(tab==k),textContent:v,onclick:()=>{tab=k;head();view()}})));
-}
-const many=(l,w)=>`${l.length} ${w}${l.length==1?"":"s"}`;
-const fact=id=>C.state.facts.find(f=>f.id==id);
-const sources=f=>!f?[]:f.kind=="quote"?[f]:f.inputs.flatMap(i=>sources(fact(i)));
-const dname=l=>C.documents.find(d=>d.label==l)?.name;
-const BASIS={quote:f=>`Exact quote: found in ${dname(f.doc)}, line ${f.span.line_start}`,calculation:f=>`Calculated in code from ${f.inputs.join(", ")}`,quotation:f=>`Checked in code against ${dname(f.checked_doc)}`};
-const TAG={quote:"Exact quote",calculation:"Calculated",quotation:"Quotation check"};
-function prove(ids,key,letter){
-  on=key;const all=ids.map(fact).filter(Boolean),src=all.flatMap(sources);
+  if(rec){s.hidden=false;s.className="rec";s.textContent=`Recorded from a real review on ${day(rec.at.slice(0,10))} with ${rec.models.join(" and ")}. Nothing was edited.`}
+  else if(busy&&tab!="log"){s.hidden=false;s.replaceChildren(el("span",{textContent:STAGE[run.stage]+"."}),el("button",{className:"link",textContent:"Watch the agents work",onclick:()=>go("log")}))}
+  else if(run?.status=="failed"){s.hidden=false;s.className="bad";s.replaceChildren(el("span",{textContent:run.error}),el("button",{className:"btn y",textContent:"Resume review",onclick:guard(async()=>{await api(`/runs/${run.id}/resume`,{method:"POST"});C.run.status="running";tab="log";render();poll()})}))}
+  else if(!busy&&S.letter&&fresh.length){s.hidden=false;s.textContent=`${fresh.map(d=>d.name).join(", ")} is not in the letter yet. Review the new evidence to update your case.`}
+  const u=run?.usage;$("usage").textContent=u?.calls?`Last review: ${u.calls} model calls, ${(u.input_tokens+u.output_tokens).toLocaleString()} tokens${u.models?.length?", "+u.models.join(" and "):""}.`:"";
+  const n={facts:S.contradictions.filter(c=>c.status=="active").length+S.gaps.filter(g=>g.status=="open").length,other:S.challenges.length};
+  $("tabs").replaceChildren(...Object.entries({letter:"Letter",facts:"Findings",other:"Other side",log:"Agents at work"}).map(([k,v])=>el("button",{role:"tab",ariaSelected:String(tab==k),onclick:()=>go(k)},v,n[k]?el("sup",{textContent:n[k]}):"")))}
+function prove(ids,key,from,letter){
+  const all=ids.map(fact).filter(Boolean),src=all.flatMap(sources);on=key;
   marks=src.flatMap(f=>[f.span,f.date_span].filter(Boolean).map(s=>({doc:f.doc,...s})));if(src[0]&&!src.some(f=>f.doc==doc))doc=src[0].doc;
-  $("proof").hidden=!all.length;$("proof").replaceChildren(...all.map(f=>el("div",{className:"why"},el("b",{textContent:f.id+" "}),f.statement,f.status=="retired"?" (since retired)":"",el("div",{className:"quiet",textContent:BASIS[f.kind](f)}))),letter?el("div",{className:"quiet",textContent:"Wording: judged by the AI auditor, so read it yourself before sending."}):"");
-  view();docs();$("src").querySelector("mark")?.scrollIntoView({block:"nearest"});
-  if(innerWidth<=860)$("docs").scrollIntoView({behavior:"smooth"})}
-const refs=ids=>ids.map(i=>el("button",{className:"ref",textContent:i,onclick:()=>prove([i],i)}));
+  $("proof").hidden=!all.length;$("proof").replaceChildren(...all.map(f=>el("div",{},el("span",{textContent:nice(f.statement)+(f.status=="retired"?" (since retired)":"")}),el("small",{textContent:BASIS[f.kind](f)}))),letter?el("div",{},el("small",{textContent:"An AI auditor judged the wording, so read it yourself before sending."})):"");
+  view();docs();const m=$("src").querySelector("mark");if(m)$("src").scrollTop=m.offsetTop-$("src").offsetTop-90;
+  const a=$("view").querySelector(".on");anchor=a&&m?[a,m]:null;thread(true);
+  if(innerWidth<=940)$("proof").scrollIntoView({behavior:"smooth"})}
 const press=(e,f)=>{e.tabIndex=0;e.role="button";e.onclick=f;e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}};return e};
 
-function view(){$("view").replaceChildren(...VIEW[tab]())}
-const empty=(h,p)=>[el("h2",{textContent:h}),el("p",{textContent:p,className:"quiet",style:"margin-top:8px;max-width:36em"})];
+function view(){$("view").replaceChildren(...[VIEW[tab]()].flat().filter(Boolean))}
+const empty=(h,p)=>el("div",{className:"sheet empty"},el("h2",{textContent:h}),el("p",{textContent:p}),C.run?.status!="running"?el("button",{className:"btn",textContent:C.documents.length?"Review case":"Add an exhibit",onclick:()=>C.documents.length?$("run").click():openAdd()}):"");
 const VIEW={
  letter(){
-  const all=C.state.letters?.length?C.state.letters:C.state.letter?[C.state.letter]:[],n=ver??all.length-1,L=all[n],P=all[n-1];if(!L)return empty(C.documents.length?"Ready to review":"Add your evidence first",C.documents.length?"Review the case to get a fact ledger, the other side's best objections and a letter you can send.":"Agreements, chats, receipts and emails all help. Then review the case.");
+  const all=C.state.letters?.length?C.state.letters:C.state.letter?[C.state.letter]:[],n=ver??all.length-1,L=all[n],P=all[n-1];
+  if(!L)return empty(C.documents.length?"Your evidence is ready":"Bring your evidence",C.documents.length?"Start a review. The agents read every exhibit, look for what doesn't fit, and write a letter you can prove.":"Agreements, chats, receipts and emails all help. Add at least one to begin.");
   const ps={};L.sentences.forEach((s,i)=>(ps[s.paragraph]??=[]).push([s,i]));
-  const body=el("div",{className:"letter"},el("h2",{textContent:L.subject}),...Object.values(ps).map(p=>el("p",{},...p.flatMap(([s,i])=>{
-    const e=el("span",{textContent:s.text,className:"sen"+(s.cites.length?"":" free")+(s.disputed?" disputed":"")+(on=="s"+i?" on":"")});if(s.cites.length)press(e,()=>prove(s.cites,"s"+i,true));return[e," "]}))));
-  const h=C.state.history.find(x=>x.run==L.run),gone=P?P.sentences.filter(s=>s.role!="courtesy"&&!L.sentences.some(t=>t.text==s.text)):[],diff=P&&h?[h.docs.length&&`New evidence: ${h.docs.map(l=>C.documents.find(d=>d.label==l)?.name).join(", ")}`,h.facts_added.length&&many(h.facts_added,"fact")+" added",h.contradictions_added.length&&many(h.contradictions_added,"contradiction")+" found",h.facts_retired.length&&many(h.facts_retired,"fact")+" retired",h.gaps_closed.length&&many(h.gaps_closed,"gap")+" filled"].filter(Boolean).join(". "):"";
-  return[all.length>1?el("div",{className:"vers",role:"group",ariaLabel:"Letter versions"},...all.map((_,i)=>el("button",{textContent:"Version "+(i+1),ariaPressed:String(i==n),onclick:()=>{ver=i;on=null;marks=[];$("proof").hidden=true;view();docs()}}))):"",diff?el("p",{className:"proof",textContent:"What changed in this version. "+diff+"."}):"",
-   el("p",{className:"key"},el("span",{},el("i",{textContent:"Backed by your documents"})),el("span",{},el("i",{className:"d",textContent:"Disputed by the other side"})),el("span",{textContent:"Select a sentence to see its proof"})),body,
-   el("div",{className:"acts"},el("button",{className:"main",textContent:"Copy letter",onclick:guard(async()=>{await navigator.clipboard.writeText(L.subject+"\n\n"+Object.values(ps).map(p=>p.map(([s])=>s.text).join(" ")).join("\n\n"));$("view").querySelector(".acts button").textContent="Copied"})})),
-   gone.length?el("div",{className:"blocked"},el("h2",{textContent:`Changed or dropped from version ${n}`}),el("ul",{},...gone.map(s=>el("li",{className:"quiet",textContent:s.text})))):"",
-   L.blocked.length?el("div",{className:"blocked"},el("h2",{textContent:`Blocked while drafting: ${L.blocked.length}`}),el("ul",{},...L.blocked.map(b=>el("li",{},el("s",{textContent:b.text}),el("div",{textContent:(b.by=="code"?"Evidence check: ":"Auditor: ")+b.reason}))))):""]},
+  const body=el("div",{className:"letter"},el("h2",{textContent:L.subject}),Object.values(ps).map(p=>el("p",{},p.flatMap(([s,i])=>{
+    if(!s.cites.length)return[s.text+" "];
+    return[press(el("span",{className:"sen"+(s.disputed?" disputed":"")+(on=="s"+i?" on":"")},s.text.trim(),stickers(s.cites)),()=>prove(s.cites,"s"+i,null,true))," "]}))));
+  const h=C.state.history.find(x=>x.run==L.run),gone=P?P.sentences.filter(s=>s.role!="courtesy"&&!L.sentences.some(t=>t.text==s.text)):[];
+  const diff=P&&h?[h.docs.length&&`New evidence: ${h.docs.map(dname).join(", ")}`,h.facts_added.length&&many(h.facts_added,"fact")+" added",h.contradictions_added.length&&many(h.contradictions_added,"contradiction")+" found",h.facts_retired.length&&many(h.facts_retired,"fact")+" retired",h.gaps_closed.length&&many(h.gaps_closed,"gap")+" filled"].filter(Boolean).join(". "):"";
+  const copy=el("button",{className:"btn",textContent:"Copy letter",onclick:guard(async()=>{await navigator.clipboard.writeText(L.subject+"\n\n"+Object.values(ps).map(p=>p.map(([s])=>s.text.trim()).join(" ")).join("\n\n"));copy.textContent="Copied"})});
+  return[all.length>1?el("div",{className:"vers",role:"group",ariaLabel:"Letter versions"},all.map((_,i)=>el("button",{textContent:"Version "+(i+1),ariaPressed:String(i==n),onclick:()=>{clear();ver=i;view();docs()}}))):"",
+   diff?el("p",{className:"diff",textContent:diff+"."}):"",
+   diff&&h.facts_added.length?el("details",{},el("summary",{textContent:`Show the ${many(h.facts_added,"new fact")}`}),h.facts_added.map(fact).filter(Boolean).map(f=>el("button",{className:"fact"+(on==f.id?" on":""),onclick:()=>{pane="exhibits";prove([f.id],f.id)}},sticker(f),el("span",{textContent:nice(f.statement)})))):"",
+   L.trace?el("p",{className:"passed"},el("span",{textContent:L.blocked.length?`${many(L.blocked,"sentence")} blocked before this letter was finished.`:"Every sentence passed on the first draft."}),el("button",{className:"link",textContent:"See every check",onclick:()=>{pane="checks";anchor=null;thread();side();if(innerWidth<=940)$("pane").scrollIntoView({behavior:"smooth"})}})):"",
+   el("p",{className:"key"},el("span",{className:"sen",textContent:"Backed by an exhibit"}),el("span",{className:"sen disputed",textContent:"Disputed by the other side"}),el("span",{className:"quiet",textContent:"Select a sentence to see its proof"})),
+   el("div",{className:"sheet lsheet"},body,copy),
+   L.blocked.length?el("div",{className:"cuts"},el("h2",{textContent:`${many(L.blocked,"sentence")} cut from the drafts`}),el("ul",{},L.blocked.map(b=>el("li",{className:"cut"},el("s",{textContent:b.text}),el("div",{textContent:(b.by=="code"?"Code check: ":"Auditor: ")+nice(b.reason)}))))):"",
+   gone.length?el("div",{className:"cuts"},el("h2",{textContent:`Changed since version ${n}`}),el("ul",{},gone.map(s=>el("li",{className:"cut old"},el("s",{textContent:s.text}))))):""]},
  facts(){
-  const S=C.state;if(!S.facts.length)return empty("No facts yet","Review the case to extract facts from your documents.");
-  const live=S.contradictions.filter(c=>c.status=="active"),open=S.gaps.filter(g=>g.status=="open");
-  const row=f=>el("li",{},el("button",{className:"fact"+(on==f.id?" on":""),onclick:()=>prove([f.id],f.id)},el("span",{className:"id",textContent:f.id}),el("span",{className:f.status=="retired"?"retired":"",textContent:f.statement}),f.status=="retired"?el("div",{className:"quiet",textContent:f.retired_because}):el("div",{className:"quiet",textContent:TAG[f.kind]+(f.inputs?" using "+f.inputs.join(", "):", "+dname(f.doc))})));
-  return[live.length?el("div",{className:"sec"},el("h2",{textContent:"Contradictions"}),el("ul",{className:"list"},...live.map(c=>el("li",{},c.explanation+" ",...refs(c.facts))))):"",
-   open.length?el("div",{className:"sec"},el("h2",{textContent:"Missing evidence"}),el("ul",{className:"list"},...open.map(g=>el("li",{},el("b",{textContent:g.missing+" "}),el("div",{textContent:g.why}))))):"",
-   el("div",{className:"sec"},el("h2",{textContent:"Fact ledger"}),el("ul",{className:"list"},...S.facts.map(row)))]},
+  const S=C.state;if(!S.facts.length)return empty("Nothing found yet","A review lists contradictions, missing proof and every fact on record.");
+  const live=S.contradictions.filter(c=>c.status=="active"),open=S.gaps.filter(g=>g.status=="open"),hot=new Set(live.flatMap(c=>c.facts));
+  const side=(id,k)=>{const f=fact(id);return el("button",{className:on==k?"on":"",onclick:()=>prove([id],k)},sticker(f),el("div",{textContent:nice(f.statement)}))};
+  const pick=c=>{const q=S.facts.find(f=>f.kind=="quotation"&&!f.found&&f.status=="active"&&f.inputs.some(i=>c.facts.includes(i)));if(q)return[q.inputs[0],q.id];const a=c.facts.map(fact).filter(Boolean),odd=a.find(f=>f.kind!="quote"),one=odd||a[0],two=a.find(f=>f!=one&&f.kind=="quote"&&(odd||f.doc!=one.doc)&&(!odd||!odd.inputs.includes(f.id)))||a.find(f=>f!=one);return[one.id,two.id]};
+  const dated=S.facts.filter(f=>f.kind=="quote"&&f.status=="active"&&f.date).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  return[live.length?el("div",{className:"sec"},el("h2",{textContent:"These can't both be true"}),live.map(c=>{const[a,b]=pick(c);return el("div",{className:"vs"},side(a,c.id+"a"),side(b,c.id+"b"),el("span",{className:"bolt",textContent:"≠"}),el("p",{className:"why",textContent:nice(c.explanation)}))})):"",
+   open.length?el("div",{className:"sec"},el("h2",{textContent:"Proof that's missing"}),open.map(g=>el("div",{className:"gap"},el("h3",{textContent:nice(g.missing)}),el("p",{textContent:nice(g.why)})))):"",
+   dated.length?el("div",{className:"sec"},el("h2",{textContent:"What happened, and who says so"}),el("ul",{className:"line"},dated.map(f=>el("li",{className:hot.has(f.id)?"hot":""},el("b",{textContent:day(f.date)}),el("button",{className:on=="t"+f.id?"on":"",onclick:()=>prove([f.id],"t"+f.id)},nice(f.statement)+" ",sticker(f)))))):"",
+   el("div",{className:"sec"},el("h2",{textContent:`${many(S.facts.filter(f=>f.status=="active"),"fact")} on record`}),S.facts.map(f=>el("button",{className:"fact"+(on==f.id?" on":""),onclick:()=>prove([f.id],f.id)},sticker(f),el("span",{},el("span",{className:f.status=="retired"?"retired":"",textContent:nice(f.statement)}),f.status=="retired"?el("div",{className:"quiet",textContent:"Retired: "+nice(f.retired_because)}):""))))]},
  other(){
-  const c=C.state.challenges;if(!c.length)return empty("No objections yet","After a review, this shows the strongest arguments the other side could make.");
-  return[el("h2",{textContent:"What the other side could say"}),el("ul",{className:"list"},...c.map(x=>el("li",{style:"margin-bottom:26px"},el("h3",{textContent:`${x.title} (${x.strength})`}),el("p",{},x.objection+" ",...refs(x.targets)),el("p",{style:"margin-top:6px"},el("b",{textContent:"To answer it: "}),x.answer_with))))]},
+  const c=C.state.challenges;if(!c.length)return empty("The other side is quiet","A review shows the strongest arguments they could make against you.");
+  return el("div",{className:"opp"},el("h2",{textContent:"Here's how they'll come at you"}),el("ul",{},c.map(x=>el("li",{},el("h3",{textContent:nice(x.title)}),el("p",{textContent:nice(x.objection)}),x.targets.length?el("p",{},x.targets.filter(fact).map(i=>el("button",{ariaLabel:"Show the evidence",onclick:()=>prove([i],i)},sticker(fact(i))))):"",el("p",{className:"ans"},el("b",{textContent:"Your answer: "}),nice(x.answer_with))))))},
  log(){
-  if(!log.length)return empty("No activity yet","Each step the agents take appears here during a review.");
-  const N={read_document:"Read",search_evidence:"Searched",record_fact:"Recorded",calculate:"Calculated",check_quotation:"Quotation check",flag_contradiction:"Contradiction",flag_gap:"Missing",close_gap:"Gap",retire_fact:"Retired",rejected:"Rejected by a check",blocked:"Blocked",challenge:"Objection",retry:"Retry",repair:"Correction",fallback:"Switched model",failed:"Stopped",verified:"Checked",letter:"Letter",cross_check:"Coverage check",finish:"Summary"};
-  return[el("ul",{className:"log"},...log.map(e=>e.kind=="stage"?el("li",{className:"st",textContent:STAGE[e.stage]}):el("li",{className:["rejected","blocked","failed"].includes(e.kind)?"bad":""},el("b",{textContent:N[e.kind]?`${N[e.kind]}${e.id?" "+e.id:""}: `:""}),e.text||"",e.kind=="blocked"?el("div",{textContent:e.reason}):"")))]}
+  const run=C.run,busy=run?.status=="running";if(!log.length&&!busy)return empty("The agents are waiting","During a review you can watch each agent work here.");
+  const N={read_document:"Read",search_evidence:"Searched",record_fact:"Fact recorded",calculate:"Calculated",check_quotation:"Quote checked",flag_contradiction:"Contradiction",flag_gap:"Proof missing",close_gap:"Gap filled",retire_fact:"Fact retired",rejected:"Refused",blocked:"Sentence cut",challenge:"Objection",retry:"Waiting",repair:"Correction",fallback:"Model switched",failed:"Stopped",verified:"Letter checked",letter:"Letter ready",cross_check:"Sent back",finish:"Finished",note:"Note",done:"Done"};
+  const order=["investigate","examine","challenge","draft"],at=busy?order.indexOf(run.stage):run?.status=="failed"?order.indexOf(run.stage):9,auditing=log.at(-1)&&["verified","blocked"].includes(log.at(-1).kind);
+  const state=(c,i)=>{const k=order.indexOf(c[0]);if(k<at)return"done";if(k>at||!busy)return"";return k<3?"now":(i==4)==!!auditing?"now":i==3?"done":""};
+  const count=(...k)=>log.filter(e=>k.includes(e.kind)).length;
+  const rows=log.map(e=>e.kind=="stage"?el("li",{className:"st",textContent:STAGE[e.stage]}):el("li",{className:["rejected","blocked","failed"].includes(e.kind)?"bad":""},el("b",{textContent:N[e.kind]||e.kind}),el("div",{},nice(e.text),e.kind=="blocked"?el("small",{textContent:nice(e.reason)}):"")));
+  return el("div",{className:"live"},el("div",{className:"crew"},CREW.map((c,i)=>el("div",{className:state(c,i)},token(c),c[1]))),
+   el("div",{className:"tally"},el("div",{},el("b",{textContent:count("record_fact")}),"facts recorded"),el("div",{className:"no"},el("b",{textContent:count("rejected","blocked")}),"proposals refused"),el("div",{},el("b",{textContent:count("flag_contradiction")}),"contradictions found")),
+   el("ul",{className:"feed"},busy?rows.reverse():rows))}
 };
+const openAdd=()=>{$("addf").reset();$("add").showModal()};
+const current=()=>{const a=C.state.letters?.length?C.state.letters:C.state.letter?[C.state.letter]:[];return a[ver??a.length-1]};
+function side(){
+  const T=tab=="letter"&&current()?.trace;if(!T)pane="exhibits";$("pane").hidden=!T;const c=pane=="checks";$("checks").hidden=!c;$("exh").hidden=c;
+  $("pane").replaceChildren(...[["exhibits","Exhibits"],["checks","Every check"]].map(([k,v])=>el("button",{textContent:v,ariaPressed:String(pane==k),onclick:()=>{pane=k;anchor=null;thread();side()}})));
+  if(!c)return;
+  $("checks").replaceChildren(...T.flatMap((d,i)=>{const bad=d.filter(x=>!x.passed).length;return[el("h3",{textContent:"Draft "+(i+1)}),el("p",{textContent:bad?`${bad} of ${many(d,"sentence")} blocked${i<T.length-1?" and sent back to the writer":" and removed"}.`:`All ${d.length} sentences passed.`}),el("ul",{},d.map(x=>{
+    const body=[el("i",{textContent:x.passed?x.greeting?"–":"✓":"✕"}),el("div",{},x.passed?x.text.trim():el("s",{textContent:x.text.trim()}),el("small",{textContent:x.passed?x.greeting?"Greeting or sign-off, nothing to prove":x.cites.length?"Code: citations and numbers match. Auditor: wording is supported.":"Code: no claim or number needs proof. Auditor: no objection.":(x.by=="code"?"Blocked by code: ":"Blocked by the auditor: ")+nice(x.reason)}))];
+    return el("li",{},x.passed&&x.cites.length?el("button",{className:"chk",onclick:()=>{pane="exhibits";const n=current().sentences.findIndex(s=>s.text==x.text);prove(x.cites,"s"+n,null,true)}},body):el("div",{className:"chk"+(x.passed?x.greeting?" na":"":" no")},body))}))]}))}
 function docs(){
-  $("docs").replaceChildren(...C.documents.map(d=>el("button",{textContent:d.name,ariaPressed:String(d.label==doc),onclick:()=>{doc=d.label;docs()}})),
-   el("button",{textContent:"Add document",onclick:()=>{$("addf").reset();$("add").showModal()}}),
-   C.sample_reply_available&&C.state.letter?el("button",{textContent:"Add the landlord's reply",onclick:guard(async()=>{const r=await api(`/cases/${cid}/sample-reply`,{method:"POST"});await reload(r.label)})}):"");
-  const d=C.documents.find(x=>x.label==doc);if(!d){$("src").textContent="Your documents will appear here.";return}
+  side();
+  $("docs").replaceChildren(...C.documents.map(d=>el("button",{ariaPressed:String(d.label==doc),title:d.name,onclick:()=>{doc=d.label;docs();anchor=null;const a=$("view").querySelector(".on"),m=$("src").querySelector("mark");if(a&&m)anchor=[a,m];thread(true)}},el("span",{className:"stk",textContent:letterOf(d.label)}),d.label==doc?"":"")),C.recorded?"":el("button",{className:"add",textContent:"Add exhibit",onclick:openAdd}));
+  $("land").replaceChildren(...(C.reply&&C.state.letter?[el("button",{className:"land",onclick:guard(async()=>{const r=await api(`/cases/${cid}/sample-reply`,{method:"POST"});await reload(r.label)})},C.reply,el("small",{textContent:"Add their email to the case"}))]:[]));
+  const d=C.documents.find(x=>x.label==doc);$("dname2").textContent=d?`Exhibit ${letterOf(doc)}: ${d.name}`:"No exhibits yet";if(!d){$("src").textContent="Add a chat, receipt or email to begin.";return}
   const cuts=marks.filter(m=>m.doc==doc).sort((a,b)=>a.start-b.start),out=[],T=d.text;let at=0;
   for(const m of cuts){if(m.end<=at)continue;const s=Math.max(at,m.start);out.push(T.slice(at,s),el("mark",{textContent:T.slice(s,m.end)}));at=m.end}
   $("src").replaceChildren(...out,T.slice(at))}
-async function reload(label){C=await api("/cases/"+cid);if(label)doc=label;marks=[];on=null;$("proof").hidden=true;render()}
+async function reload(label){C=await api("/cases/"+cid);if(label)doc=label;clear();render()}
 
-$("new").onsubmit=guard(async()=>{const r=await api("/cases",{json:{title:$("title").value,goal:$("goal").value}});location.hash=r.id});
-$("sample").onclick=guard(async()=>{const r=await api("/cases/sample",{method:"POST"});location.hash=r.id});
-$("home").onclick=()=>{location.hash=""};$("cancel").onclick=()=>$("add").close();
-$("run").onclick=guard(async()=>{const r=await api(`/cases/${cid}/runs`,{method:"POST"});C.run={id:r.id,status:"running",stage:"investigate"};log=[];last=0;tab="log";render();poll()});
+document.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>$("newd").showModal());
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("new").onsubmit=guard(async()=>{const r=await api("/cases",{json:{title:$("title").value,goal:$("goal").value}});$("newd").close();$("new").reset();location.hash=r.id});
+const live=key=>guard(async()=>{const r=await api("/cases/sample?key="+key,{method:"POST"});location.hash=r.id});
+const SAMPLES=[["deposit","Withheld rental deposit","A landlord keeps half the deposit, then replies with a clause that isn't in the contract."],["invoice","Unpaid supplier invoice","A business customer pays part of an invoice, then sends deductions that don't add up."]];
+$("sample").onclick=ev=>demos[0]?location.hash=demos[0].id:live("deposit")(ev);
+async function cases(){try{demos=await api("/demos")}catch{demos=[]}
+  $("sample").textContent=demos.length?"See a finished case":"Try the sample case";
+  $("cases").replaceChildren(...SAMPLES.map(([k,t,d])=>{const m=demos.find(x=>x.id=="demo-"+k);return el("li",{},el("h3",{textContent:t}),el("p",{textContent:d}),m?el("p",{className:"quiet",textContent:`Finished review: ${many(m.documents,"exhibit")}, ${many(m.contradictions,"contradiction")}, ${many(m.versions,"letter version")}.`}):"",
+    el("div",{className:"or"},m?el("button",{className:"btn",textContent:"See the finished case",onclick:()=>location.hash=m.id}):"",el("button",{className:m?"link":"btn",textContent:"Run it live",onclick:live(k)})))}))}
+$("home").onclick=()=>{location.hash=""};
+$("run").onclick=guard(async ev=>{if(C.recorded)return live(C.sample)(ev);const r=await api(`/cases/${cid}/runs`,{method:"POST"});C.run={id:r.id,status:"running",stage:"investigate"};log=[];last=0;clear();tab="log";render();poll()});
 $("addf").onsubmit=guard(async()=>{const f=$("dfile").files[0];let r;
   if(f){const b=new FormData;b.append("file",f);r=await api(`/cases/${cid}/upload`,{method:"POST",body:b})}
   else r=await api(`/cases/${cid}/documents`,{json:{name:$("dname").value.trim()||"Document "+(C.documents.length+1),text:$("dtext").value}});

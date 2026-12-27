@@ -1,0 +1,6 @@
+FICTIONAL SAMPLE DOCUMENT
+Northline Packaging, invoice NP-204
+Date: 3 November 2026
+Bill to: Veda Foods
+5,000 cartons at INR 40 each
+Total: INR 200,000

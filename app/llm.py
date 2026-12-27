@@ -28,7 +28,7 @@ class LLM:
         self.providers, self.index = providers, 0
         self.on_event = on_event or (lambda *a, **k: None)
         self.base_delay = base_delay
-        self.usage = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
+        self.usage = {"calls": 0, "input_tokens": 0, "output_tokens": 0, "models": []}
         self.http = httpx.AsyncClient(timeout=httpx.Timeout(60, connect=10), transport=transport)
 
     async def close(self):
@@ -62,6 +62,8 @@ class LLM:
                 if r.status_code == 200:
                     message = self._read(r)
                     if message:
+                        if p.model not in self.usage["models"]:
+                            self.usage["models"].append(p.model)
                         # Remember who wrote it, because opaque extras only suit their own provider.
                         return {**message, "_provider": p.key}
                     problem = f"{p.key} returned an empty or unreadable reply."
