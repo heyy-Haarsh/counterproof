@@ -7,8 +7,9 @@ done here in code, never by the model.
 from datetime import date
 from decimal import Decimal
 
-from .textmatch import (closest_line, date_in_text, date_numbers, find_quote, missing_proof, numbers,
-                        quoted_words, reference_numbers, wrong_totals)
+from .law import LIBRARY, Library
+from .textmatch import (closest_line, date_in_text, date_numbers, find_quote, law_mentions, missing_proof,
+                        numbers, quoted_words, reference_numbers, wrong_totals)
 
 
 class Rejected(Exception):
@@ -20,10 +21,12 @@ def _plain(value: Decimal) -> str:
 
 
 class Ledger:
-    def __init__(self, state: dict, docs: list[dict], goal: str = "", today: date | None = None):
+    def __init__(self, state: dict, docs: list[dict], goal: str = "", today: date | None = None,
+                 law: Library | None = None):
         self.state, self.goal = state, goal
         self.docs = {d["label"]: d for d in docs}
         self.today = today or date.today()
+        self.law = LIBRARY if law is None else law
 
     # lookups
     def active(self) -> list[dict]:
@@ -75,6 +78,14 @@ class Ledger:
                 if not any(find_quote(self.get(i)["quote"], words) for i in checked):
                     out.append(f"{label} quotes the words \"{words}\". If they are said to come from another document in "
                                "the case, test them with check_quotation.")
+            for cited in self.law.cited_in(d["text"]):
+                done = any(f.get("doc") == cited["id"] or f.get("checked_doc") == cited["id"] for f in self.active())
+                if not cited["exists"]:
+                    out.append(f"{label} cites {cited['name']}, but the library's copy of that Act has no such section.")
+                elif not done:
+                    out.append(f"{label} cites {cited['name']} (library ID {cited['id']}). If it quotes words from it, test "
+                               f"them with check_quotation and doc {cited['id']}. Otherwise read it with search_law and use "
+                               "record_law for what it really says.")
             if not self.state["gaps"]:
                 out += [f"{label} may mention missing proof: \"{p}\". If it matters to the case, use flag_gap."
                         for p in missing_proof(d["text"])]
@@ -145,6 +156,35 @@ class Ledger:
         self.state["facts"].append(fact)
         return fact
 
+    def section(self, sid: str) -> dict:
+        if sid not in self.law.sections:
+            raise Rejected(f"The law library has no section {sid}. Use search_law to get valid IDs.")
+        return self.law.sections[sid]
+
+    def record_law(self, statement, section, quote):
+        """Store what an official section says. Like any fact, its quote must exist."""
+        source = self.section(section)
+        if len(quote.split()) < 4:
+            raise Rejected("Quote at least four words of the section.")
+        span = find_quote(source["text"], quote)
+        if not span:
+            raise Rejected(f"That quote is not in the official text of {section}. Copy one continuous passage exactly.")
+        full = f"section {source['number']} of the {source['act']}"
+        extra = numbers(statement) - numbers(quote) - numbers(full)
+        if extra:
+            raise Rejected(f"The statement uses numbers that the section does not contain: "
+                           f"{', '.join(_plain(n) for n in sorted(extra))}.")
+        if full.lower() not in statement.lower():
+            statement = f"S{full[1:]}: {statement}"
+        for f in self.active():
+            if f["kind"] == "law" and f["doc"] == section and f["span"] == span:
+                return f
+        fact = {"id": self._next("facts", "L"), "kind": "law", "status": "active", "statement": statement,
+                "doc": section, "quote": source["text"][span["start"]:span["end"]], "span": span, "date": None,
+                "date_quote": None, "date_span": None, "amount": None, "currency": None}
+        self.state["facts"].append(fact)
+        return fact
+
     def calculate(self, operation, facts):
         items = [self.get(i) for i in facts]
         if operation in ("days_between", "days_since"):
@@ -186,7 +226,9 @@ class Ledger:
 
     def check_quotation(self, fact, words, doc):
         """Test whether words that one document attributes to another really appear there."""
-        source, target = self.get(fact), self.doc(doc)
+        source = self.get(fact)
+        official = doc in self.law.sections
+        target = self.section(doc) if official else self.doc(doc)
         if source["kind"] != "quote":
             raise Rejected("Give the ID of a recorded fact whose quote contains the quoted words.")
         if source["doc"] == doc:
@@ -202,7 +244,9 @@ class Ledger:
         span = find_quote(target["text"], words)
         origin = self.docs[source["doc"]]["name"]
         text = (f"{origin} quotes the words \"{words}\". They "
-                + (f"appear in {target['name']}." if span else f"do not appear in the copy of {target['name']} in this case."))
+                + (f"appear in {target['name']}." if span else
+                   f"do not appear in the official text of {target['name']}." if official else
+                   f"do not appear in the copy of {target['name']} in this case."))
         for f in self.active():
             if f["kind"] == "quotation" and f["statement"] == text:
                 return f
@@ -291,6 +335,10 @@ class Ledger:
         if sentence["role"] == "request":
             allowed |= numbers(self.goal)
         extra = numbers(sentence["text"]) - allowed
+        text = " ".join(f"{self.get(i)['statement']} {self.get(i).get('quote', '')}" for i in cites).lower()
+        unsourced = [m for m in law_mentions(sentence["text"]) if m.lower() not in " ".join(text.split())]
+        if unsourced:
+            return f"It mentions {', '.join(unsourced)}, which its citations do not contain."
         if extra:
             return ("It uses numbers that its citations do not contain: "
                     + ", ".join(_plain(n) for n in sorted(extra)) + ".")
@@ -301,6 +349,8 @@ class Ledger:
         kinds = {self.get(i)["kind"] for i in ids}
         if not kinds:
             return "none"
+        if "law" in kinds:
+            return "law"
         return "code" if kinds & {"calculation", "quotation"} else "quote"
 
     def summary(self) -> dict:

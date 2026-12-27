@@ -6,13 +6,13 @@ Counterproof is a claim-checking pipeline for AI agents, shown on disputes. Agen
 
 Add the chats, invoices, contracts and emails from a dispute. Five agents build the case, argue against it, and write a letter in which every claim points to the words that prove it. When the other side replies, the case updates and keeps its history.
 
-Two fictional cases are included: a withheld rental deposit, and a supplier invoice that a business customer refuses to pay in full.
+Three fictional cases are included: a withheld rental deposit, a supplier invoice that a business customer refuses to pay in full, and a broken MoU between two startups.
 
 Built solo for the Zyrelyx Global AI Hackathon, December 2026.
 
 ## Where it could go
 
-Unpaid invoices, chargebacks, insurance claims and audit responses share the same shape: documents from two sides, and a written answer that must not overstate them. Only the two dispute cases are built and tested. The others would need their own documents and tests.
+Unpaid invoices, chargebacks, insurance claims and audit responses share the same shape: documents from two sides, and a written answer that must not overstate them. Only the included cases are built. The others would need their own documents and tests.
 
 ## Why it isn't a prompt wrapper
 
@@ -21,6 +21,7 @@ The models propose. Ordinary code decides what is stored and what reaches the le
 - **Quotes:** a fact is saved only if its quote exists in the source document. Dates and amounts must be in the quoted words too.
 - **Arithmetic:** sums and day counts are calculated in code from recorded facts.
 - **Quotations:** when one document quotes another, code checks whether those words are really there. This catches invented contract clauses.
+- **Law:** an agent may only mention a section or Act through a small library of official texts. Search suggests sections, and code checks quoted words against the official text. A law mentioned without that source is blocked.
 - **Coverage:** code lists every line of evidence that no fact uses, and sends the investigator back to it before it may finish.
 - **Leads:** code finds totals that don't add up, quotations to verify and mentions of missing proof. The cross-examiner judges them.
 - **Conflicts:** a contradiction must cite facts on both sides, and any amount in its explanation must come from those facts.
@@ -51,6 +52,7 @@ flowchart LR
 | `app/agents.py` | Prompts, tool and output schemas, pipeline |
 | `app/ledger.py` | Persistent memory and its rules, calculations, letter checks |
 | `app/textmatch.py` | Quote, number and date matching |
+| `app/law.py`, `law/` | Library of official Acts: PDF parser, BM25 search and section lookup |
 | `app/llm.py` | Model client: retries, provider fallback, validated JSON with repair |
 | `app/store.py` | Cases, documents, runs and events |
 | `app/main.py` | HTTP API and limits |
@@ -129,6 +131,16 @@ In the last run, the main model reached its daily limit partway through and the 
 
 Every full report is in `bench/results`. We wrote these tests ourselves and they are small, so they show how the design behaves. They are not a general accuracy figure.
 
+## Add an Act to the law library
+
+Download the official PDF, for example from [India Code](https://www.indiacode.nic.in), then run:
+
+```bash
+python -m app.law act.pdf --id ICA --act "Indian Contract Act, 1872" --source https://the-page-you-used
+```
+
+This splits the Act into sections and saves them in `law/`. It removes page numbers, amendment footnotes and editorial brackets, so compare the sections you rely on with the PDF. Without any Act in `law/`, the law tools are switched off.
+
 ## Deploy on Render
 
 1. Push this folder to a GitHub repository.
@@ -144,7 +156,7 @@ Run one server process, because reviews run inside it.
 - Scanned PDFs and images are not read.
 - Free Gemini quotas are small, so the public demo limits live reviews per day.
 - Cases have no login. Anyone with the link can open one, so use sample or redacted documents in the public demo.
-- It does not give legal advice or cite laws.
+- It shows what a section of law says. It does not decide whether the section applies or who would win, and it is not legal advice. Laws change and can differ between states.
 
 ## Credits
 

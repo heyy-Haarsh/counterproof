@@ -79,7 +79,7 @@ async def gate_live():
 # Part 2: does a full review find the planted problems?
 def sources(state, fid) -> list[dict]:
     fact = next(f for f in state["facts"] if f["id"] == fid)
-    return [fact] if fact["kind"] == "quote" else [s for i in fact["inputs"] for s in sources(state, i)]
+    return [fact] if "inputs" not in fact else [s for i in fact["inputs"] for s in sources(state, i)]
 
 
 def has(quotes, doc, words):

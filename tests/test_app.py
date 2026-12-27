@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from app import agents, main
 from app.config import Provider
 from app.ledger import Ledger, Rejected
+from app.law import Library, parse_act
 from app.llm import LLM, LLMError, _asked_to_wait
 from app.store import empty_state
 from app.textmatch import date_in_text, find_quote, numbers
@@ -117,6 +118,51 @@ def test_cross_check_shows_skipped_evidence():
     assert check["dates"][0].startswith("2026-03-03 F1") and check["amounts"][0].startswith("45,000 F1")
     with pytest.raises(Rejected, match="closest line is: Refund of INR 5,000"):
         fact(led, quote="Refund of INR 5,500 on 01/04/2026")
+
+
+# Law library, tested with an invented Act so the tests never depend on real legal text
+FAKE_PDF = ["THE SAMPLE ACT, 1900\nARRANGEMENT OF SECTIONS\n1. Short title.\n2. Refund of deposits.\n",
+            "1. Short title.\u2014This Act may be called the Sample Act, 1900.\n"
+            "2. Refund of deposits.\u20141[A deposit held under an agreement shall be\nreturned within 20 days] of its end.\n"
+            "Explanation.\u2014A deposit includes an advance.\n1. Subs. by Act 5 of 1910, for the old section.\n12",
+            "CHAPTER II\nOF PENALTIES\n3. Limit on penalties.\u2014A penalty shall not be more than the loss that was caused."]
+
+
+def sample_law():
+    return Library([{"id": "SA", "act": "Sample Act, 1900", "source": "test", "sections": parse_act(FAKE_PDF)}])
+
+
+def test_acts_are_parsed_and_searched():
+    law = sample_law()
+    assert list(law.sections) == ["SA-1", "SA-2", "SA-3"]
+    assert law.sections["SA-2"]["text"].startswith("A deposit held under an agreement shall be returned within 20 days of its")
+    assert "Subs. by" not in law.sections["SA-2"]["text"] and "CHAPTER" not in law.sections["SA-2"]["text"]
+    assert law.search("landlord keeps my deposit")[0]["id"] == "SA-2"
+    assert law.search("penalties for breach")[0]["id"] == "SA-3"
+
+
+def test_law_can_only_be_used_through_the_library():
+    email = 'Section 2 of the Sample Act, 1900 says "every deposit is forfeited". Section 9 agrees.'
+    led = Ledger(empty_state(), [{"label": "D1", "name": "Email", "text": email}], law=sample_law())
+    assert any("SA-2" in lead for lead in led.leads()) and any("no such section" in lead for lead in led.leads())
+    led.record_fact("The email quotes section 2.", "D1", email[:73])
+    fake = led.check_quotation("F1", "every deposit is forfeited", "SA-2")
+    assert "do not appear in the official text of Section 2, Sample Act, 1900" in fake["statement"]
+    with pytest.raises(Rejected, match="not in the official text"):
+        led.record_law("Deposits are forfeited.", "SA-2", "every deposit is forfeited")
+    with pytest.raises(Rejected, match="numbers"):
+        led.record_law("Deposits are returned in 10 days.", "SA-2", "returned within 20 days")
+    assert led.record_law("A deposit is returned within 20 days.", "SA-2", "returned within 20 days")["id"] == "L1"
+
+    def check(text, cites):
+        return led.check_sentence({"text": text, "cites": cites, "role": "claim"})
+
+    assert check("Section 2 of the Sample Act, 1900 says a deposit is returned within 20 days.", ["L1"]) is None
+    assert "Section 5" in check("Section 5 protects me.", ["L1"])
+    assert "Consumer Protection Act" in check("The Consumer Protection Act protects me.", ["L1"])
+    assert "Constitution" in check("The Constitution protects me.", ["F1"])
+    assert check("You did not act on my request.", ["F1"]) is None  # an ordinary verb is not an Act
+    assert led.basis(["L1"]) == "law"
 
 
 def test_quotation_check():

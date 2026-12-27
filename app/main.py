@@ -14,6 +14,7 @@ from pypdf import PdfReader
 
 from . import config
 from .agents import Pipeline, snapshot
+from .law import LIBRARY
 from .llm import LLM
 from .store import Store
 
@@ -28,6 +29,10 @@ SAMPLES = {
                 "goal": "Get Veda Foods to pay the outstanding balance on invoice NP-204.",
                 "documents": ["Supply agreement", "Invoice NP-204", "Signed delivery note", "Bank entry"],
                 "reply": "Buyer's reply email", "prompt": "The buyer has replied"},
+    "mou": {"title": "Broken MoU between two startups", "folder": "mou",
+            "goal": "Get Kiran Robotics to pay the rest of its half of the approved pilot costs.",
+            "documents": ["Memorandum of Understanding", "Budget approval email", "Cost statement", "Bank entry"],
+            "reply": "Partner's reply email", "prompt": "Your partner has replied"},
 }
 
 log = logging.getLogger("counterproof")
@@ -125,7 +130,7 @@ def demos():
 
 
 @app.post("/api/cases/sample", status_code=201)
-def create_sample(key: Literal["deposit", "invoice"] = "deposit"):
+def create_sample(key: Literal["deposit", "invoice", "mou"] = "deposit"):
     """Loads fictional input documents only. Every result still comes from a live run."""
     sample = SAMPLES[key]
     cid = store.create_case("Sample: " + sample["title"].lower(), sample["goal"], sample=True)
@@ -151,6 +156,8 @@ def get_case(cid: str):
             "documents": [{k: d[k] for k in ("label", "name", "text")} for d in docs],
             "run": {k: history[-1][k] for k in ("id", "status", "stage", "error", "usage")} if history else None,
             "reply": SAMPLES[key]["prompt"] if (key := pending_reply(case, docs)) else None,
+            "law": [LIBRARY.sections[i] for i in dict.fromkeys(
+                f.get("doc") or f.get("checked_doc") for f in case["state"]["facts"]) if i in LIBRARY.sections],
             "sample": case["state"].get("sample"), "recorded": case["state"].get("recorded")}
 
 

@@ -121,6 +121,15 @@ def reference_numbers(text: str) -> set[Decimal]:
     return {Decimal(n).normalize() for n in found}
 
 
+_LAW = re.compile(r"\b(?i:section|sec\.|article)\s*\d+[A-Z]{0,2}\b|\b(?:[A-Z][a-z]+\s+)+Act\b|\bConstitution\b|"
+                  r"\b(?:Supreme|High|Consumer)\s+Court\b")
+
+
+def law_mentions(text: str) -> list[str]:
+    """Every reference to a law or court, so that none can be used without a source."""
+    return [" ".join(re.sub(r"^(?:the|under|of|and|by|in)\s+", "", m, flags=re.I).split()) for m in _LAW.findall(text)]
+
+
 def date_numbers(iso: str) -> set[Decimal]:
     return {Decimal(p).normalize() for p in iso.split("-")}
 

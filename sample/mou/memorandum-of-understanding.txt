@@ -1,0 +1,7 @@
+FICTIONAL SAMPLE DOCUMENT
+Memorandum of Understanding (extract)
+Between Aster Labs and Kiran Robotics, signed 20 June 2026.
+Clause 1. The parties will run a warehouse robot pilot from 1 July 2026 to 30 September 2026.
+Clause 4. Each party shall pay half of the approved pilot costs within 15 days of receiving a cost statement.
+Clause 6. Either party may end the pilot by giving 30 days' notice in writing. Costs approved before the pilot ends remain payable.
+Clause 8. This MoU does not create a partnership. Clauses 4 and 6 are legally binding on both parties.

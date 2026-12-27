@@ -1,0 +1,7 @@
+FICTIONAL SAMPLE DOCUMENT
+From: Kiran Robotics
+To: Aster Labs
+Date: 10 July 2026
+Subject: Pilot budget
+
+We approve the pilot budget of INR 180,000. Please go ahead with setup.

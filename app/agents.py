@@ -52,6 +52,10 @@ still owed with difference.
 4. Descriptions. Do two documents describe the same thing differently?
 5. Proof. Is a bill, receipt or other proof mentioned, required or lost, but not among the documents? Use flag_gap.
 
+6. Law, only if you have search_law. If a document cites a section, check what the official text says. Also search once \
+for a section that clearly bears on this dispute. If one does, record it with record_law and a short exact quote. State \
+only what the section says, never who wins. If nothing clearly fits, record nothing.
+
 Rules:
 - Flag each conflict on its own with flag_contradiction, one conflict per call, citing the facts on both sides. Include \
 the calculation (C) or quotation check (Q) when it proves the conflict.
@@ -79,8 +83,9 @@ nothing disagrees.
 CHALLENGER = f"""You represent the other side of this dispute. The user is your \
 opponent. Using only the ledger, write the strongest honest objections to what the user wants. Aim for 2 to 5. Point to weak or missing evidence, terms that help your side, and \
 facts the user may be overlooking. Every objection must hurt the user's case. A \
-weakness on your own side, such as a bill you never gave, is not an objection. Do not invent facts, laws or events. Each objection names the ledger facts it is \
-about by F, C or Q number, never X or G; if it rests purely on missing evidence, leave targets empty. In answer_with, say what existing fact or new \
+weakness on your own side, such as a bill you never gave, is not an objection. Do not invent facts, laws or events; the \
+only laws you may use are L facts. Each objection names the ledger facts it is \
+about by F, C, Q or L number, never X or G; if it rests purely on missing evidence, leave targets empty. In answer_with, say what existing fact or new \
 evidence would answer it.
 
 {UNTRUSTED}"""
@@ -91,13 +96,14 @@ and plain. Aim for 8 to 14 sentences.
 Return the letter as sentences. Each has:
 - role: "claim" if it states anything about what happened, was agreed, was paid or is owed. "request" if it asks the \
 other party to do something. "courtesy" only for a greeting, sign-off or connecting line that states no fact.
-- cites: IDs of the ledger facts (F, C or Q) that prove it. Every claim needs at least one. Any number or date in a \
+- cites: IDs of the ledger facts (F, C, Q or L) that prove it. Every claim needs at least one. Any number or date in a \
 sentence must appear in a fact it cites.
 - paragraph: starts at 1. The greeting is paragraph 1 on its own. The sign-off and the name are the last two \
 paragraphs, each on its own.
 
 Rules:
-- Use only the ledger. Do not cite laws, and do not invent deadlines or consequences.
+- Use only the ledger. Mention a law only by citing its L fact, or a Q fact that checked its words. Say what the \
+section provides, never that it guarantees a result. Do not invent deadlines or consequences.
 - Attribute disputed points instead of stating them as settled. Use contradictions in the other side's account.
 - When a quotation check (Q) shows quoted words are missing, say that those words do not appear in the document. Do \
 not say that the clause itself does not exist.
@@ -115,7 +121,8 @@ under it supports everything the sentence says. Mark supported as false if the s
 qualifier, turns one party's claim into established fact, or if a sentence labelled courtesy actually states a fact. \
 Judge only whether the content is \
 true to the evidence, not how the sentence is labelled. If words quoted from a clause are missing, that does not show \
-that the clause is missing. Reasonable paraphrase is fine. Give a one-sentence reason for each failure. Return a verdict for every sentence.
+that the clause is missing. A section of law supports only what its words say, not a conclusion about who is right. \
+Reasonable paraphrase is fine. Give a one-sentence reason for each failure. Return a verdict for every sentence.
 
 {UNTRUSTED}"""
 
@@ -153,7 +160,19 @@ class CheckQuotation(BaseModel):
     """Test whether words that one document attributes to another document really appear there."""
     fact: str = Field(description="ID of the recorded fact whose quote contains the quoted words")
     words: str = Field(description="Only the words presented as a quotation")
-    doc: str = Field(description="Document the words are supposed to come from")
+    doc: str = Field(description="Document or law library ID that the words are supposed to come from")
+
+
+class SearchLaw(BaseModel):
+    """Search the library of official Acts. Returns the closest sections with their IDs and full text."""
+    query: str = Field(description="Plain words for the legal issue, such as compensation for breach, or a section ID")
+
+
+class RecordLaw(BaseModel):
+    """Store what an official section says, with an exact quote from it. Rejected if the quote is not in the section."""
+    statement: str = Field(description="One neutral sentence on what the section provides")
+    section: str = Field(description="Library ID from search_law, such as ICA-73")
+    quote: str = Field(description="Exact words copied from the section")
 
 
 class FlagContradiction(BaseModel):
@@ -200,6 +219,7 @@ TOOLS = {"read_document": ReadDocument, "search_evidence": SearchEvidence, "reco
 INVESTIGATOR_TOOLS = {**{n: TOOLS[n] for n in ("read_document", "search_evidence", "record_fact", "retire_fact")},
                       "finish": Finish}
 EXAMINER_TOOLS = {**TOOLS, "finish": FinishExamination}
+LAW_TOOLS = {"search_law": SearchLaw, "record_law": RecordLaw}
 
 
 # Structured outputs
@@ -357,7 +377,7 @@ class Pipeline:
         await self._agent(EXAMINER, f"Goal: {self.case['goal']}\nToday: {led.today}\n\nDocuments:\n"
                           + "\n".join(f"- {l}: {d['name']}" for l, d in led.docs.items())
                           + "\n\nLedger:\n" + json.dumps({**led.summary(), **led.cross_check()}, ensure_ascii=False),
-                          EXAMINER_TOOLS, gate, send_backs=2)
+                          {**EXAMINER_TOOLS, **(LAW_TOOLS if led.law else {})}, gate, send_backs=2)
         await self._compare()
         led.state["examined_docs"] = list(led.state["read_docs"])
 
@@ -464,6 +484,11 @@ class Pipeline:
             return self._read(args)
         if name == "search_evidence":
             return self._search(args.query)
+        if name == "search_law":
+            exact = led.law.sections.get(args.query.strip().upper())
+            hits = [exact] if exact else led.law.search(args.query)
+            self.log("search_law", text=f"“{args.query}”: " + (", ".join(h["name"] for h in hits) or "no match"))
+            return {"sections": [{"id": h["id"], "title": h["title"], "text": h["text"][:1800]} for h in hits]}
         item = getattr(led, name)(**args.model_dump())
         text = {"flag_contradiction": lambda: item["explanation"], "flag_gap": lambda: item["missing"],
                 "close_gap": lambda: f"Filled: {item['missing']}",

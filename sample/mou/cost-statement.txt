@@ -1,0 +1,8 @@
+FICTIONAL SAMPLE DOCUMENT
+Aster Labs, cost statement for the warehouse pilot
+Date: 5 October 2026
+Site setup: INR 60,000
+Sensors: INR 85,000
+Safety training: INR 35,000
+Total: INR 180,000
+Share payable by Kiran Robotics: half of the total
