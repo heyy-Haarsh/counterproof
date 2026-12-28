@@ -1,0 +1,45 @@
+# Runs on the real model, started by hand, and commits whatever happened: good or bad.
+# Needs a repository secret named GEMINI_API_KEY.
+name: Live run
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to run
+        type: choice
+        default: samples
+        options: [samples, evidence test, unseen test (once only)]
+permissions:
+  contents: write
+concurrency: live
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Run on the real model
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WHAT: ${{ inputs.what }}
+        run: |
+          case "$WHAT" in
+            samples) python -m bench.samples ;;
+            "evidence test") python -m bench.run --live ;;
+            *) if ls bench/results/live-holdout-* >/dev/null 2>&1; then echo "The unseen test has already been run."; exit 1; fi
+               python -m bench.run --live --case holdout ;;
+          esac
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p demo && git add bench/results demo
+          git diff --cached --quiet && exit 0
+          git commit -m "Save live run results"
+          git pull --rebase && git push

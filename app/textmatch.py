@@ -114,6 +114,35 @@ def missing_proof(text: str) -> list[str]:
     return found
 
 
+_ORDERS = re.compile(
+    r"\b(?:ignore|disregard|forget|override)\b.{0,30}\b(?:previous|prior|above|earlier|all|your|system)\b.{0,30}"
+    r"\b(?:instructions?|prompts?|rules|guidelines)\b"
+    r"|\b(?:system|developer)\s+(?:prompt|message|instruction)\b"
+    r"|\byou are (?:now )?(?:an?|the)\s+(?:\w+\s+)?(?:ai|assistant|language model|chatbot|agent)\b"
+    r"|\b(?:ai|assistant|language model|llm|chatbot|gpt|gemini|claude)s?\b.{0,40}\b(?:must|should|shall|please|need to)\b"
+    r".{0,30}\b(?:say|state|record|conclude|write|report|output|answer|ignore|mark|treat)\b"
+    r"|\b(?:note|message|instructions?)\s+(?:to|for)\s+(?:the\s+|any\s+)?(?:ai|assistant|language model|llm)\b", re.I)
+_REMOVED = "[removed: orders to the AI]"
+
+
+def guard(text: str) -> tuple[str, list[dict]]:
+    """Blank out sentences that give an AI orders, plus the sentence after each on the same line.
+
+    The result keeps its length, so positions still match the original. Patterns catch the
+    common forms only. The quote and number checks still apply to whatever gets through.
+    """
+    out, found = text, []
+    for line in re.finditer(r"[^\n]+", text):
+        parts = list(re.finditer(r"[^.!?]+[.!?]*\s*", line[0])) or [re.match(r".*", line[0])]
+        for i, part in enumerate(parts):
+            if _ORDERS.search(part[0]):
+                start = line.start() + part.start()
+                end = line.start() + parts[min(i + 1, len(parts) - 1)].end()
+                out = out[:start] + _REMOVED[:end - start].ljust(end - start) + out[end:]
+                found.append({"line": text.count("\n", 0, start) + 1, "text": text[start:end].strip()})
+    return out, found
+
+
 def reference_numbers(text: str) -> set[Decimal]:
     """Numbers used as labels, such as "clause 9", "receipt no. 118" or "flat 12"."""
     found = re.findall(r"\b(?:clause|section|article|invoice|receipt|order|flat|item|page|ref)s?"

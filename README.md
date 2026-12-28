@@ -6,6 +6,8 @@ Counterproof is a claim-checking pipeline for AI agents, shown on disputes. Agen
 
 Add the chats, invoices, contracts and emails from a dispute. Five agents build the case, argue against it, and write a letter in which every claim points to the words that prove it. When the other side replies, the case updates and keeps its history.
 
+You can also paste a draft from anywhere, such as ChatGPT or a colleague, and see which sentences the evidence supports.
+
 Three fictional cases are included: a withheld rental deposit, a supplier invoice that a business customer refuses to pay in full, and a broken MoU between two startups.
 
 Built solo for the Zyrelyx Global AI Hackathon, December 2026.
@@ -26,6 +28,7 @@ The models propose. Ordinary code decides what is stored and what reaches the le
 - **Leads:** code finds totals that don't add up, quotations to verify and mentions of missing proof. The cross-examiner judges them.
 - **Conflicts:** a contradiction must cite facts on both sides, and any amount in its explanation must come from those facts.
 - **Letter:** every factual sentence must cite facts, and every number in it must come from those citations. Sentences that fail go back for repair, then are removed.
+- **Hidden orders:** a document can try to give the AI orders, such as "ignore previous instructions". Code hides those lines from the agents and shows them to the user. The sample invoice case includes one.
 - **Memory:** the ledger persists between reviews. New evidence adds facts, flags contradictions and fills gaps. Retiring a fact also retires everything derived from it. Earlier letters are kept, with what changed in each version.
 
 ## Architecture
@@ -44,6 +47,8 @@ flowchart LR
   D --> V{Code checks, then auditor}
   V -->|failed sentences| D
   V -->|passed| R[Letter with citations]
+  T[Draft from a person or another agent] --> M[Matcher: finds the evidence]
+  M --> V
   L <--> DB[(SQLite or Postgres)]
 ```
 
@@ -51,7 +56,8 @@ flowchart LR
 | --- | --- |
 | `app/agents.py` | Prompts, tool and output schemas, pipeline |
 | `app/ledger.py` | Persistent memory and its rules, calculations, letter checks |
-| `app/textmatch.py` | Quote, number and date matching |
+| `app/textmatch.py` | Quote, number and date matching, and the guard against hidden orders |
+| `app/checker.py` | Checks any pasted draft against a reviewed case |
 | `app/law.py`, `law/` | Library of official Acts: PDF parser, BM25 search and section lookup |
 | `app/llm.py` | Model client: retries, provider fallback, validated JSON with repair |
 | `app/store.py` | Cases, documents, runs and events |
@@ -60,10 +66,27 @@ flowchart LR
 | `sample/`, `demo/` | Fictional input documents, and finished reviews recorded from real runs |
 | `bench/` | Evidence test: 10 documents with planted problems, and its answer key |
 
+## Use it as a check for another agent
+
+`POST /api/cases/{id}/check` takes any text and returns a verdict for each sentence. The case must have been reviewed once, so that there are facts to check against. Nothing you send is stored.
+
+```bash
+curl -X POST http://localhost:8000/api/cases/CASE_ID/check \
+  -H "Content-Type: application/json" -d '{"text": "You still owe me INR 35,000."}'
+```
+
+```json
+{"supported": 0, "blocked": 1, "sentences": [{"text": "You still owe me INR 35,000.", "role": "claim", "cites": ["C1"],
+  "verdict": "blocked", "reason": "It uses numbers that its citations do not contain: 35,000.", "by": "code"}], "models": ["..."]}
+```
+
+The values above show the format and are not a recorded result. A model matches each sentence to facts on record. The code checks and the auditor then decide, exactly as they do for Counterproof's own letters. `/docs` lists the whole API.
+
 ## What you can inspect
 
 - **Every check:** beside each letter, every sentence of every draft, whether it passed, and which check blocked it and why.
 - **Agents at work:** each agent's tool calls as they happen, including proposals that code refused.
+- **Evidence pack:** print a letter, or save it as a PDF, with an annexure that quotes every piece of evidence it relies on.
 - **Letter versions:** switch between versions and see the facts that each review added.
 - **Finished cases:** recordings of real reviews, saved by `bench/dev.py` without edits. They open instantly and use no model quota.
 
@@ -79,7 +102,9 @@ flowchart LR
 
 ## Run it locally
 
-Tested with Python 3.13. On Windows you can double-click `start.bat`, which installs everything and asks for your Gemini key. Run `start.bat test` for the live evidence test.
+Tested with Python 3.13. On Windows you can double-click `start.bat`, which installs everything and asks for your Gemini key. Run `start.bat test` for the live evidence test, or `start.bat samples` to review the three sample cases on the real model and save the results.
+
+The same live runs can be started on GitHub under **Actions**, **Live run**. They use a repository secret named `GEMINI_API_KEY` and commit their results, whether good or bad.
 
 Or set it up by hand:
 
@@ -152,9 +177,10 @@ Run one server process, because reviews run inside it.
 ## Limits
 
 - The checks prove that a quote exists and that numbers match. Whether a paraphrase is fair is judged by the auditor model, which can be wrong. Read the letter before sending it.
+- The guard against hidden orders matches common phrasings, so a reworded attack can pass it. Quotes and numbers are still checked after it.
 - It can't tell whether a document is genuine.
 - Scanned PDFs and images are not read.
-- Free Gemini quotas are small, so the public demo limits live reviews per day.
+- Free Gemini quotas are small, so the public demo limits live reviews and draft checks per day.
 - Cases have no login. Anyone with the link can open one, so use sample or redacted documents in the public demo.
 - It shows what a section of law says. It does not decide whether the section applies or who would win, and it is not legal advice. Laws change and can differ between states.
 

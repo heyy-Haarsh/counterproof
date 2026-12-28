@@ -14,8 +14,10 @@ from pypdf import PdfReader
 
 from . import config
 from .agents import Pipeline, snapshot
+from .checker import MAX_CHARS, MAX_SENTENCES, check_sentences, split_sentences
 from .law import LIBRARY
-from .llm import LLM
+from .ledger import Ledger
+from .llm import LLM, LLMError
 from .store import Store
 
 ROOT = Path(__file__).parent
@@ -24,15 +26,27 @@ SAMPLES = {
     "deposit": {"title": "Withheld rental deposit", "folder": "",
                 "goal": "Get the rest of my security deposit back from my former landlord.",
                 "documents": ["Rental agreement extract", "Chat with landlord", "Move-out checklist", "Bank entries"],
-                "reply": "Landlord's reply email", "prompt": "The landlord has replied"},
+                "reply": "Landlord's reply email", "prompt": "The landlord has replied",
+                "draft": "Dear Mr Deshmukh,\nI paid you a security deposit of INR 60,000 on 1 October 2025. I handed over both "
+                         "sets of keys on 30 September 2026. You returned only INR 30,000 on 2 November 2026. You admitted on "
+                         "the phone that no painting was needed. You still owe me INR 35,000. Section 108 of the Transfer of "
+                         "Property Act entitles me to double my deposit. Please send me the bill for the painting.\nSincerely,"},
     "invoice": {"title": "Unpaid supplier invoice", "folder": "invoice",
                 "goal": "Get Veda Foods to pay the outstanding balance on invoice NP-204.",
                 "documents": ["Supply agreement", "Invoice NP-204", "Signed delivery note", "Bank entry"],
-                "reply": "Buyer's reply email", "prompt": "The buyer has replied"},
+                "reply": "Buyer's reply email", "prompt": "The buyer has replied",
+                "draft": "Dear Veda Foods,\nWe delivered 5,000 cartons on 3 November 2026. Your warehouse confirmed that they "
+                         "were in good condition. You paid INR 120,000 on 4 December 2026. The balance is INR 90,000. Your "
+                         "director promised to pay it before Christmas. The agreement lets us charge 18% interest. Please pay "
+                         "the outstanding balance.\nRegards,"},
     "mou": {"title": "Broken MoU between two startups", "folder": "mou",
-            "goal": "Get Kiran Robotics to pay the rest of its half of the approved pilot costs.",
-            "documents": ["Memorandum of Understanding", "Budget approval email", "Cost statement", "Bank entry"],
-            "reply": "Partner's reply email", "prompt": "Your partner has replied"},
+                "goal": "Get Kiran Robotics to pay the rest of its half of the approved pilot costs.",
+                "documents": ["Memorandum of Understanding", "Budget approval email", "Cost statement", "Bank entry"],
+                "reply": "Partner's reply email", "prompt": "Your partner has replied",
+                "draft": "Dear Kiran Robotics,\nYou approved the pilot budget of INR 180,000 on 10 July 2026. So far you have "
+                         "paid INR 40,000. The MoU says each party pays half of the approved costs. You signed a personal "
+                         "guarantee for the rest. Section 73 of the Indian Contract Act, 1872 entitles us to triple damages. "
+                         "Please pay your remaining share.\nRegards,"},
 }
 
 log = logging.getLogger("counterproof")
@@ -55,6 +69,14 @@ async def lifespan(_):
 app = FastAPI(title="Counterproof", lifespan=lifespan)
 
 
+@app.middleware("http")
+async def security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers.update({"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
+                             "Referrer-Policy": "no-referrer"})
+    return response
+
+
 class NewCase(BaseModel):
     title: str = Field(min_length=1, max_length=120)
     goal: str = Field(min_length=5, max_length=600)
@@ -63,6 +85,10 @@ class NewCase(BaseModel):
 class NewDoc(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     text: str = Field(min_length=1)
+
+
+class Draft(BaseModel):
+    text: str = Field(min_length=1, max_length=MAX_CHARS)
 
 
 def need_case(cid):
@@ -158,6 +184,8 @@ def get_case(cid: str):
             "reply": SAMPLES[key]["prompt"] if (key := pending_reply(case, docs)) else None,
             "law": [LIBRARY.sections[i] for i in dict.fromkeys(
                 f.get("doc") or f.get("checked_doc") for f in case["state"]["facts"]) if i in LIBRARY.sections],
+            "warnings": Ledger({}, docs).warnings,
+            "draft": SAMPLES[case["state"]["sample"]]["draft"] if case["state"].get("sample") else None,
             "sample": case["state"].get("sample"), "recorded": case["state"].get("recorded")}
 
 
@@ -219,6 +247,8 @@ def check_can_run(cid):
         raise HTTPException(409, "A review is already running.")
     if not config.providers():
         raise HTTPException(503, "No model provider is configured on the server.")
+    if len(tasks) >= config.MAX_ACTIVE_RUNS:
+        raise HTTPException(429, "Several reviews are running right now. Try again in a minute, or open a finished case.")
     if store.runs_today() >= config.MAX_RUNS_PER_DAY:
         raise HTTPException(429, "This demo has reached its daily review limit. Try again tomorrow.")
     return case
@@ -234,6 +264,40 @@ async def start_run(cid: str):
     rid = store.create_run(cid, snapshot(case["state"]))
     launch(cid, rid)
     return {"id": rid}
+
+
+@app.post("/api/cases/{cid}/check")
+async def check_text(cid: str, body: Draft):
+    """Check any text against the evidence in a reviewed case. Nothing is stored.
+
+    Use it as a gate for another agent: send its draft here, and only let sentences
+    with the verdict "supported" or "greeting" through.
+    """
+    case = need_case(cid)
+    if not any(f["status"] == "active" for f in case["state"]["facts"]):
+        raise HTTPException(409, "Review the case first. The check needs facts on record.")
+    texts = split_sentences(body.text)
+    if not texts or len(texts) > MAX_SENTENCES:
+        raise HTTPException(422, f"Send between 1 and {MAX_SENTENCES} sentences.")
+    if not config.providers():
+        raise HTTPException(503, "No model provider is configured on the server.")
+    if store.events_today("check") >= config.MAX_CHECKS_PER_DAY:
+        raise HTTPException(429, "This demo has reached its daily limit for checks. Try again tomorrow.")
+    store.log("checks", "check")
+    llm = LLM(config.providers())
+    try:
+        async with asyncio.timeout(150):
+            ledger = Ledger(case["state"], store.docs(cid), case["goal"])
+            sentences = await check_sentences(ledger, llm, case["goal"], texts)
+    except TimeoutError:
+        raise HTTPException(504, "The model took too long to answer. Try again in a minute.")
+    except LLMError as e:
+        raise HTTPException(502, f"The check could not finish. {e}")
+    finally:
+        await llm.close()
+    return {"supported": sum(s["verdict"] == "supported" for s in sentences),
+            "blocked": sum(s["verdict"] == "blocked" for s in sentences),
+            "sentences": sentences, "models": llm.usage["models"]}
 
 
 @app.post("/api/runs/{rid}/resume")

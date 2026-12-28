@@ -12,6 +12,7 @@ from pathlib import Path
 
 from app import config
 from app.agents import Pipeline, snapshot
+from app.checker import check_sentences
 from app.ledger import Ledger
 from app.llm import LLM, LLMError
 from app.store import Store, empty_state, now
@@ -72,6 +73,17 @@ async def gate_live():
     try:
         pipe = Pipeline(store, store.case(cid), store.run(store.create_run(cid, {})), llm)
         return score_gate(sentences, await pipe._verify(sentences))
+    finally:
+        await llm.close()
+
+
+async def gate_pasted():
+    """The harder version: the sentences arrive as plain text, and the checker must find the evidence itself."""
+    led, sentences = gate_setup()
+    llm = LLM(config.providers())
+    try:
+        out = await check_sentences(led, llm, led.goal, [s["text"] for s in sentences])
+        return score_gate(sentences, {i: s["reason"] for i, s in enumerate(out) if s["verdict"] == "blocked"})
     finally:
         await llm.close()
 
@@ -175,6 +187,7 @@ async def evaluate(live=False, runs=1, say=print, case="case") -> tuple[str, str
             say("Testing the auditor")
             try:
                 result["gate"]["Code checks and AI auditor"] = await gate_live()
+                result["gate"]["Pasted draft, checker finds the evidence"] = await gate_pasted()
             except LLMError as e:
                 result["gate_error"] = str(e)
         for i in range(runs):

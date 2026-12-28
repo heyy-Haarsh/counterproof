@@ -8,7 +8,7 @@ from datetime import date
 from decimal import Decimal
 
 from .law import LIBRARY, Library
-from .textmatch import (closest_line, date_in_text, date_numbers, find_quote, law_mentions, missing_proof,
+from .textmatch import (closest_line, date_in_text, date_numbers, find_quote, guard, law_mentions, missing_proof,
                         numbers, quoted_words, reference_numbers, wrong_totals)
 
 
@@ -24,7 +24,11 @@ class Ledger:
     def __init__(self, state: dict, docs: list[dict], goal: str = "", today: date | None = None,
                  law: Library | None = None):
         self.state, self.goal = state, goal
-        self.docs = {d["label"]: d for d in docs}
+        self.docs, self.warnings = {}, []
+        for d in docs:  # Agents never see sentences that try to give them orders.
+            text, orders = guard(d["text"])
+            self.docs[d["label"]] = {**d, "text": text}
+            self.warnings += [{"doc": d["label"], **o} for o in orders]
         self.today = today or date.today()
         self.law = LIBRARY if law is None else law
 
@@ -341,7 +345,7 @@ class Ledger:
             return f"It mentions {', '.join(unsourced)}, which its citations do not contain."
         if extra:
             return ("It uses numbers that its citations do not contain: "
-                    + ", ".join(_plain(n) for n in sorted(extra)) + ".")
+                    + ", ".join(_plain(n) if n >= 10_000 or not 1900 <= n <= 2100 else str(int(n)) for n in sorted(extra)) + ".")
         return None
 
     def basis(self, ids: list[str]) -> str:

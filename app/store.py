@@ -119,6 +119,11 @@ class Store:
             return c.execute(select(func.count()).select_from(runs)
                              .where(runs.c.created_at >= now()[:10])).scalar_one()
 
+    def events_today(self, kind) -> int:
+        with self.engine.connect() as c:
+            return c.execute(select(func.count()).select_from(events)
+                             .where(events.c.kind == kind, events.c.at >= now()[:10])).scalar_one()
+
     def interrupt_running(self):
         """After a restart no worker owns these runs, so make them resumable."""
         self._run(update(runs).where(runs.c.status == "running").values(

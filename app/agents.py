@@ -291,6 +291,34 @@ def is_greeting(sentence: dict) -> bool:
             and bool(_GREETING.fullmatch(sentence["text"].strip())))
 
 
+async def verify(ledger: Ledger, llm: LLM, goal: str, sentences: list[dict]) -> dict[int, tuple[str, str]]:
+    """Code checks first. The auditor model only judges sentences that pass them."""
+    problems = {}
+    for i, s in enumerate(sentences):
+        reason = ledger.check_sentence(s)
+        if reason:
+            problems[i] = (reason, "code")
+    rest = [i for i in range(len(sentences)) if i not in problems and not is_greeting(sentences[i])]
+    if rest:
+        facts = {f["id"]: f for f in ledger.active()}
+        listing = "\n\n".join(
+            f"Sentence {i + 1} [{sentences[i]['role']}]: {sentences[i]['text']}\nEvidence: " + (json.dumps(
+                [{k: facts[c].get(k) for k in ("statement", "quote", "date") if facts[c].get(k)}
+                 for c in sentences[i]["cites"]], ensure_ascii=False) if sentences[i]["cites"] else "none cited")
+            for i in rest)
+
+        def complete(out: Audit):
+            missing = {i + 1 for i in rest} - {v.sentence for v in out.verdicts}
+            if missing:
+                raise ValueError(f"No verdict for sentences {sorted(missing)}")
+
+        audit = await llm.structured(AUDITOR, f"User's goal: {goal}\n\n{listing}", Audit, complete)
+        for v in audit.verdicts:
+            if not v.supported and v.sentence - 1 in rest:
+                problems[v.sentence - 1] = (v.reason, "auditor")
+    return problems
+
+
 class Pipeline:
     STAGES = ("investigate", "examine", "challenge", "draft")
 
@@ -343,6 +371,9 @@ class Pipeline:
         if not led.unread() and led.active():
             self.log("note", text="No new documents, so the existing ledger is reused.")
             return
+        for w in led.warnings:
+            if w["doc"] in led.unread():
+                self.log("injection", id=w["doc"], text=f"Line {w['line']} of {w['doc']} gives orders to the AI. It was hidden from the agents.")
         listing = "\n".join(f"- {d['label']}: {d['name']} ({d['text'].count(chr(10)) + 1} lines, "
                             f"{'already read' if l in led.state['read_docs'] else 'unread'})"
                             for l, d in led.docs.items())
@@ -576,30 +607,7 @@ class Pipeline:
         self.log("letter", text=f"{len(kept)} sentences passed. {len(blocked_log)} blocked along the way.")
 
     async def _verify(self, sentences) -> dict[int, tuple[str, str]]:
-        """Code checks first. The auditor model only judges sentences that pass them."""
-        problems = {}
-        for i, s in enumerate(sentences):
-            reason = self.ledger.check_sentence(s)
-            if reason:
-                problems[i] = (reason, "code")
-        rest = [i for i in range(len(sentences)) if i not in problems and not is_greeting(sentences[i])]
-        if rest:
-            facts = {f["id"]: f for f in self.ledger.active()}
-            listing = "\n\n".join(
-                f"Sentence {i + 1} [{sentences[i]['role']}]: {sentences[i]['text']}\nEvidence: " + (json.dumps(
-                    [{k: facts[c].get(k) for k in ("statement", "quote", "date") if facts[c].get(k)}
-                     for c in sentences[i]["cites"]], ensure_ascii=False) if sentences[i]["cites"] else "none cited")
-                for i in rest)
-
-            def complete(out: Audit):
-                missing = {i + 1 for i in rest} - {v.sentence for v in out.verdicts}
-                if missing:
-                    raise ValueError(f"No verdict for sentences {sorted(missing)}")
-
-            audit = await self.llm.structured(AUDITOR, f"User's goal: {self.case['goal']}\n\n{listing}", Audit, complete)
-            for v in audit.verdicts:
-                if not v.supported and v.sentence - 1 in rest:
-                    problems[v.sentence - 1] = (v.reason, "auditor")
+        problems = await verify(self.ledger, self.llm, self.case["goal"], sentences)
         self.log("verified", text=f"{len(sentences) - len(problems)} of {len(sentences)} sentences passed.")
         return problems
 

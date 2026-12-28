@@ -69,7 +69,7 @@ header p{font-size:15px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;
 #status{padding:13px 26px;background:var(--mark);display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-weight:600}
 #status.rec{background:var(--field2)}#status.bad{background:var(--opp);color:#fff}#status .btn{padding:8px 16px}
 .desk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);padding:26px 26px 40px;align-items:start;max-width:1560px;margin:auto}
-nav{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:20px}
+nav{display:flex;gap:10px 22px;flex-wrap:wrap;margin-bottom:20px}
 nav button{font-size:clamp(21px,2vw,27px);font-weight:800;font-stretch:86%;letter-spacing:-.012em;color:#61796f;padding-bottom:3px}
 nav button:hover{color:var(--ink)}nav button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -.36em var(--mark)}
 nav sup{font-size:13px;font-weight:700;letter-spacing:0;margin-left:3px}
@@ -125,6 +125,13 @@ nav sup{font-size:13px;font-weight:700;letter-spacing:0;margin-left:3px}
 .chk.no i{background:var(--opp)}.chk.no small{color:var(--opp)}.chk.no s{text-decoration-color:var(--opp)}.chk.na i{background:var(--field2)}.chk.na small{color:var(--soft)}button.chk:hover{background:#f1f6f2}
 .passed{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin-bottom:18px;font-weight:600}
 details{margin-bottom:20px}summary{cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}details .fact{background:#fff;padding:11px 14px}
+.warn{background:var(--opp);color:#fff;padding:16px 22px;margin-bottom:14px}.warn q{display:block;margin-top:6px;font-family:var(--letter)}
+.draft textarea{min-height:230px;font:400 17px/1.65 var(--letter);border:0;padding:24px 26px}.draft p{max-width:42em}.draft .or{margin:18px 0 0;flex-wrap:wrap}
+.score{display:flex;gap:44px;margin:38px 0 18px}.score b{display:block;font-size:58px;line-height:.9;font-weight:800;font-stretch:86%}.score .no{color:var(--opp)}
+.res{background:#fff;padding:10px 26px 20px}.res .chk:first-child{border:0}.res .chk.on{background:#fff3e9}.res .chk>div{font:400 17px/1.5 var(--letter)}.res .chk small{font-family:var(--ui)}
+#print{display:none}
+@media print{body>*:not(#print){display:none!important}body{background:#fff!important;color:#000!important}#print{display:block;font:11.5pt/1.55 var(--letter);color:#000}
+#print h1{font:600 15pt/1.3 var(--letter);margin:0 0 14pt}#print h2{font:600 13pt/1.3 var(--letter);letter-spacing:0;margin:0 0 10pt}#print p{margin:0 0 9pt}#print sup{font-size:8pt;margin-left:1pt}#print section{break-before:page}#print li{margin:0 0 9pt;break-inside:avoid}#print small{display:block;font-size:9.5pt}@page{margin:22mm}}
 .foot{padding:0 26px 36px;max-width:1560px;margin:auto;font-size:15px;color:var(--soft)}
 .empty{padding:clamp(34px,6vw,84px)}.empty h2{font-size:clamp(38px,5vw,70px);line-height:.92}.empty p{font-size:18px;margin:16px 0 26px;max-width:30em}
 dialog{border:0;border-radius:0;padding:32px 34px;width:min(600px,94vw);color:var(--ink);background:var(--field)}dialog::backdrop{background:#0d231ed9}
@@ -201,11 +208,12 @@ dialog{border:0;border-radius:0;padding:32px 34px;width:min(600px,94vw);color:va
   <div class="or"><button class="btn">Add exhibit</button><button type="button" class="link" data-close>Cancel</button></div>
 </form></dialog>
 <div id="error" role="alert" hidden></div>
+<div id="print"></div>
 
 <script>
 const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.flat().filter(x=>x!=null&&x!==""));return e};
 const NS="http://www.w3.org/2000/svg",many=(l,w)=>`${l.length??l} ${w}${(l.length??l)==1?"":"s"}`;
-let C=null,ver=null,tab="letter",doc=null,marks=[],log=[],last=0,timer=null,on=null,cid=null,anchor=null,pane="exhibits",demos=[];
+let C=null,ver=null,tab="letter",doc=null,marks=[],log=[],last=0,timer=null,on=null,cid=null,anchor=null,pane="exhibits",demos=[],draft="",result=null,checking=false;
 const CREW=[["investigate","Investigator","Reads every document and records facts, each with an exact quote.","M14 14m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M21 21l8 8"],
  ["examine","Cross-examiner","Compares dates, sums and quotes to find what doesn't fit.","M4 11h20l-6-6M30 23H10l6 6"],
  ["challenge","The other side","Argues against you, so nothing in their reply surprises you.","M5 6h24v16H16l-7 7v-7H5z",1],
@@ -245,7 +253,7 @@ const recent=()=>{try{return JSON.parse(localStorage.cp||"[]")}catch{return[]}};
 const remember=l=>{try{localStorage.cp=JSON.stringify(l.slice(0,6))}catch{}};
 
 async function route(){
-  clearTimeout(timer);playing.forEach(clearTimeout);ver=null;cid=location.hash.slice(1);const mine=cid;C=null;on=null;marks=[];log=[];last=0;doc=null;anchor=null;thread();
+  clearTimeout(timer);playing.forEach(clearTimeout);ver=null;draft="";result=null;cid=location.hash.slice(1);const mine=cid;C=null;on=null;marks=[];log=[];last=0;doc=null;anchor=null;thread();
   if(cid){try{const d=await api("/cases/"+cid);if(mine!=cid)return;C=d;remember([{id:cid,title:C.title},...recent().filter(x=>x.id!=cid)]);
     if(C.run)await pull(C.run.id);tab=C.run?.status=="running"?"log":C.state.letter?"letter":C.run?"log":"letter"}
     catch(e){fail(e);remember(recent().filter(x=>x.id!=cid));history.replaceState(null,"","/");cid=""}}
@@ -284,8 +292,8 @@ function head(){
   else if(run?.status=="failed"){s.hidden=false;s.className="bad";s.replaceChildren(el("span",{textContent:run.error}),el("button",{className:"btn y",textContent:"Resume review",onclick:guard(async()=>{await api(`/runs/${run.id}/resume`,{method:"POST"});C.run.status="running";tab="log";render();poll()})}))}
   else if(!busy&&S.letter&&fresh.length){s.hidden=false;s.textContent=`${fresh.map(d=>d.name).join(", ")} is not in the letter yet. Review the new evidence to update your case.`}
   const u=run?.usage;$("usage").textContent=u?.calls?`Last review: ${u.calls} model calls, ${(u.input_tokens+u.output_tokens).toLocaleString()} tokens${u.models?.length?", "+u.models.join(" and "):""}.`:"";
-  const n={facts:S.contradictions.filter(c=>c.status=="active").length+S.gaps.filter(g=>g.status=="open").length,other:S.challenges.length};
-  $("tabs").replaceChildren(...Object.entries({letter:"Letter",facts:"Findings",other:"Other side",log:"Agents at work"}).map(([k,v])=>el("button",{role:"tab",ariaSelected:String(tab==k),onclick:()=>go(k)},v,n[k]?el("sup",{textContent:n[k]}):"")))}
+  const n={facts:S.contradictions.filter(c=>c.status=="active").length+S.gaps.filter(g=>g.status=="open").length,other:S.challenges.length};n.facts+=C.warnings.length;
+  $("tabs").replaceChildren(...Object.entries({letter:"Letter",facts:"Findings",other:"Other side",check:"Check a draft",log:"Agents at work"}).map(([k,v])=>el("button",{role:"tab",ariaSelected:String(tab==k),onclick:()=>go(k)},v,n[k]?el("sup",{textContent:n[k]}):"")))}
 function prove(ids,key,from,letter){
   const all=ids.map(fact).filter(Boolean),src=all.flatMap(sources);on=key;
   marks=src.flatMap(f=>[f.span,f.date_span].filter(Boolean).map(s=>({doc:f.doc,...s})));if(src[0]&&!src.some(f=>f.doc==doc))doc=src[0].doc;
@@ -297,7 +305,27 @@ const press=(e,f)=>{e.tabIndex=0;e.role="button";e.onclick=f;e.onkeydown=k=>{if(
 
 function view(){$("view").replaceChildren(...[VIEW[tab]()].flat().filter(Boolean))}
 const empty=(h,p)=>el("div",{className:"sheet empty"},el("h2",{textContent:h}),el("p",{textContent:p}),C.run?.status!="running"?el("button",{className:"btn",textContent:C.documents.length?"Review case":"Add an exhibit",onclick:()=>C.documents.length?$("run").click():openAdd()}):"");
+/* the letter plus an annexure that quotes every piece of evidence it relies on */
+function pack(L,ps){
+  const list=[],ref=f=>{let i=list.indexOf(f);if(i<0)i=list.push(f)-1;return i+1};
+  const letter=Object.values(ps).map(p=>el("p",{},p.flatMap(([s])=>{const n=[...new Set(s.cites.map(fact).filter(Boolean).map(ref))];return[s.text.trim(),n.length?el("sup",{textContent:n.join(", ")}):""," "]})));
+  const src=f=>f.kind=="quote"?`${dname(f.doc)} (Exhibit ${letterOf(f.doc)}), line ${f.span.line_start}: “${f.quote.trim()}”`:f.kind=="law"?`${dname(f.doc)}, official text: “${f.quote.trim()}”`:BASIS[f.kind](f);
+  $("print").replaceChildren(el("h1",{textContent:L.subject}),...letter,el("section",{},el("h2",{textContent:"Annexure: evidence relied on"}),el("ol",{style:"list-style:decimal;padding-left:18pt"},list.map(f=>el("li",{},nice(f.statement).replace(/\d{4}-\d\d-\d\d/g,d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})),el("small",{textContent:src(f)})))),el("p",{},el("small",{textContent:"Exhibits: "+C.documents.map(d=>`${letterOf(d.label)}, ${d.name}`).join("; ")+". Attach copies of the documents listed."}))));
+  print()}
 const VIEW={
+ check(){
+  const S=C.state;if(!S.facts.length)return empty("Review the case first","Then you can paste any draft here, and see which sentences your evidence supports.");
+  const box=el("textarea",{value:draft,maxLength:6000,placeholder:"Paste a letter, an email or something an AI wrote for you",ariaLabel:"Draft to check",oninput:e=>draft=e.target.value});
+  const go=el("button",{className:"btn",textContent:checking?"Checking":"Check this draft",disabled:checking,onclick:async()=>{
+    if(!draft.trim())return box.focus();const mine=cid;checking=true;result=null;clear();view();
+    try{const d=await api(`/cases/${cid}/check`,{json:{text:draft}});if(mine==cid)result=d}catch(e){fail(e)}finally{checking=false;if(mine==cid&&tab=="check"){view();$("view").querySelector(".score")?.scrollIntoView({behavior:"smooth",block:"start"})}}}});
+  const row=(x,i)=>{const ok=x.verdict=="supported",na=x.verdict=="greeting",b=[el("i",{textContent:na?"–":ok?"✓":"✕"}),el("div",{},ok||na?x.text:el("s",{textContent:x.text}),el("small",{textContent:na?"Greeting or sign-off, nothing to prove":ok?(x.role=="request"&&!x.cites.length?"A request, nothing to prove":"Supported by your evidence"):(x.by=="code"?"Blocked by code: ":"Blocked by the auditor: ")+nice(x.reason)}))],c="chk"+(na?" na":ok?"":" no")+(on=="d"+i?" on":"");
+    return el("li",{},x.cites.length&&x.cites.some(fact)?el("button",{className:c,onclick:()=>prove(x.cites,"d"+i)},b):el("div",{className:c},b))};
+  return el("div",{className:"draft"},el("h2",{textContent:"Would it survive your evidence?"}),el("p",{style:"margin:10px 0 20px",textContent:"Paste text from ChatGPT, a colleague or the other side. Every sentence goes through the same checks as our own letter. Nothing you paste is stored."}),box,
+   el("div",{className:"or"},go,C.draft?el("button",{className:"link",textContent:"Use an example with mistakes",onclick:()=>{draft=C.draft;result=null;view()}}):"",checking?el("span",{className:"quiet",role:"status",textContent:"Finding the evidence for each sentence. This can take up to a minute."}):""),
+   result?el("div",{className:"score"},el("div",{},el("b",{textContent:result.supported}),"supported"),el("div",{className:"no"},el("b",{textContent:result.blocked}),"blocked")):"",
+   result?el("ul",{className:"res"},result.sentences.map(row)):"",
+   el("p",{className:"quiet",style:"margin-top:24px"},"This check is also an API, so another AI agent can send its draft here before a person sees it. ",el("a",{href:"/docs#/default/check_text_api_cases__cid__check_post",target:"_blank",textContent:"See the API",style:"color:inherit"}),"."))},
  letter(){
   const all=C.state.letters?.length?C.state.letters:C.state.letter?[C.state.letter]:[],n=ver??all.length-1,L=all[n],P=all[n-1];
   if(!L)return empty(C.documents.length?"Your evidence is ready":"Bring your evidence",C.documents.length?"Start a review. The agents read every exhibit, look for what doesn't fit, and write a letter you can prove.":"Agreements, chats, receipts and emails all help. Add at least one to begin.");
@@ -313,7 +341,7 @@ const VIEW={
    diff&&h.facts_added.length?el("details",{},el("summary",{textContent:`Show the ${many(h.facts_added,"new fact")}`}),h.facts_added.map(fact).filter(Boolean).map(f=>el("button",{className:"fact"+(on==f.id?" on":""),onclick:()=>{pane="exhibits";prove([f.id],f.id)}},sticker(f),el("span",{textContent:nice(f.statement)})))):"",
    L.trace?el("p",{className:"passed"},el("span",{textContent:L.blocked.length?`${many(L.blocked,"sentence")} blocked before this letter was finished.`:"Every sentence passed on the first draft."}),el("button",{className:"link",textContent:"See every check",onclick:()=>{pane="checks";anchor=null;thread();side();if(innerWidth<=940)$("pane").scrollIntoView({behavior:"smooth"})}})):"",
    el("p",{className:"key"},el("span",{className:"sen",textContent:"Backed by an exhibit"}),el("span",{className:"sen disputed",textContent:"Disputed by the other side"}),el("span",{className:"quiet",textContent:"Select a sentence to see its proof"})),
-   el("div",{className:"sheet lsheet"},body,copy),
+   el("div",{className:"sheet lsheet"},body,el("div",{className:"or"},copy,el("button",{className:"link",textContent:"Print with evidence",onclick:()=>pack(L,ps)}))),
    L.blocked.length?el("div",{className:"cuts"},el("h2",{textContent:`${many(L.blocked,"sentence")} cut from the drafts`}),el("ul",{},L.blocked.map(b=>el("li",{className:"cut"},el("s",{textContent:b.text}),el("div",{textContent:(b.by=="code"?"Code check: ":"Auditor: ")+nice(b.reason)}))))):"",
    gone.length?el("div",{className:"cuts"},el("h2",{textContent:`Changed since version ${n}`}),el("ul",{},gone.map(s=>el("li",{className:"cut old"},el("s",{textContent:s.text}))))):""]},
  facts(){
@@ -322,7 +350,8 @@ const VIEW={
   const side=(id,k)=>{const f=fact(id);return el("button",{className:on==k?"on":"",onclick:()=>prove([id],k)},sticker(f),el("div",{textContent:nice(f.statement)}))};
   const pick=c=>{const q=S.facts.find(f=>f.kind=="quotation"&&!f.found&&f.status=="active"&&f.inputs.some(i=>c.facts.includes(i)));if(q)return[q.inputs[0],q.id];const a=c.facts.map(fact).filter(Boolean),odd=a.find(f=>f.kind!="quote"),one=odd||a[0],two=a.find(f=>f!=one&&f.kind=="quote"&&(odd||f.doc!=one.doc)&&(!odd||!odd.inputs.includes(f.id)))||a.find(f=>f!=one);return[one.id,two.id]};
   const dated=S.facts.filter(f=>f.kind=="quote"&&f.status=="active"&&f.date).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
-  return[live.length?el("div",{className:"sec"},el("h2",{textContent:"These can't both be true"}),live.map(c=>{const[a,b]=pick(c);return el("div",{className:"vs"},side(a,c.id+"a"),side(b,c.id+"b"),el("span",{className:"bolt",textContent:"≠"}),el("p",{className:"why",textContent:nice(c.explanation)}))})):"",
+  return[C.warnings.length?el("div",{className:"sec"},el("h2",{textContent:"Someone tried to steer the AI"}),C.warnings.map(w=>el("div",{className:"warn"},`Exhibit ${letterOf(w.doc)}, line ${w.line}. This text gives orders to an AI, so it was hidden from the agents.`,el("q",{textContent:w.text})))):"",
+   live.length?el("div",{className:"sec"},el("h2",{textContent:"These can't both be true"}),live.map(c=>{const[a,b]=pick(c);return el("div",{className:"vs"},side(a,c.id+"a"),side(b,c.id+"b"),el("span",{className:"bolt",textContent:"≠"}),el("p",{className:"why",textContent:nice(c.explanation)}))})):"",
    open.length?el("div",{className:"sec"},el("h2",{textContent:"Proof that's missing"}),open.map(g=>el("div",{className:"gap"},el("h3",{textContent:nice(g.missing)}),el("p",{textContent:nice(g.why)})))):"",
    dated.length?el("div",{className:"sec"},el("h2",{textContent:"What happened, and who says so"}),el("ul",{className:"line"},dated.map(f=>el("li",{className:hot.has(f.id)?"hot":""},el("b",{textContent:day(f.date)}),el("button",{className:on=="t"+f.id?"on":"",onclick:()=>prove([f.id],"t"+f.id)},nice(f.statement)+" ",sticker(f)))))):"",
    el("div",{className:"sec"},el("h2",{textContent:`${many(S.facts.filter(f=>f.status=="active"),"fact")} on record`}),S.facts.map(f=>el("button",{className:"fact"+(on==f.id?" on":""),onclick:()=>prove([f.id],f.id)},sticker(f),el("span",{},el("span",{className:f.status=="retired"?"retired":"",textContent:nice(f.statement)}),f.status=="retired"?el("div",{className:"quiet",textContent:"Retired: "+nice(f.retired_because)}):""))))]},
@@ -331,11 +360,11 @@ const VIEW={
   return el("div",{className:"opp"},el("h2",{textContent:"Here's how they'll come at you"}),el("ul",{},c.map(x=>el("li",{},el("h3",{textContent:nice(x.title)}),el("p",{textContent:nice(x.objection)}),x.targets.length?el("p",{},x.targets.filter(fact).map(i=>el("button",{ariaLabel:"Show the evidence",onclick:()=>prove([i],i)},sticker(fact(i))))):"",el("p",{className:"ans"},el("b",{textContent:"Your answer: "}),nice(x.answer_with))))))},
  log(){
   const run=C.run,busy=run?.status=="running";if(!log.length&&!busy)return empty("The agents are waiting","During a review you can watch each agent work here.");
-  const N={read_document:"Read",search_evidence:"Searched",record_fact:"Fact recorded",calculate:"Calculated",check_quotation:"Quote checked",flag_contradiction:"Contradiction",flag_gap:"Proof missing",close_gap:"Gap filled",retire_fact:"Fact retired",search_law:"Law searched",record_law:"Law recorded",rejected:"Refused",blocked:"Sentence cut",challenge:"Objection",retry:"Waiting",repair:"Correction",fallback:"Model switched",failed:"Stopped",verified:"Letter checked",letter:"Letter ready",cross_check:"Sent back",finish:"Finished",note:"Note",done:"Done"};
+  const N={read_document:"Read",search_evidence:"Searched",record_fact:"Fact recorded",calculate:"Calculated",check_quotation:"Quote checked",flag_contradiction:"Contradiction",flag_gap:"Proof missing",close_gap:"Gap filled",retire_fact:"Fact retired",search_law:"Law searched",record_law:"Law recorded",rejected:"Refused",blocked:"Sentence cut",injection:"Orders to AI hidden",challenge:"Objection",retry:"Waiting",repair:"Correction",fallback:"Model switched",failed:"Stopped",verified:"Letter checked",letter:"Letter ready",cross_check:"Sent back",finish:"Finished",note:"Note",done:"Done"};
   const order=["investigate","examine","challenge","draft"],at=busy?order.indexOf(run.stage):run?.status=="failed"?order.indexOf(run.stage):9,auditing=log.at(-1)&&["verified","blocked"].includes(log.at(-1).kind);
   const state=(c,i)=>{const k=order.indexOf(c[0]);if(k<at)return"done";if(k>at||!busy)return"";return k<3?"now":(i==4)==!!auditing?"now":i==3?"done":""};
   const count=(...k)=>log.filter(e=>k.includes(e.kind)).length;
-  const rows=log.map(e=>e.kind=="stage"?el("li",{className:"st",textContent:STAGE[e.stage]}):el("li",{className:["rejected","blocked","failed"].includes(e.kind)?"bad":""},el("b",{textContent:N[e.kind]||e.kind}),el("div",{},nice(e.text),e.kind=="blocked"?el("small",{textContent:nice(e.reason)}):"")));
+  const rows=log.map(e=>e.kind=="stage"?el("li",{className:"st",textContent:STAGE[e.stage]}):el("li",{className:["rejected","blocked","failed","injection"].includes(e.kind)?"bad":""},el("b",{textContent:N[e.kind]||e.kind}),el("div",{},nice(e.text),e.kind=="blocked"?el("small",{textContent:nice(e.reason)}):"")));
   return el("div",{className:"live"},el("div",{className:"crew"},CREW.map((c,i)=>el("div",{className:state(c,i)},token(c),c[1]))),
    el("div",{className:"tally"},el("div",{},el("b",{textContent:count("record_fact")}),"facts recorded"),el("div",{className:"no"},el("b",{textContent:count("rejected","blocked")}),"proposals refused"),el("div",{},el("b",{textContent:count("flag_contradiction")}),"contradictions found")),
    el("ul",{className:"feed"},busy?rows.reverse():rows))}

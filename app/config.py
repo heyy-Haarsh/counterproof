@@ -45,6 +45,8 @@ def database_url() -> str:
 
 
 MAX_RUNS_PER_DAY = int(os.getenv("MAX_RUNS_PER_DAY", "60"))
+MAX_CHECKS_PER_DAY = int(os.getenv("MAX_CHECKS_PER_DAY", "60"))
+MAX_ACTIVE_RUNS = 3
 MAX_RUNS_PER_CASE = 12
 MAX_DOCS = 12
 MAX_DOC_CHARS = 40_000
