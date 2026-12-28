@@ -53,6 +53,7 @@ class LLM:
         for attempt in range(tries):
             delay = self.base_delay * 2 ** attempt + random.random() * self.base_delay
             await self._pace(p)
+            began = time.monotonic()
             try:
                 r = await self.http.post(f"{p.base_url}/chat/completions", json=body,
                                          headers={"Authorization": f"Bearer {p.api_key}"})
@@ -60,7 +61,7 @@ class LLM:
                 problem = f"{p.key} could not be reached ({type(e).__name__})."
             else:
                 if r.status_code == 200:
-                    message = self._read(r)
+                    message = self._read(r, p, options, time.monotonic() - began)
                     if message:
                         if p.model not in self.usage["models"]:
                             self.usage["models"].append(p.model)
@@ -90,16 +91,20 @@ class LLM:
             _next_slot[p.key] = slot + 60 / p.rpm
             await asyncio.sleep(slot - now)
 
-    def _read(self, r: httpx.Response) -> dict | None:
+    def _read(self, r: httpx.Response, p: Provider, options: dict, seconds: float) -> dict | None:
         try:
             data = r.json()
             message = data["choices"][0]["message"]
         except (ValueError, KeyError, IndexError, TypeError):
             return None
         used = data.get("usage") or {}
+        tokens = {"input_tokens": used.get("prompt_tokens") or 0, "output_tokens": used.get("completion_tokens") or 0}
         self.usage["calls"] += 1
-        self.usage["input_tokens"] += used.get("prompt_tokens") or 0
-        self.usage["output_tokens"] += used.get("completion_tokens") or 0
+        for k, n in tokens.items():
+            self.usage[k] += n
+        self.on_event("call", model=p.model, seconds=round(seconds, 2), **tokens,
+                      output=options.get("response_format", {}).get("json_schema", {}).get("name"),
+                      tools=[c["function"]["name"] for c in message.get("tool_calls") or []])
         return message if message.get("content") or message.get("tool_calls") else None
 
     @staticmethod

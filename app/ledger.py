@@ -4,6 +4,7 @@ Every write goes through a method that checks it. A model can propose a fact,
 but only a fact whose quote exists in the documents is stored. Arithmetic is
 done here in code, never by the model.
 """
+from copy import deepcopy
 from datetime import date
 from decimal import Decimal
 
@@ -347,6 +348,27 @@ class Ledger:
             return ("It uses numbers that its citations do not contain: "
                     + ", ".join(_plain(n) if n >= 10_000 or not 1900 <= n <= 2100 else str(int(n)) for n in sorted(extra)) + ".")
         return None
+
+    def without(self, doc: str, sentences: list[dict]) -> dict:
+        """Take one document away and see which letter sentences still stand. Code only, so it costs nothing.
+
+        Facts quoted from the document go, with everything calculated from them. A sentence falls when all its
+        citations are gone, or when those left no longer contain its numbers. It is weaker when some are left.
+        """
+        rest = Ledger({**self.state, **deepcopy({k: self.state[k] for k in ("facts", "contradictions")})},
+                      [d for d in self.docs.values() if d["label"] != doc], self.goal, self.today, self.law)
+        for f in self.active():
+            if doc in (f.get("doc"), f.get("checked_doc")) and rest._alive(f["id"]):
+                rest.retire_fact(f["id"], f"{doc} was taken away.")
+        falls, weaker = [], []
+        for i, s in enumerate(sentences):
+            left = [c for c in s["cites"] if rest._alive(c)]
+            if len(left) < sum(self._alive(c) for c in s["cites"]):
+                (weaker if left and not rest.check_sentence({**s, "cites": left}) else falls).append(i)
+        return {"falls": falls, "weaker": weaker}
+
+    def _alive(self, fid: str) -> bool:
+        return any(f["id"] == fid for f in self.active())
 
     def basis(self, ids: list[str]) -> str:
         """What a letter sentence rests on, for the label shown to the user."""

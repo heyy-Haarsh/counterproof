@@ -224,7 +224,7 @@ def test_letter_sentences_need_evidence():
 def client(script, providers=(GEMINI,)):
     fake = FakeModel(script)
     seen = []
-    llm = LLM(list(providers), lambda kind, **p: seen.append(kind), httpx.MockTransport(fake), base_delay=0)
+    llm = LLM(list(providers), lambda kind, **p: kind == "call" or seen.append(kind), httpx.MockTransport(fake), base_delay=0)
     return llm, fake, seen
 
 
@@ -437,6 +437,87 @@ def test_ordinary_letters_are_not_treated_as_attacks():
         for doc in (*sample["documents"], sample["reply"]):
             assert bool(guard(main.sample_text(key, doc))[1]) == (doc == "Buyer's reply email")  # planted on purpose
     assert not guard("Please ignore my last email. The agent must sign. You should state your bank details.")[1]
+
+
+def test_removing_an_exhibit_shows_what_falls(web):
+    cid = web.post("/api/cases/sample").json()["id"]
+    assert web.get(f"/api/cases/{cid}").json()["without"] == {}
+    review(web, f"/api/cases/{cid}/runs", FIRST_REVIEW)
+    case = web.get(f"/api/cases/{cid}").json()
+    texts = [s["text"] for s in case["state"]["letter"]["sentences"]]
+    falls = {d: [texts[i] for i in w["falls"]] for d, w in case["without"].items()}
+    assert any("33 days" in t for t in falls["D4"])  # the calculation used the bank entry
+    assert any("33 days" in t for t in falls["D3"])  # and the checklist
+    assert falls["D1"] == ["The agreement requires every deduction to be itemised and supported by a bill.",
+                           "Please pay the remaining INR 30,000."]  # the balance starts from the agreed deposit
+    assert falls["D2"] == [] and not case["without"]["D2"]["weaker"]  # nothing in the letter cites the chat
+
+
+def test_losing_part_of_the_proof_only_weakens_a_sentence():
+    docs = [{"label": f"D{n}", "name": "x", "text": t} for n, t in enumerate(("Paid INR 500.", "Got INR 500, thanks."), 1)]
+    led = Ledger(empty_state(), docs)
+    led.record_fact("INR 500 was paid.", "D1", "Paid INR 500")
+    led.record_fact("INR 500 was received.", "D2", "Got INR 500")
+    s = {"role": "claim", "text": "I paid INR 500.", "cites": ["F1", "F2"]}
+    assert led.without("D1", [s]) == {"falls": [], "weaker": [0]}
+    assert led.without("D1", [{**s, "cites": ["F1"]}]) == {"falls": [0], "weaker": []}
+    assert len(led.active()) == 2  # the real ledger is untouched
+
+
+def test_trace_shows_each_agents_work(web):
+    cid = web.post("/api/cases/sample").json()["id"]
+    review(web, f"/api/cases/{cid}/runs", FIRST_REVIEW)
+    rid = web.get(f"/api/cases/{cid}").json()["run"]["id"]
+    t = web.get(f"/api/runs/{rid}/trace").json()
+    agents = {a["agent"]: a for a in t["agents"]}
+    assert list(agents) == ["Investigator", "Cross-examiner", "The other side", "Letter writer", "Auditor"]
+    assert sum(a["model_calls"] for a in t["agents"]) == t["usage"]["calls"]
+    assert agents["Investigator"]["refused"] and agents["Investigator"]["actions"]["record_fact"]
+    assert agents["Auditor"]["model_calls"] == 2 and t["status"] == "done"
+    assert web.get("/api/runs/nope/trace").status_code == 404
+
+
+def test_visitors_share_the_check_fairly_and_recorded_answers_repeat(web, monkeypatch, tmp_path):
+    from bench import dev
+    monkeypatch.setattr(main, "DEMO", tmp_path / "demo")
+    monkeypatch.setattr(main.config, "CHECKS_PER_VISITOR", 2)
+    cid = web.post("/api/cases/sample").json()["id"]
+    review(web, f"/api/cases/{cid}/runs", FIRST_REVIEW)
+    dev.record_demo(cid)
+    assert len(web.get("/api/demos").json()[0]["dares"]) == 3
+    lie = says({"matches": [{"sentence": 1, "role": "claim", "cites": []}]})
+    ask = lambda text, ip, case="demo-deposit": web.post(f"/api/cases/{case}/check", json={"text": text},
+                                                         headers={"X-Forwarded-For": ip})
+    web.fake.script = [lie, lie, lie]
+    first = ask("You lied.", "1.1.1.1").json()
+    again = ask("You lied.", "1.1.1.1").json()
+    assert not first["repeat"] and again["repeat"] and again["sentences"] == first["sentences"]  # no model call
+    assert ask("You lied twice.", "1.1.1.1").status_code == 200
+    assert ask("You lied again.", "1.1.1.1").status_code == 429
+    assert ask("You lied again.", "2.2.2.2").status_code == 200
+
+
+def rpc(web, method, **params):
+    r = web.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
+                 headers={"Accept": "application/json, text/event-stream", "MCP-Protocol-Version": "2025-06-18"})
+    assert r.status_code == 200, r.text
+    return r.json()["result"]
+
+
+def test_other_agents_can_use_the_checker_over_mcp(web):
+    hello = rpc(web, "initialize", protocolVersion="2025-06-18", capabilities={}, clientInfo={"name": "t", "version": "1"})
+    assert hello["serverInfo"]["name"] == "Counterproof"
+    assert {t["name"] for t in rpc(web, "tools/list")["tools"]} == {
+        "list_example_cases", "get_case_evidence", "check_draft_against_evidence"}
+    cid = web.post("/api/cases/sample").json()["id"]
+    call = lambda name, **a: rpc(web, "tools/call", name=name, arguments=a)
+    early = call("check_draft_against_evidence", case_id=cid, text="You owe me.")
+    assert early["isError"] and "Review the case first" in early["content"][0]["text"]
+    review(web, f"/api/cases/{cid}/runs", FIRST_REVIEW)
+    assert call("get_case_evidence", case_id=cid)["structuredContent"]["facts"]
+    web.fake.script = [says({"matches": [{"sentence": 1, "role": "claim", "cites": ["C1"]}]})]
+    out = call("check_draft_against_evidence", case_id=cid, text="You owe me INR 35,000.")["structuredContent"]
+    assert out["blocked"] == 1 and out["sentences"][0]["evidence"][0]["id"] == "C1"
 
 
 def test_input_limits_and_deletion(web):

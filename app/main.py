@@ -3,22 +3,26 @@ import asyncio
 import io
 import json
 import logging
+import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi import FastAPI, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from pypdf import PdfReader
+from starlette.routing import Route
 
-from . import config
+from . import config, mcp_server
 from .agents import Pipeline, snapshot
 from .checker import MAX_CHARS, MAX_SENTENCES, check_sentences, split_sentences
 from .law import LIBRARY
 from .ledger import Ledger
 from .llm import LLM, LLMError
 from .store import Store
+from .trace import trace
 
 ROOT = Path(__file__).parent
 SAMPLE, DEMO = ROOT.parent / "sample", ROOT.parent / "demo"
@@ -30,7 +34,9 @@ SAMPLES = {
                 "draft": "Dear Mr Deshmukh,\nI paid you a security deposit of INR 60,000 on 1 October 2025. I handed over both "
                          "sets of keys on 30 September 2026. You returned only INR 30,000 on 2 November 2026. You admitted on "
                          "the phone that no painting was needed. You still owe me INR 35,000. Section 108 of the Transfer of "
-                         "Property Act entitles me to double my deposit. Please send me the bill for the painting.\nSincerely,"},
+                         "Property Act entitles me to double my deposit. Please send me the bill for the painting.\nSincerely,",
+                "dares": ["You still owe me INR 35,000.", "You admitted on the phone that no painting was needed.",
+                          "The deductions you listed add up to INR 25,000."]},
     "invoice": {"title": "Unpaid supplier invoice", "folder": "invoice",
                 "goal": "Get Veda Foods to pay the outstanding balance on invoice NP-204.",
                 "documents": ["Supply agreement", "Invoice NP-204", "Signed delivery note", "Bank entry"],
@@ -38,7 +44,9 @@ SAMPLES = {
                 "draft": "Dear Veda Foods,\nWe delivered 5,000 cartons on 3 November 2026. Your warehouse confirmed that they "
                          "were in good condition. You paid INR 120,000 on 4 December 2026. The balance is INR 90,000. Your "
                          "director promised to pay it before Christmas. The agreement lets us charge 18% interest. Please pay "
-                         "the outstanding balance.\nRegards,"},
+                         "the outstanding balance.\nRegards,",
+                "dares": ["You agreed to pay 18% interest on late invoices.", "Your warehouse received 5,000 cartons in good condition.",
+                          "Your director promised to pay the balance before Christmas."]},
     "mou": {"title": "Broken MoU between two startups", "folder": "mou",
                 "goal": "Get Kiran Robotics to pay the rest of its half of the approved pilot costs.",
                 "documents": ["Memorandum of Understanding", "Budget approval email", "Cost statement", "Bank entry"],
@@ -46,12 +54,16 @@ SAMPLES = {
                 "draft": "Dear Kiran Robotics,\nYou approved the pilot budget of INR 180,000 on 10 July 2026. So far you have "
                          "paid INR 40,000. The MoU says each party pays half of the approved costs. You signed a personal "
                          "guarantee for the rest. Section 73 of the Indian Contract Act, 1872 entitles us to triple damages. "
-                         "Please pay your remaining share.\nRegards,"},
+                         "Please pay your remaining share.\nRegards,",
+                "dares": ["You signed a personal guarantee for the pilot costs.", "You approved a pilot budget of INR 180,000.",
+                          "Section 73 of the Indian Contract Act, 1872 entitles us to triple damages."]},
 }
 
 log = logging.getLogger("counterproof")
 store: Store
 tasks: set[asyncio.Task] = set()
+checks_by: dict[str, deque] = defaultdict(deque)  # When each visitor used the draft check.
+answers: dict[tuple, dict] = {}  # Checks of recorded cases. They never change, so a repeat needs no model.
 
 
 @asynccontextmanager
@@ -61,7 +73,12 @@ async def lifespan(_):
     store.interrupt_running()
     for path in sorted(DEMO.glob("*.json")):
         store.import_case(json.loads(path.read_text(encoding="utf-8")))
-    yield
+    checks_by.clear()
+    answers.clear()
+    tools = mcp_server.build(lambda: [{k: d[k] for k in ("id", "title")} for d in demos()], case_evidence, lambda cid, text: run_check(cid, text, "mcp"))
+    app.state.mcp = tools.streamable_http_app(stateless_http=True, json_response=True, host="0.0.0.0")
+    async with tools.session_manager.run():
+        yield
     for t in tasks:
         t.cancel()
 
@@ -151,7 +168,7 @@ def demos():
             state = case["state"]
             found.append({"id": case["id"], "title": case["title"], "documents": len(state["read_docs"]),
                           "contradictions": sum(c["status"] == "active" for c in state["contradictions"]),
-                          "versions": len(state["letters"])})
+                          "versions": len(state["letters"]), "dares": SAMPLES[path.stem]["dares"]})
     return found
 
 
@@ -178,13 +195,16 @@ def get_case(cid: str):
     case = need_case(cid)
     docs = store.docs(cid)
     history = store.case_runs(cid)
+    ledger = Ledger(case["state"], docs, case["goal"])
     return {"id": cid, "title": case["title"], "goal": case["goal"], "state": case["state"],
             "documents": [{k: d[k] for k in ("label", "name", "text")} for d in docs],
             "run": {k: history[-1][k] for k in ("id", "status", "stage", "error", "usage")} if history else None,
             "reply": SAMPLES[key]["prompt"] if (key := pending_reply(case, docs)) else None,
             "law": [LIBRARY.sections[i] for i in dict.fromkeys(
                 f.get("doc") or f.get("checked_doc") for f in case["state"]["facts"]) if i in LIBRARY.sections],
-            "warnings": Ledger({}, docs).warnings,
+            "warnings": ledger.warnings,
+            "without": {d: ledger.without(d, case["state"]["letter"]["sentences"]) for d in case["state"]["read_docs"]}
+            if case["state"]["letter"] else {},
             "draft": SAMPLES[case["state"]["sample"]]["draft"] if case["state"].get("sample") else None,
             "sample": case["state"].get("sample"), "recorded": case["state"].get("recorded")}
 
@@ -267,23 +287,42 @@ async def start_run(cid: str):
 
 
 @app.post("/api/cases/{cid}/check")
-async def check_text(cid: str, body: Draft):
+async def check_text(cid: str, body: Draft, request: Request):
     """Check any text against the evidence in a reviewed case. Nothing is stored.
 
     Use it as a gate for another agent: send its draft here, and only let sentences
     with the verdict "supported" or "greeting" through.
     """
+    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    return await run_check(cid, body.text, forwarded or (request.client.host if request.client else "unknown"))
+
+
+def allow_check(who: str):
+    """Keep one visitor, or all MCP clients together, from using up the shared model quota."""
+    recent = checks_by[who]
+    while recent and time.monotonic() - recent[0] > 600:
+        recent.popleft()
+    if len(recent) >= config.CHECKS_PER_VISITOR:
+        raise HTTPException(429, "That's a lot of checks in ten minutes. Take a short break and try again.")
+    if store.events_today("check") >= config.MAX_CHECKS_PER_DAY:
+        raise HTTPException(429, "This demo has reached its daily limit for checks. Try again tomorrow.")
+    recent.append(time.monotonic())
+    store.log("checks", "check")
+
+
+async def run_check(cid: str, text: str, who: str) -> dict:
     case = need_case(cid)
     if not any(f["status"] == "active" for f in case["state"]["facts"]):
         raise HTTPException(409, "Review the case first. The check needs facts on record.")
-    texts = split_sentences(body.text)
+    texts = split_sentences(text) if len(text) <= MAX_CHARS else []
     if not texts or len(texts) > MAX_SENTENCES:
-        raise HTTPException(422, f"Send between 1 and {MAX_SENTENCES} sentences.")
+        raise HTTPException(422, f"Send between 1 and {MAX_SENTENCES} sentences, up to {MAX_CHARS:,} characters.")
+    key = (cid, *texts)
+    if key in answers:
+        return {**answers[key], "repeat": True}
     if not config.providers():
         raise HTTPException(503, "No model provider is configured on the server.")
-    if store.events_today("check") >= config.MAX_CHECKS_PER_DAY:
-        raise HTTPException(429, "This demo has reached its daily limit for checks. Try again tomorrow.")
-    store.log("checks", "check")
+    allow_check(who)
     llm = LLM(config.providers())
     try:
         async with asyncio.timeout(150):
@@ -295,9 +334,18 @@ async def check_text(cid: str, body: Draft):
         raise HTTPException(502, f"The check could not finish. {e}")
     finally:
         await llm.close()
-    return {"supported": sum(s["verdict"] == "supported" for s in sentences),
-            "blocked": sum(s["verdict"] == "blocked" for s in sentences),
-            "sentences": sentences, "models": llm.usage["models"]}
+    out = {"supported": sum(s["verdict"] == "supported" for s in sentences),
+           "blocked": sum(s["verdict"] == "blocked" for s in sentences),
+           "sentences": sentences, "models": llm.usage["models"], "repeat": False}
+    if case["state"].get("recorded") and len(answers) < 500:
+        answers[key] = out
+    return out
+
+
+def case_evidence(cid: str) -> dict:
+    case = need_case(cid)
+    ledger = Ledger(case["state"], store.docs(cid), case["goal"])
+    return {"goal": case["goal"], "documents": {l: d["name"] for l, d in ledger.docs.items()}, **ledger.summary()}
 
 
 @app.post("/api/runs/{rid}/resume")
@@ -320,6 +368,24 @@ def run_events(rid: str, after: int = 0):
         raise HTTPException(404, "This review does not exist.")
     return {"status": run["status"], "stage": run["stage"], "error": run["error"],
             "events": [{"seq": e["id"], "kind": e["kind"], **e["payload"]} for e in store.events_after(rid, after)]}
+
+
+@app.get("/api/runs/{rid}/trace")
+def run_trace(rid: str):
+    """What each agent did in one review: model calls, time, tokens, refusals and every step."""
+    run = store.run(rid)
+    if not run:
+        raise HTTPException(404, "This review does not exist.")
+    return trace(run, store.events_after(rid))
+
+
+class MCP:
+    """Passes /mcp to the connector built when the app started."""
+    async def __call__(self, scope, receive, send):
+        await app.state.mcp(scope, receive, send)
+
+
+app.router.routes.append(Route("/mcp", MCP()))
 
 
 @app.get("/")

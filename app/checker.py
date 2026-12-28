@@ -73,5 +73,8 @@ async def check_sentences(ledger: Ledger, llm: LLM, goal: str, texts: list[str])
         reason, by = problems.get(i, (None, None))
         if by == "code" and s["role"] == "claim" and not s["cites"]:
             reason = "Nothing in this case supports it."
+        s["evidence"] = [{"id": f["id"], "statement": f["statement"], "quote": f.get("quote"),
+                          "source": (ledger.docs.get(f.get("doc")) or ledger.law.sections.get(f.get("doc")) or {}).get("name")}
+                         for f in map(ledger.get, s["cites"])]
         s.update(verdict="blocked" if reason else "greeting" if is_greeting(s) else "supported", reason=reason, by=by)
     return sentences

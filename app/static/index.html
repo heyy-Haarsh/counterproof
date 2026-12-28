@@ -129,6 +129,16 @@ details{margin-bottom:20px}summary{cursor:pointer;font-weight:700;text-decoratio
 .draft textarea{min-height:230px;font:400 17px/1.65 var(--letter);border:0;padding:24px 26px}.draft p{max-width:42em}.draft .or{margin:18px 0 0;flex-wrap:wrap}
 .score{display:flex;gap:44px;margin:38px 0 18px}.score b{display:block;font-size:58px;line-height:.9;font-weight:800;font-stretch:86%}.score .no{color:var(--opp)}
 .res{background:#fff;padding:10px 26px 20px}.res .chk:first-child{border:0}.res .chk.on{background:#fff3e9}.res .chk>div{font:400 17px/1.5 var(--letter)}.res .chk small{font-family:var(--ui)}
+.fell,.fell:hover{background:none;color:#8da097;text-decoration:line-through;text-decoration-color:var(--opp);text-decoration-thickness:2px}.fell .stk{opacity:.25}.weak{background-image:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 8px)}
+.lost{background:var(--ink);color:#fff;padding:20px 24px;margin-bottom:18px}.lost h2{font-size:clamp(26px,2.6vw,36px)}.lost p{margin-top:8px;color:var(--dim)}.lost .link{margin-top:12px;color:var(--mark)}
+.pull{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;padding:15px 12px;border-top:1.5px solid var(--field);font-weight:700}.pull .stk{font-size:17px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.pull em{font-style:normal;font-weight:600;color:var(--soft)}.pull em.hit{color:var(--opp)}
+.pull:hover{background:#f1f6f2}.pull[aria-pressed=true]{background:var(--blush)}.pull[aria-pressed=true] .stk{transform:translateX(-26px) rotate(-16deg)}.checks .pulls{margin:16px 0}
+.hero{overflow-x:clip}.fool{background:var(--opp);color:#fff;padding:60px clamp(20px,4vw,56px) 64px}.fool h2{font-size:clamp(40px,6.4vw,96px);line-height:.92}
+.fgrid{display:grid;grid-template-columns:minmax(260px,.62fr) 1fr;gap:clamp(28px,5vw,84px);margin-top:30px;align-items:start}.fool .lead{font-size:19px}.fool textarea{border:0;border-radius:0;color:var(--ink);font:400 20px/1.5 var(--letter);padding:20px 24px}
+.pickc,.dares{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pickc button{font-weight:700;padding:7px 15px;border-radius:99px;box-shadow:inset 0 0 0 2px #ffffff80}.pickc button[aria-pressed=true]{background:#fff;color:var(--opp)}
+.dares{flex-direction:column;align-items:flex-start;gap:4px;margin-top:22px}.dares button{text-decoration:underline;text-underline-offset:3px;padding:6px 0;font-family:var(--letter)}
+.fool .btn{background:var(--mark);color:var(--ink)}.verdict{background:#fff;color:var(--ink);padding:24px 28px;margin-top:18px;position:relative}.verdict>p{font:400 19px/1.5 var(--letter);padding-right:140px}.verdict .stamp{position:absolute;right:22px;top:18px}.verdict .stamp.ok{color:#14734a;border-color:#14734a}.verdict h3{margin-top:16px;font-size:16px}.verdict li{margin-top:8px;font-size:15.5px}.verdict q{font-family:var(--letter)}.verdict .or{margin-top:18px}
+.tr{overflow-x:auto;margin:6px 0 30px}.tr table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.tr th,.tr td{text-align:right;padding:9px 0 9px 16px;border-top:1.5px solid #ffffff2b;white-space:nowrap}.tr th{color:var(--dim);font-weight:600;border:0}.tr :is(th,td):first-child{text-align:left;padding-left:0;font-weight:700}.tr p{margin-top:14px;color:var(--dim);white-space:normal}.tr a{color:var(--mark);font-weight:600}
 #print{display:none}
 @media print{body>*:not(#print){display:none!important}body{background:#fff!important;color:#000!important}#print{display:block;font:11.5pt/1.55 var(--letter);color:#000}
 #print h1{font:600 15pt/1.3 var(--letter);margin:0 0 14pt}#print h2{font:600 13pt/1.3 var(--letter);letter-spacing:0;margin:0 0 10pt}#print p{margin:0 0 9pt}#print sup{font-size:8pt;margin-left:1pt}#print section{break-before:page}#print li{margin:0 0 9pt;break-inside:avoid}#print small{display:block;font-size:9.5pt}@page{margin:22mm}}
@@ -136,8 +146,8 @@ details{margin-bottom:20px}summary{cursor:pointer;font-weight:700;text-decoratio
 .empty{padding:clamp(34px,6vw,84px)}.empty h2{font-size:clamp(38px,5vw,70px);line-height:.92}.empty p{font-size:18px;margin:16px 0 26px;max-width:30em}
 dialog{border:0;border-radius:0;padding:32px 34px;width:min(600px,94vw);color:var(--ink);background:var(--field)}dialog::backdrop{background:#0d231ed9}
 .or{display:flex;gap:20px;align-items:center;margin-top:24px}
-@media(max-width:940px){.hrow,.desk,.after{grid-template-columns:minmax(0,1fr)}.right{position:static}.how ol{grid-template-columns:1fr 1fr}#thread{display:none}.after{gap:32px}}
-@media(max-width:560px){.stage{grid-template-columns:1fr;gap:26px}.stage .stamp{left:calc(100% - 22px)}header{flex-wrap:wrap;gap:8px 14px;padding:14px 18px}header .t{order:3;flex-basis:100%}#run{margin-left:auto;padding:9px 16px}.desk{padding:20px 14px}nav{gap:16px}.vs{grid-template-columns:1fr}.how ol{grid-template-columns:1fr}.crew .tok{width:46px;height:46px}.crew .tok svg{width:23px;height:23px}.crew>div{font-size:12.5px}.feed li{grid-template-columns:1fr;gap:0}.tally{gap:26px}.tally b{font-size:44px}}
+@media(max-width:940px){.fgrid,.hrow,.desk,.after{grid-template-columns:minmax(0,1fr)}.right{position:static}.how ol{grid-template-columns:1fr 1fr}#thread{display:none}.after{gap:32px}}
+@media(max-width:560px){.tr table{font-size:14px}.tr th,.tr td{padding-left:8px;white-space:normal}.verdict>p{padding:0 0 4px}.verdict .stamp{position:static;margin-bottom:14px}.stage{grid-template-columns:1fr;gap:26px}.stage .stamp{left:calc(100% - 22px)}header{flex-wrap:wrap;gap:8px 14px;padding:14px 18px}header .t{order:3;flex-basis:100%}#run{margin-left:auto;padding:9px 16px}.desk{padding:20px 14px}nav{gap:16px}.vs{grid-template-columns:1fr}.how ol{grid-template-columns:1fr}.crew .tok{width:46px;height:46px}.crew .tok svg{width:23px;height:23px}.crew>div{font-size:12.5px}.feed li{grid-template-columns:1fr;gap:0}.tally{gap:26px}.tally b{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -169,6 +179,10 @@ dialog{border:0;border-radius:0;padding:32px 34px;width:min(600px,94vw);color:va
         </div>
       </div>
     </section>
+    <section class="fool" id="fool" hidden><h2>Try to get a lie past it</h2><div class="fgrid">
+      <div><p class="lead">Pick a finished case and type a claim that sounds true. Counterproof looks for the evidence, then code and an auditor decide.</p><div class="pickc" id="pickc" role="group" aria-label="Case"></div><div class="dares" id="dares"></div></div>
+      <div><textarea id="lie" rows="3" maxlength="300" aria-label="Your claim" placeholder="Type a claim about this case"></textarea><div class="or" style="margin-top:16px"><button class="btn" id="test">Test this claim</button><span id="fwait" role="status"></span></div><div id="verdicts"></div></div>
+    </div></section>
     <section class="how"><h2>Five agents. Two of them are trying to break your case.</h2><ol id="how"></ol></section>
     <section class="cases"><h2>Three broken agreements to try</h2><ul id="cases"></ul></section>
     <section class="after"><div id="recent"></div><p class="quiet">This is a public demo without logins, so use sample or redacted documents only. Anyone with a case link can open it, and your documents are sent to an AI model provider. You can delete your own cases at any time. This is not legal advice.</p></section>
@@ -213,7 +227,7 @@ dialog{border:0;border-radius:0;padding:32px 34px;width:min(600px,94vw);color:va
 <script>
 const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.flat().filter(x=>x!=null&&x!==""));return e};
 const NS="http://www.w3.org/2000/svg",many=(l,w)=>`${l.length??l} ${w}${(l.length??l)==1?"":"s"}`;
-let C=null,ver=null,tab="letter",doc=null,marks=[],log=[],last=0,timer=null,on=null,cid=null,anchor=null,pane="exhibits",demos=[],draft="",result=null,checking=false;
+let C=null,ver=null,tab="letter",doc=null,marks=[],log=[],last=0,timer=null,on=null,cid=null,anchor=null,pane="exhibits",demos=[],draft="",result=null,checking=false,out=null,traced=null,dare=null;
 const CREW=[["investigate","Investigator","Reads every document and records facts, each with an exact quote.","M14 14m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M21 21l8 8"],
  ["examine","Cross-examiner","Compares dates, sums and quotes to find what doesn't fit.","M4 11h20l-6-6M30 23H10l6 6"],
  ["challenge","The other side","Argues against you, so nothing in their reply surprises you.","M5 6h24v16H16l-7 7v-7H5z",1],
@@ -253,7 +267,7 @@ const recent=()=>{try{return JSON.parse(localStorage.cp||"[]")}catch{return[]}};
 const remember=l=>{try{localStorage.cp=JSON.stringify(l.slice(0,6))}catch{}};
 
 async function route(){
-  clearTimeout(timer);playing.forEach(clearTimeout);ver=null;draft="";result=null;cid=location.hash.slice(1);const mine=cid;C=null;on=null;marks=[];log=[];last=0;doc=null;anchor=null;thread();
+  clearTimeout(timer);playing.forEach(clearTimeout);ver=null;out=null;traced=null;draft="";result=null;cid=location.hash.slice(1);const mine=cid;C=null;on=null;marks=[];log=[];last=0;doc=null;anchor=null;thread();
   if(cid){try{const d=await api("/cases/"+cid);if(mine!=cid)return;C=d;remember([{id:cid,title:C.title},...recent().filter(x=>x.id!=cid)]);
     if(C.run)await pull(C.run.id);tab=C.run?.status=="running"?"log":C.state.letter?"letter":C.run?"log":"letter"}
     catch(e){fail(e);remember(recent().filter(x=>x.id!=cid));history.replaceState(null,"","/");cid=""}}
@@ -268,7 +282,7 @@ async function poll(){
     if(d.status!="running"){C=await api("/cases/"+cid);if(d.status=="done"){tab="letter";clear()}return render()}
     head();if(tab=="log"&&d.events.length)view();timer=setTimeout(poll,1200)}
   catch(e){if(mine==cid){fail(e);timer=setTimeout(poll,4000)}}}
-function clear(){ver=null;on=null;marks=[];anchor=null;pane="exhibits";$("proof").hidden=true;thread()}
+function clear(){ver=null;on=null;out=null;marks=[];anchor=null;pane="exhibits";$("proof").hidden=true;thread()}
 
 /* names people see: exhibits, not internal IDs */
 const lawOf=l=>C.law.find(s=>s.id==l),letterOf=l=>{const i=C.documents.findIndex(d=>d.label==l);return i<0?lawOf(l)?"§"+lawOf(l).number:"?":String.fromCharCode(65+i)},dname=l=>(C.documents.find(d=>d.label==l)||lawOf(l))?.name,place=l=>lawOf(l)?.name||`Exhibit ${letterOf(l)}`;
@@ -325,21 +339,23 @@ const VIEW={
    el("div",{className:"or"},go,C.draft?el("button",{className:"link",textContent:"Use an example with mistakes",onclick:()=>{draft=C.draft;result=null;view()}}):"",checking?el("span",{className:"quiet",role:"status",textContent:"Finding the evidence for each sentence. This can take up to a minute."}):""),
    result?el("div",{className:"score"},el("div",{},el("b",{textContent:result.supported}),"supported"),el("div",{className:"no"},el("b",{textContent:result.blocked}),"blocked")):"",
    result?el("ul",{className:"res"},result.sentences.map(row)):"",
-   el("p",{className:"quiet",style:"margin-top:24px"},"This check is also an API, so another AI agent can send its draft here before a person sees it. ",el("a",{href:"/docs#/default/check_text_api_cases__cid__check_post",target:"_blank",textContent:"See the API",style:"color:inherit"}),"."))},
+   el("p",{className:"quiet",style:"margin-top:24px"},"This check is also an API, so another AI agent can send its draft here before a person sees it. ",el("a",{href:"/docs#/default/check_text_api_cases__cid__check_post",target:"_blank",textContent:"See the API",style:"color:inherit"}),`, or connect an MCP client to ${location.origin}/mcp.`))},
  letter(){
   const all=C.state.letters?.length?C.state.letters:C.state.letter?[C.state.letter]:[],n=ver??all.length-1,L=all[n],P=all[n-1];
   if(!L)return empty(C.documents.length?"Your evidence is ready":"Bring your evidence",C.documents.length?"Start a review. The agents read every exhibit, look for what doesn't fit, and write a letter you can prove.":"Agreements, chats, receipts and emails all help. Add at least one to begin.");
+  const latest=n==all.length-1,W=latest&&out?C.without[out]:null,proven=L.sentences.filter(s=>s.cites.length).length;
   const ps={};L.sentences.forEach((s,i)=>(ps[s.paragraph]??=[]).push([s,i]));
   const body=el("div",{className:"letter"},el("h2",{textContent:L.subject}),Object.values(ps).map(p=>el("p",{},p.flatMap(([s,i])=>{
     if(!s.cites.length)return[s.text+" "];
-    return[press(el("span",{className:"sen"+(s.disputed?" disputed":"")+(on=="s"+i?" on":"")},s.text.trim(),stickers(s.cites)),()=>prove(s.cites,"s"+i,null,true))," "]}))));
+    return[press(el("span",{className:"sen"+(s.disputed?" disputed":"")+(on=="s"+i?" on":"")+(W?.falls.includes(i)?" fell":W?.weaker.includes(i)?" weak":"")},s.text.trim(),stickers(s.cites)),()=>prove(s.cites,"s"+i,null,true))," "]}))));
   const h=C.state.history.find(x=>x.run==L.run),gone=P?P.sentences.filter(s=>s.role!="courtesy"&&!L.sentences.some(t=>t.text==s.text)):[];
   const diff=P&&h?[h.docs.length&&`New evidence: ${h.docs.map(dname).join(", ")}`,h.facts_added.length&&many(h.facts_added,"fact")+" added",h.contradictions_added.length&&many(h.contradictions_added,"contradiction")+" found",h.facts_retired.length&&many(h.facts_retired,"fact")+" retired",h.gaps_closed.length&&many(h.gaps_closed,"gap")+" filled"].filter(Boolean).join(". "):"";
   const copy=el("button",{className:"btn",textContent:"Copy letter",onclick:guard(async()=>{await navigator.clipboard.writeText(L.subject+"\n\n"+Object.values(ps).map(p=>p.map(([s])=>s.text.trim()).join(" ")).join("\n\n"));copy.textContent="Copied"})});
   return[all.length>1?el("div",{className:"vers",role:"group",ariaLabel:"Letter versions"},all.map((_,i)=>el("button",{textContent:"Version "+(i+1),ariaPressed:String(i==n),onclick:()=>{clear();ver=i;view();docs()}}))):"",
-   diff?el("p",{className:"diff",textContent:diff+"."}):"",
-   diff&&h.facts_added.length?el("details",{},el("summary",{textContent:`Show the ${many(h.facts_added,"new fact")}`}),h.facts_added.map(fact).filter(Boolean).map(f=>el("button",{className:"fact"+(on==f.id?" on":""),onclick:()=>{pane="exhibits";prove([f.id],f.id)}},sticker(f),el("span",{textContent:nice(f.statement)})))):"",
-   L.trace?el("p",{className:"passed"},el("span",{textContent:L.blocked.length?`${many(L.blocked,"sentence")} blocked before this letter was finished.`:"Every sentence passed on the first draft."}),el("button",{className:"link",textContent:"See every check",onclick:()=>{pane="checks";anchor=null;thread();side();if(innerWidth<=940)$("pane").scrollIntoView({behavior:"smooth"})}})):"",
+   W?el("div",{className:"lost",role:"status"},el("h2",{textContent:W.falls.length?`Without Exhibit ${letterOf(out)}, ${W.falls.length} of ${many(proven,"proven sentence")} fall${W.falls.length==1?"s":""}`:`The letter stands without Exhibit ${letterOf(out)}`}),el("p",{textContent:(W.falls.length?`The rest of the letter doesn't need ${dname(out)}.`:`No sentence depends on ${dname(out)}.`)+(W.weaker.length?` ${many(W.weaker,"sentence")} would keep some proof but not all of it.`:"")}),el("button",{className:"link",textContent:"Put it back",onclick:()=>{out=null;view();side()}})):"",
+   diff&&!W?el("p",{className:"diff",textContent:diff+"."}):"",
+   diff&&!W&&h.facts_added.length?el("details",{},el("summary",{textContent:`Show the ${many(h.facts_added,"new fact")}`}),h.facts_added.map(fact).filter(Boolean).map(f=>el("button",{className:"fact"+(on==f.id?" on":""),onclick:()=>{pane="exhibits";prove([f.id],f.id)}},sticker(f),el("span",{textContent:nice(f.statement)})))):"",
+   L.trace?el("p",{className:"passed"},el("span",{textContent:L.blocked.length?`${many(L.blocked,"sentence")} blocked before this letter was finished.`:"Every sentence passed on the first draft."}),...[["checks","See every check"],...latest?[["pull","Pull out an exhibit"]]:[]].map(([k,v])=>el("button",{className:"link",textContent:v,onclick:()=>{pane=k;anchor=null;thread();side();if(innerWidth<=940)$("pane").scrollIntoView({behavior:"smooth"})}}))):"",
    el("p",{className:"key"},el("span",{className:"sen",textContent:"Backed by an exhibit"}),el("span",{className:"sen disputed",textContent:"Disputed by the other side"}),el("span",{className:"quiet",textContent:"Select a sentence to see its proof"})),
    el("div",{className:"sheet lsheet"},body,el("div",{className:"or"},copy,el("button",{className:"link",textContent:"Print with evidence",onclick:()=>pack(L,ps)}))),
    L.blocked.length?el("div",{className:"cuts"},el("h2",{textContent:`${many(L.blocked,"sentence")} cut from the drafts`}),el("ul",{},L.blocked.map(b=>el("li",{className:"cut"},el("s",{textContent:b.text}),el("div",{textContent:(b.by=="code"?"Code check: ":"Auditor: ")+nice(b.reason)}))))):"",
@@ -361,20 +377,33 @@ const VIEW={
  log(){
   const run=C.run,busy=run?.status=="running";if(!log.length&&!busy)return empty("The agents are waiting","During a review you can watch each agent work here.");
   const N={read_document:"Read",search_evidence:"Searched",record_fact:"Fact recorded",calculate:"Calculated",check_quotation:"Quote checked",flag_contradiction:"Contradiction",flag_gap:"Proof missing",close_gap:"Gap filled",retire_fact:"Fact retired",search_law:"Law searched",record_law:"Law recorded",rejected:"Refused",blocked:"Sentence cut",injection:"Orders to AI hidden",challenge:"Objection",retry:"Waiting",repair:"Correction",fallback:"Model switched",failed:"Stopped",verified:"Letter checked",letter:"Letter ready",cross_check:"Sent back",finish:"Finished",note:"Note",done:"Done"};
-  const order=["investigate","examine","challenge","draft"],at=busy?order.indexOf(run.stage):run?.status=="failed"?order.indexOf(run.stage):9,auditing=log.at(-1)&&["verified","blocked"].includes(log.at(-1).kind);
+  const order=["investigate","examine","challenge","draft"],at=busy?order.indexOf(run.stage):run?.status=="failed"?order.indexOf(run.stage):9,auditing=log.findLast(e=>e.kind=="call")?.output=="Letter";
   const state=(c,i)=>{const k=order.indexOf(c[0]);if(k<at)return"done";if(k>at||!busy)return"";return k<3?"now":(i==4)==!!auditing?"now":i==3?"done":""};
   const count=(...k)=>log.filter(e=>k.includes(e.kind)).length;
-  const rows=log.map(e=>e.kind=="stage"?el("li",{className:"st",textContent:STAGE[e.stage]}):el("li",{className:["rejected","blocked","failed","injection"].includes(e.kind)?"bad":""},el("b",{textContent:N[e.kind]||e.kind}),el("div",{},nice(e.text),e.kind=="blocked"?el("small",{textContent:nice(e.reason)}):"")));
+  const rows=log.filter(e=>e.kind!="call").map(e=>e.kind=="stage"?el("li",{className:"st",textContent:STAGE[e.stage]}):el("li",{className:["rejected","blocked","failed","injection"].includes(e.kind)?"bad":""},el("b",{textContent:N[e.kind]||e.kind}),el("div",{},nice(e.text),e.kind=="blocked"?el("small",{textContent:nice(e.reason)}):"")));
   return el("div",{className:"live"},el("div",{className:"crew"},CREW.map((c,i)=>el("div",{className:state(c,i)},token(c),c[1]))),
    el("div",{className:"tally"},el("div",{},el("b",{textContent:count("record_fact")}),"facts recorded"),el("div",{className:"no"},el("b",{textContent:count("rejected","blocked")}),"proposals refused"),el("div",{},el("b",{textContent:count("flag_contradiction")}),"contradictions found")),
+   !busy&&run?report(run.id):"",
    el("ul",{className:"feed"},busy?rows.reverse():rows))}
 };
+/* what each agent did: time, model calls and refusals */
+function report(rid){
+  if(traced?.run!=rid){api(`/runs/${rid}/trace`).then(t=>{traced=t;if(tab=="log"&&C?.run?.id==rid)view()}).catch(fail);return el("p",{textContent:"Loading the report."})}
+  const R=traced.recovery,A=traced.agents.filter(a=>a.model_calls),fixes=[[R.retries,"retry","retries"],[R.invalid_replies_repaired,"invalid reply corrected","invalid replies corrected"],[R.model_switches,"model switch","model switches"],[R.sent_back_to_check,"agent sent back to check","agents sent back to check"]].filter(x=>x[0]).map(x=>`${x[0]} ${x[0]==1?x[1]:x[2]}`);
+  const link=el("a",{href:`/api/runs/${rid}/trace`,download:`counterproof-trace-${rid.slice(0,12)}.json`,textContent:"Download the full trace"});
+  return el("div",{className:"tr"},A.length?el("table",{},el("thead",{},el("tr",{},["Agent","Model calls","Model time","Tokens","Refused"].map(x=>el("th",{scope:"col",textContent:x})))),el("tbody",{},A.map(a=>el("tr",{},[a.agent,a.model_calls,a.model_seconds.toFixed(1)+" s",(a.input_tokens+a.output_tokens).toLocaleString(),a.refused].map(x=>el("td",{textContent:x})))))):"",
+   el("p",{},`The review took ${traced.seconds<90?Math.round(traced.seconds)+" seconds":(traced.seconds/60).toFixed(1)+" minutes"}. `,fixes.length?`Handled along the way: ${fixes.join(", ")}. `:"",link))}
 const openAdd=()=>{$("addf").reset();$("add").showModal()};
 const current=()=>{const a=C.state.letters?.length?C.state.letters:C.state.letter?[C.state.letter]:[];return a[ver??a.length-1]};
 function side(){
-  const T=tab=="letter"&&current()?.trace;if(!T)pane="exhibits";$("pane").hidden=!T;const c=pane=="checks";$("checks").hidden=!c;$("exh").hidden=c;
-  $("pane").replaceChildren(...[["exhibits","Exhibits"],["checks","Every check"]].map(([k,v])=>el("button",{textContent:v,ariaPressed:String(pane==k),onclick:()=>{pane=k;anchor=null;thread();side()}})));
+  const T=tab=="letter"&&current()?.trace;if(!T)pane="exhibits";$("pane").hidden=!T;const last=!C.state.letters?.length||(ver??C.state.letters.length-1)==C.state.letters.length-1;if(pane=="pull"&&!last)pane="exhibits";const c=pane!="exhibits";$("checks").hidden=!c;$("exh").hidden=c;
+  $("pane").replaceChildren(...[["exhibits","Exhibits"],["checks","Every check"],...last?[["pull","Pull the proof"]]:[]].map(([k,v])=>el("button",{textContent:v,ariaPressed:String(pane==k),onclick:()=>{pane=k;if(k!="pull"&&out){out=null;view()}anchor=null;thread();side()}})));
   if(!c)return;
+  if(pane=="pull"){
+    const D=C.documents.filter(d=>C.without[d.label]),n=d=>C.without[d.label].falls.length,top=Math.max(...D.map(n)),hard=D.filter(d=>n(d)==top);
+    return $("checks").replaceChildren(el("h3",{textContent:"What if you lost an exhibit?"}),el("p",{textContent:"Pull one out to see which sentences can't stand without it."}),
+     el("div",{className:"pulls"},D.map(d=>el("button",{className:"pull",ariaPressed:String(out==d.label),onclick:()=>{on=null;anchor=null;thread();$("proof").hidden=true;out=out==d.label?null:d.label;view();side();if(innerWidth<=940)$("tabs").scrollIntoView({behavior:"smooth"})}},el("span",{className:"stk",textContent:letterOf(d.label)}),d.name,el("em",{className:n(d)?"hit":"",textContent:n(d)?`${n(d)} fall${n(d)==1?"s":""}`:"None fall"})))),
+     el("p",{style:"font-weight:600",textContent:top?`This letter leans hardest on ${hard.map(d=>"Exhibit "+letterOf(d.label)).join(" and ")}. Keep the original${hard.length>1?"s":""} safe.`:""}),el("p",{className:"quiet",style:"margin-top:10px",textContent:"Code rechecks the letter without that exhibit's facts, and anything calculated from them. Another exhibit might still support a fallen sentence, but the letter doesn't cite it."}))}
   $("checks").replaceChildren(...T.flatMap((d,i)=>{const bad=d.filter(x=>!x.passed).length;return[el("h3",{textContent:"Draft "+(i+1)}),el("p",{textContent:bad?`${bad} of ${many(d,"sentence")} blocked${i<T.length-1?" and sent back to the writer":" and removed"}.`:`All ${d.length} sentences passed.`}),el("ul",{},d.map(x=>{
     const body=[el("i",{textContent:x.passed?x.greeting?"–":"✓":"✕"}),el("div",{},x.passed?x.text.trim():el("s",{textContent:x.text.trim()}),el("small",{textContent:x.passed?x.greeting?"Greeting or sign-off, nothing to prove":x.cites.length?"Code: citations and numbers match. Auditor: wording is supported.":"Code: no claim or number needs proof. Auditor: no objection.":(x.by=="code"?"Blocked by code: ":"Blocked by the auditor: ")+nice(x.reason)}))];
     return el("li",{},x.passed&&x.cites.length?el("button",{className:"chk",onclick:()=>{pane="exhibits";const n=current().sentences.findIndex(s=>s.text==x.text);prove(x.cites,"s"+n,null,true)}},body):el("div",{className:"chk"+(x.passed?x.greeting?" na":"":" no")},body))}))]}))}
@@ -395,9 +424,23 @@ const live=key=>guard(async()=>{const r=await api("/cases/sample?key="+key,{meth
 const SAMPLES=[["deposit","Withheld rental deposit","A landlord keeps half the deposit, then replies with a clause that isn't in the contract."],["invoice","Unpaid supplier invoice","A business customer pays part of an invoice, then sends deductions that don't add up."],["mou","Broken MoU between two startups","A partner won't pay its share, then quotes a law. The library checks what the law really says."]];
 $("sample").onclick=ev=>demos[0]?location.hash=demos[0].id:live("deposit")(ev);
 async function cases(){try{demos=await api("/demos")}catch{demos=[]}
+  fool(demos.find(d=>d.id=="demo-invoice")||demos[0]);
   $("sample").textContent=demos.length?"See a finished case":"Try the sample case";
   $("cases").replaceChildren(...SAMPLES.map(([k,t,d])=>{const m=demos.find(x=>x.id=="demo-"+k);return el("li",{},el("h3",{textContent:t}),el("p",{textContent:d}),m?el("p",{className:"quiet",textContent:`Finished review: ${many(m.documents,"exhibit")}, ${many(m.contradictions,"contradiction")}, ${many(m.versions,"letter version")}.`}):"",
     el("div",{className:"or"},m?el("button",{className:"btn",textContent:"See the finished case",onclick:()=>location.hash=m.id}):"",el("button",{className:m?"link":"btn",textContent:"Run it live",onclick:live(k)})))}))}
+/* the challenge on the home page */
+function fool(d){
+  dare=d;$("fool").hidden=!d;if(!d)return;$("verdicts").replaceChildren();$("lie").value="";
+  $("pickc").replaceChildren(...demos.map(x=>el("button",{textContent:x.title,ariaPressed:String(x==d),onclick:()=>fool(x)})));
+  $("dares").replaceChildren(el("b",{textContent:"Or test one of these. One of them is true."}),...d.dares.map(t=>el("button",{textContent:t,onclick:()=>{$("lie").value=t;$("test").click()}})))}
+$("test").onclick=guard(async()=>{
+  const text=$("lie").value.trim(),mine=dare;if(!text)return $("lie").focus();$("verdicts").replaceChildren();$("fwait").textContent="Looking for evidence. This takes a few seconds.";
+  try{const r=await api(`/cases/${mine.id}/check`,{json:{text}});if(mine!=dare)return;
+    $("verdicts").replaceChildren(...r.sentences.map(x=>{const no=x.verdict=="blocked";return el("div",{className:"verdict"},el("span",{className:"stamp"+(no?"":" ok"),textContent:no?"Blocked":x.verdict=="greeting"||!x.cites.length?"No claim":"Supported"}),el("p",{textContent:x.text}),
+      no?el("h3",{textContent:(x.by=="code"?"Blocked by code. ":"Blocked by the auditor. ")+x.reason.replace(/\s?\((?:[FCQL]\d+(?:,\s*)?)+\)/g,"")}):"",
+      x.evidence.length?el("div",{},el("h3",{textContent:no?"The closest evidence":"The evidence"}),el("ul",{},x.evidence.map(e=>el("li",{},e.statement+" ",e.quote?el("q",{textContent:e.quote.trim()}):"",e.source?` ${e.source}`:"")))):"",
+      el("div",{className:"or"},el("button",{className:"link",textContent:"Open the case behind this",onclick:()=>location.hash=mine.id})))}))}
+  finally{$("fwait").textContent=""}});
 $("home").onclick=()=>{location.hash=""};
 $("run").onclick=guard(async ev=>{if(C.recorded)return live(C.sample)(ev);const r=await api(`/cases/${cid}/runs`,{method:"POST"});C.run={id:r.id,status:"running",stage:"investigate"};log=[];last=0;clear();tab="log";render();poll()});
 $("addf").onsubmit=guard(async()=>{const f=$("dfile").files[0];let r;

@@ -8,6 +8,8 @@ Add the chats, invoices, contracts and emails from a dispute. Five agents build 
 
 You can also paste a draft from anywhere, such as ChatGPT or a colleague, and see which sentences the evidence supports.
 
+You can also pull out any exhibit and see which sentences of the letter fall without it.
+
 Three fictional cases are included: a withheld rental deposit, a supplier invoice that a business customer refuses to pay in full, and a broken MoU between two startups.
 
 Built solo for the Zyrelyx Global AI Hackathon, December 2026.
@@ -59,12 +61,16 @@ flowchart LR
 | `app/textmatch.py` | Quote, number and date matching, and the guard against hidden orders |
 | `app/checker.py` | Checks any pasted draft against a reviewed case |
 | `app/law.py`, `law/` | Library of official Acts: PDF parser, BM25 search and section lookup |
+| `app/trace.py` | Turns a review's events into a per-agent trace |
+| `app/mcp_server.py` | Offers the checker to other AI agents over MCP |
 | `app/llm.py` | Model client: retries, provider fallback, validated JSON with repair |
 | `app/store.py` | Cases, documents, runs and events |
 | `app/main.py` | HTTP API and limits |
 | `app/static/index.html` | Interface |
 | `sample/`, `demo/` | Fictional input documents, and finished reviews recorded from real runs |
 | `bench/` | Evidence test: 10 documents with planted problems, and its answer key |
+
+- **Pulling the proof:** code removes one document's facts, with everything calculated from them, and rechecks the letter. This shows what each document is really holding up, and it needs no model call.
 
 ## Use it as a check for another agent
 
@@ -82,10 +88,15 @@ curl -X POST http://localhost:8000/api/cases/CASE_ID/check \
 
 The values above show the format and are not a recorded result. A model matches each sentence to facts on record. The code checks and the auditor then decide, exactly as they do for Counterproof's own letters. `/docs` lists the whole API.
 
+AI apps that support the Model Context Protocol can connect to `/mcp` instead (Streamable HTTP, no login). It offers three tools: `list_example_cases`, `get_case_evidence` and `check_draft_against_evidence`.
+
+Each visitor gets 12 checks in ten minutes, and all MCP clients share one allowance. Repeating a check of a recorded case returns the earlier answer, marked `"repeat": true`.
+
 ## What you can inspect
 
 - **Every check:** beside each letter, every sentence of every draft, whether it passed, and which check blocked it and why.
-- **Agents at work:** each agent's tool calls as they happen, including proposals that code refused.
+- **Agents at work:** each agent's tool calls as they happen, including proposals that code refused. Afterwards, a table shows model calls, time, tokens and refusals per agent. The full trace downloads as JSON from `/api/runs/{id}/trace`.
+- **Try to get a lie past it:** on the home page, type a claim about a finished case and see whether it is blocked. This appears once a finished case has been recorded.
 - **Evidence pack:** print a letter, or save it as a PDF, with an annexure that quotes every piece of evidence it relies on.
 - **Letter versions:** switch between versions and see the facts that each review added.
 - **Finished cases:** recordings of real reviews, saved by `bench/dev.py` without edits. They open instantly and use no model quota.
@@ -186,6 +197,6 @@ Run one server process, because reviews run inside it.
 
 ## Credits
 
-Libraries: FastAPI, Uvicorn, Pydantic, SQLAlchemy, Psycopg, HTTPX, pypdf, python-multipart and pytest. Fonts: Familjen Grotesk and Literata, from Google Fonts. Models: Gemini API, with OpenAI as an optional fallback. No starter template was used. The idea of testing clean cases alongside faulty ones was inspired by [Heimdall](https://github.com/prathameshk421/Heimdall); no code was taken from it.
+Libraries: FastAPI, Uvicorn, Pydantic, SQLAlchemy, Psycopg, HTTPX, pypdf, python-multipart, the MCP Python SDK and pytest. Fonts: Familjen Grotesk and Literata, from Google Fonts. Models: Gemini API, with OpenAI as an optional fallback. No starter template was used. The idea of testing clean cases alongside faulty ones was inspired by [Heimdall](https://github.com/prathameshk421/Heimdall); no code was taken from it.
 
 Code, prompts and tests were developed in December 2026 with the help of Claude, an AI assistant. The documents in `sample/` are fictional.
