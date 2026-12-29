@@ -10,26 +10,7 @@
      "id": "F1",
      "kind": "quote",
      "status": "active",
-     "statement": "The Memorandum of Understanding is a fictional sample document.",
-     "doc": "D1",
-     "quote": "FICTIONAL SAMPLE DOCUMENT",
-     "span": {
-      "start": 0,
-      "end": 25,
-      "line_start": 1,
-      "line_end": 1
-     },
-     "date": null,
-     "date_quote": null,
-     "date_span": null,
-     "amount": null,
-     "currency": null
-    },
-    {
-     "id": "F2",
-     "kind": "quote",
-     "status": "active",
-     "statement": "The document is an extract of a Memorandum of Understanding.",
+     "statement": "The document is an extract from a Memorandum of Understanding.",
      "doc": "D1",
      "quote": "Memorandum of Understanding (extract)",
      "span": {
@@ -45,10 +26,10 @@
      "currency": null
     },
     {
-     "id": "F3",
+     "id": "F2",
      "kind": "quote",
      "status": "active",
-     "statement": "The Memorandum of Understanding is between Aster Labs and Kiran Robotics and was signed on 20 June 2026.",
+     "statement": "The Memorandum of Understanding was signed between Aster Labs and Kiran Robotics on 20 June 2026.",
      "doc": "D1",
      "quote": "Between Aster Labs and Kiran Robotics, signed 20 June 2026.",
      "span": {
@@ -57,17 +38,22 @@
       "line_start": 3,
       "line_end": 3
      },
-     "date": null,
-     "date_quote": null,
-     "date_span": null,
+     "date": "2026-06-20",
+     "date_quote": "20 June 2026",
+     "date_span": {
+      "start": 110,
+      "end": 122,
+      "line_start": 3,
+      "line_end": 3
+     },
      "amount": null,
      "currency": null
     },
     {
-     "id": "F4",
+     "id": "F3",
      "kind": "quote",
      "status": "active",
-     "statement": "Clause 1 states that the parties will run a warehouse robot pilot from 1 July 2026 to 30 September 2026.",
+     "statement": "Clause 1 states the parties will run a warehouse robot pilot from 1 July 2026 to 30 September 2026.",
      "doc": "D1",
      "quote": "Clause 1. The parties will run a warehouse robot pilot from 1 July 2026 to 30 September 2026.",
      "span": {
@@ -83,10 +69,10 @@
      "currency": null
     },
     {
-     "id": "F5",
+     "id": "F4",
      "kind": "quote",
      "status": "active",
-     "statement": "Clause 4 states that each party shall pay half of the approved pilot costs within 15 days of receiving a cost statement.",
+     "statement": "Clause 4 states each party shall pay half of the approved pilot costs within 15 days of receiving a cost statement.",
      "doc": "D1",
      "quote": "Clause 4. Each party shall pay half of the approved pilot costs within 15 days of receiving a cost statement.",
      "span": {
@@ -102,10 +88,10 @@
      "currency": null
     },
     {
-     "id": "F6",
+     "id": "F5",
      "kind": "quote",
      "status": "active",
-     "statement": "Clause 6 states that either party may end the pilot by giving 30 days' notice in writing, and costs approved before the pilot ends remain payable.",
+     "statement": "Clause 6 states either party may end the pilot by giving 30 days' notice in writing, and costs approved before the pilot ends remain payable.",
      "doc": "D1",
      "quote": "Clause 6. Either party may end the pilot by giving 30 days' notice in writing. Costs approved before the pilot ends remain payable.",
      "span": {
@@ -121,10 +107,10 @@
      "currency": null
     },
     {
-     "id": "F7",
+     "id": "F6",
      "kind": "quote",
      "status": "active",
-     "statement": "Clause 8 states that the MoU does not create a partnership and that clauses 4 and 6 are legally binding on both parties.",
+     "statement": "Clause 8 states the MoU does not create a partnership, but Clauses 4 and 6 are legally binding on both parties.",
      "doc": "D1",
      "quote": "Clause 8. This MoU does not create a partnership. Clauses 4 and 6 are legally binding on both parties.",
      "span": {
@@ -140,26 +126,7 @@
      "currency": null
     },
     {
-     "id": "F8",
-     "kind": "quote",
-     "status": "active",
-     "statement": "The budget approval email is a fictional sample document.",
-     "doc": "D2",
-     "quote": "FICTIONAL SAMPLE DOCUMENT",
-     "span": {
-      "start": 0,
-      "end": 25,
-      "line_start": 1,
-      "line_end": 1
-     },
-     "date": null,
-     "date_quote": null,
-     "date_span": null,
-     "amount": null,
-     "currency": null
-    },
-    {
-     "id": "F9",
+     "id": "F7",
      "kind": "quote",
      "status": "active",
      "statement": "The budget approval email is from Kiran Robotics.",
@@ -178,7 +145,7 @@
      "currency": null
     },
     {
-     "id": "F10",
+     "id": "F8",
      "kind": "quote",
      "status": "active",
      "statement": "The budget approval email is to Aster Labs.",
@@ -197,7 +164,7 @@
      "currency": null
     },
     {
-     "id": "F11",
+     "id": "F9",
      "kind": "quote",
      "status": "active",
      "statement": "The budget approval email is dated 10 July 2026.",
@@ -210,16 +177,21 @@
       "line_end": 4
      },
      "date": "2026-07-10",
-     "date_quote": null,
-     "date_span": null,
+     "date_quote": "10 July 2026",
+     "date_span": {
+      "start": 68,
+      "end": 80,
+      "line_start": 4,
+      "line_end": 4
+     },
      "amount": null,
      "currency": null
     },
     {
-     "id": "F12",
+     "id": "F10",
      "kind": "quote",
      "status": "active",
-     "statement": "The subject of the budget approval email is Pilot budget.",
+     "statement": "The subject of the email is Pilot budget.",
      "doc": "D2",
      "quote": "Subject: Pilot budget",
      "span": {
@@ -235,48 +207,10 @@
      "currency": null
     },
     {
-     "id": "F13",
+     "id": "F11",
      "kind": "quote",
      "status": "active",
-     "statement": "Kiran Robotics states that they approve the pilot budget of INR 180,000 and asks Aster Labs to go ahead with setup.",
-     "doc": "D2",
-     "quote": "We approve the pilot budget of INR 180,000. Please go ahead with setup.",
-     "span": {
-      "start": 104,
-      "end": 175,
-      "line_start": 7,
-      "line_end": 7
-     },
-     "date": null,
-     "date_quote": null,
-     "date_span": null,
-     "amount": null,
-     "currency": null
-    },
-    {
-     "id": "F14",
-     "kind": "quote",
-     "status": "active",
-     "statement": "The cost statement is a fictional sample document.",
-     "doc": "D3",
-     "quote": "FICTIONAL SAMPLE DOCUMENT",
-     "span": {
-      "start": 0,
-      "end": 25,
-      "line_start": 1,
-      "line_end": 1
-     },
-     "date": null,
-     "date_quote": null,
-     "date_span": null,
-     "amount": null,
-     "currency": null
-    },
-    {
-     "id": "F15",
-     "kind": "quote",
-     "status": "active",
-     "statement": "The cost statement is from Aster Labs for the warehouse pilot.",
+     "statement": "The document is a cost statement for the warehouse pilot from Aster Labs.",
      "doc": "D3",
      "quote": "Aster Labs, cost statement for the warehouse pilot",
      "span": {
@@ -292,7 +226,7 @@
      "currency": null
     },
     {
-     "id": "F16",
+     "id": "F12",
      "kind": "quote",
      "status": "active",
      "statement": "The cost statement is dated 5 October 2026.",
@@ -305,16 +239,21 @@
       "line_end": 3
      },
      "date": "2026-10-05",
-     "date_quote": null,
-     "date_span": null,
+     "date_quote": "5 October 2026",
+     "date_span": {
+      "start": 83,
+      "end": 97,
+      "line_start": 3,
+      "line_end": 3
+     },
      "amount": null,
      "currency": null
     },
     {
-     "id": "F17",
+     "id": "F13",
      "kind": "quote",
      "status": "active",
-     "statement": "The cost statement lists site setup as INR 60,000.",
+     "statement": "The site setup cost in the cost statement is INR 60,000.",
      "doc": "D3",
      "quote": "Site setup: INR 60,000",
      "span": {
@@ -330,10 +269,10 @@
      "currency": "INR"
     },
     {
-     "id": "F18",
+     "id": "F14",
      "kind": "quote",
      "status": "active",
-     "statement": "The cost statement lists sensors as INR 85,000.",
+     "statement": "The sensors cost in the cost statement is INR 85,000.",
      "doc": "D3",
      "quote": "Sensors: INR 85,000",
      "span": {
@@ -349,10 +288,10 @@
      "currency": "INR"
     },
     {
-     "id": "F19",
+     "id": "F15",
      "kind": "quote",
      "status": "active",
-     "statement": "The cost statement lists safety training as INR 35,000.",
+     "statement": "The safety training cost in the cost statement is INR 35,000.",
      "doc": "D3",
      "quote": "Safety training: INR 35,000",
      "span": {
@@ -368,10 +307,10 @@
      "currency": "INR"
     },
     {
-     "id": "F20",
+     "id": "F16",
      "kind": "quote",
      "status": "active",
-     "statement": "The cost statement totals INR 180,000.",
+     "statement": "The total cost in the cost statement is INR 180,000.",
      "doc": "D3",
      "quote": "Total: INR 180,000",
      "span": {
@@ -387,10 +326,10 @@
      "currency": "INR"
     },
     {
-     "id": "F21",
+     "id": "F17",
      "kind": "quote",
      "status": "active",
-     "statement": "The cost statement states that the share payable by Kiran Robotics is half of the total.",
+     "statement": "The cost statement states the share payable by Kiran Robotics is half of the total.",
      "doc": "D3",
      "quote": "Share payable by Kiran Robotics: half of the total",
      "span": {
@@ -406,29 +345,10 @@
      "currency": null
     },
     {
-     "id": "F22",
+     "id": "F18",
      "kind": "quote",
      "status": "active",
-     "statement": "The bank entry is a fictional sample document.",
-     "doc": "D4",
-     "quote": "FICTIONAL SAMPLE DOCUMENT",
-     "span": {
-      "start": 0,
-      "end": 25,
-      "line_start": 1,
-      "line_end": 1
-     },
-     "date": null,
-     "date_quote": null,
-     "date_span": null,
-     "amount": null,
-     "currency": null
-    },
-    {
-     "id": "F23",
-     "kind": "quote",
-     "status": "active",
-     "statement": "The bank entry is from the account of Aster Labs.",
+     "statement": "The document is a selected bank entry from the account of Aster Labs.",
      "doc": "D4",
      "quote": "Account of Aster Labs, selected entry",
      "span": {
@@ -444,10 +364,10 @@
      "currency": null
     },
     {
-     "id": "F24",
+     "id": "F19",
      "kind": "quote",
      "status": "active",
-     "statement": "On 25 October 2026, Aster Labs received a transfer of INR 40,000.00 from Kiran Robotics with reference PILOT COSTS.",
+     "statement": "On 25 October 2026, Aster Labs received a transfer of INR 40,000.00 from Kiran Robotics referenced as PILOT COSTS.",
      "doc": "D4",
      "quote": "25/10/2026  Transfer from KIRAN ROBOTICS  ref PILOT COSTS  Credit INR 40,000.00",
      "span": {
@@ -457,51 +377,90 @@
       "line_end": 3
      },
      "date": "2026-10-25",
-     "date_quote": null,
-     "date_span": null,
+     "date_quote": "25/10/2026",
+     "date_span": {
+      "start": 64,
+      "end": 74,
+      "line_start": 3,
+      "line_end": 3
+     },
      "amount": "4E+4",
      "currency": "INR"
+    },
+    {
+     "id": "F20",
+     "kind": "quote",
+     "status": "active",
+     "statement": "Kiran Robotics approved the pilot budget of INR 180,000 on 10 July 2026 and told Aster Labs to go ahead with setup.",
+     "doc": "D2",
+     "quote": "We approve the pilot budget of INR 180,000. Please go ahead with setup.",
+     "span": {
+      "start": 104,
+      "end": 175,
+      "line_start": 7,
+      "line_end": 7
+     },
+     "date": "2026-07-10",
+     "date_quote": "10 July 2026",
+     "date_span": {
+      "start": 68,
+      "end": 80,
+      "line_start": 4,
+      "line_end": 4
+     },
+     "amount": null,
+     "currency": null
     },
     {
      "id": "C1",
      "kind": "calculation",
      "status": "active",
-     "statement": "60,000 + 85,000 + 35,000 = 180,000 INR",
-     "operation": "sum",
+     "statement": "Half of 180,000 = 90,000 INR",
+     "operation": "share",
      "inputs": [
-      "F17",
-      "F18",
+      "F16",
+      "F17"
+     ],
+     "date": null,
+     "currency": "INR",
+     "amount": "9E+4",
+     "value": "9E+4"
+    },
+    {
+     "id": "C2",
+     "kind": "calculation",
+     "status": "active",
+     "statement": "90,000 - 40,000 = 50,000 INR",
+     "operation": "difference",
+     "inputs": [
+      "C1",
       "F19"
      ],
      "date": null,
      "currency": "INR",
-     "amount": "180000",
-     "value": "180000"
+     "amount": "50000",
+     "value": "50000"
     },
     {
-     "id": "F25",
-     "kind": "quote",
+     "id": "C3",
+     "kind": "calculation",
      "status": "active",
-     "statement": "The partner's reply email is a fictional sample document.",
-     "doc": "D5",
-     "quote": "FICTIONAL SAMPLE DOCUMENT",
-     "span": {
-      "start": 0,
-      "end": 25,
-      "line_start": 1,
-      "line_end": 1
-     },
+     "statement": "20 days from 2026-10-05 to 2026-10-25",
+     "operation": "days_between",
+     "inputs": [
+      "F12",
+      "F19"
+     ],
      "date": null,
-     "date_quote": null,
-     "date_span": null,
+     "currency": null,
      "amount": null,
-     "currency": null
+     "value": "20"
     },
     {
-     "id": "F26",
+     "id": "F21",
      "kind": "quote",
      "status": "active",
-     "statement": "The partner's reply email is from Kiran Robotics.",
+     "statement": "The reply email is from Kiran Robotics.",
      "doc": "D5",
      "quote": "From: Kiran Robotics",
      "span": {
@@ -517,10 +476,10 @@
      "currency": null
     },
     {
-     "id": "F27",
+     "id": "F22",
      "kind": "quote",
      "status": "active",
-     "statement": "The partner's reply email is to Aster Labs.",
+     "statement": "The reply email is to Aster Labs.",
      "doc": "D5",
      "quote": "To: Aster Labs",
      "span": {
@@ -536,10 +495,10 @@
      "currency": null
     },
     {
-     "id": "F28",
+     "id": "F23",
      "kind": "quote",
      "status": "active",
-     "statement": "The partner's reply email is dated 12 November 2026.",
+     "statement": "The reply email is dated 12 November 2026.",
      "doc": "D5",
      "quote": "Date: 12 November 2026",
      "span": {
@@ -560,10 +519,10 @@
      "currency": null
     },
     {
-     "id": "F29",
+     "id": "F24",
      "kind": "quote",
      "status": "active",
-     "statement": "The subject of the partner's reply email is Re: Pilot costs.",
+     "statement": "The subject of the reply email is Re: Pilot costs.",
      "doc": "D5",
      "quote": "Subject: Re: Pilot costs",
      "span": {
@@ -579,10 +538,10 @@
      "currency": null
     },
     {
-     "id": "F30",
+     "id": "F25",
      "kind": "quote",
      "status": "active",
-     "statement": "Kiran Robotics states that they ended the pilot by phone on 14 August 2026 and claims that later costs are not theirs.",
+     "statement": "Kiran Robotics claims they ended the pilot by phone on 14 August 2026 and that later costs are not theirs.",
      "doc": "D5",
      "quote": "We ended the pilot by phone on 14 August 2026, so later costs are not ours.",
      "span": {
@@ -592,21 +551,16 @@
       "line_end": 7
      },
      "date": "2026-08-14",
-     "date_quote": "14 August 2026",
-     "date_span": {
-      "start": 142,
-      "end": 156,
-      "line_start": 7,
-      "line_end": 7
-     },
+     "date_quote": null,
+     "date_span": null,
      "amount": null,
      "currency": null
     },
     {
-     "id": "F31",
+     "id": "F26",
      "kind": "quote",
      "status": "active",
-     "statement": "Kiran Robotics states that they only ever approved a budget of INR 120,000.",
+     "statement": "Kiran Robotics claims they only ever approved a budget of INR 120,000.",
      "doc": "D5",
      "quote": "We only ever approved a budget of INR 120,000.",
      "span": {
@@ -618,33 +572,14 @@
      "date": null,
      "date_quote": null,
      "date_span": null,
-     "amount": "1.2E+5",
-     "currency": "INR"
-    },
-    {
-     "id": "F32",
-     "kind": "quote",
-     "status": "active",
-     "statement": "Kiran Robotics states that they will not pay anything more.",
-     "doc": "D5",
-     "quote": "We will not pay anything more.",
-     "span": {
-      "start": 385,
-      "end": 415,
-      "line_start": 10,
-      "line_end": 10
-     },
-     "date": null,
-     "date_quote": null,
-     "date_span": null,
      "amount": null,
      "currency": null
     },
     {
-     "id": "F33",
+     "id": "F27",
      "kind": "quote",
      "status": "active",
-     "statement": "Kiran Robotics asserts that an MoU is never binding and cites Section 74 of the Indian Contract Act, 1872 for the claim that asking for payment forfeits amounts already received.",
+     "statement": "Kiran Robotics claims that an MoU is never binding and cites Section 74 of the Indian Contract Act, 1872 regarding forfeiture of received amounts.",
      "doc": "D5",
      "quote": "An MoU is never binding. Section 74 of the Indian Contract Act, 1872 also says \"a party that asks for payment forfeits every amount already received\".",
      "span": {
@@ -660,17 +595,17 @@
      "currency": null
     },
     {
-     "id": "L1",
-     "kind": "law",
+     "id": "F28",
+     "kind": "quote",
      "status": "active",
-     "statement": "Section 74 of the Indian Contract Act, 1872: Section 74 provides that when a contract is broken, the party complaining is entitled to reasonable compensation not exceeding any named sum or penalty stipulated for.",
-     "doc": "ICA-74",
-     "quote": "When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.",
+     "statement": "Kiran Robotics states they will not pay anything more.",
+     "doc": "D5",
+     "quote": "We will not pay anything more.",
      "span": {
-      "start": 0,
-      "end": 473,
-      "line_start": 1,
-      "line_end": 1
+      "start": 385,
+      "end": 415,
+      "line_start": 10,
+      "line_end": 10
      },
      "date": null,
      "date_quote": null,
@@ -684,11 +619,30 @@
      "status": "active",
      "statement": "Partner's reply email quotes the words \"a party that asks for payment forfeits every amount already received\". They do not appear in the official text of Section 74, Indian Contract Act, 1872.",
      "inputs": [
-      "F33"
+      "F27"
      ],
      "checked_doc": "ICA-74",
      "found": false,
      "date": null,
+     "amount": null,
+     "currency": null
+    },
+    {
+     "id": "L1",
+     "kind": "law",
+     "status": "active",
+     "statement": "Section 74 of the Indian Contract Act, 1872: Section 74 provides that when a contract is broken, a party complaining of the breach is entitled to reasonable compensation not exceeding any named sum or penalty stipulated in the contract.",
+     "doc": "ICA-74",
+     "quote": "When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.",
+     "span": {
+      "start": 0,
+      "end": 473,
+      "line_start": 1,
+      "line_end": 1
+     },
+     "date": null,
+     "date_quote": null,
+     "date_span": null,
      "amount": null,
      "currency": null
     }
@@ -697,60 +651,40 @@
     {
      "id": "X1",
      "facts": [
-      "F13",
-      "F31"
+      "F16",
+      "F26"
      ],
-     "explanation": "The budget approval email states the approved budget is INR 180,000 while Kiran Robotics' reply email states the budget was INR 120,000.",
+     "explanation": "Aster Labs' cost statement totals INR 180,000, whereas Kiran Robotics claims they only ever approved a budget of INR 120,000.",
      "status": "active"
     }
    ],
    "gaps": [],
    "challenges": [
     {
-     "title": "Termination by Phone",
-     "objection": "Kiran Robotics claims they ended the pilot by phone on 14 August 2026, which may affect ongoing obligations under the MoU.",
+     "title": "Disputed Budget Amount",
+     "objection": "Kiran Robotics maintains they only ever approved a budget of INR 120,000, which conflicts with Aster Labs' total of INR 180,000.",
+     "helps": "the other side",
+     "strength": "strong",
+     "targets": [
+      "F16",
+      "F26"
+     ],
+     "answer_with": "F20"
+    },
+    {
+     "title": "Termination of Pilot",
+     "objection": "Kiran Robotics asserts they ended the pilot by phone on 14 August 2026, meaning subsequent costs are not their responsibility.",
+     "helps": "the other side",
      "strength": "moderate",
      "targets": [
-      "F6",
-      "F30"
+      "F25"
      ],
-     "answer_with": "Written notice of termination sent 30 days prior in accordance with Clause 6."
-    },
-    {
-     "title": "Disputed Budget Amount",
-     "objection": "Kiran Robotics asserts they only ever approved a budget of INR 120,000, contradicting the claimed INR 180,000 total.",
-     "strength": "strong",
-     "targets": [
-      "F13",
-      "F31"
-     ],
-     "answer_with": "F13 budget approval email showing approval for INR 180,000."
-    },
-    {
-     "title": "Binding Nature of MoU Clauses",
-     "objection": "Kiran Robotics argues that an MoU is never binding, while the agreement explicitly states that clauses 4 and 6 are legally binding.",
-     "strength": "strong",
-     "targets": [
-      "F7",
-      "F33"
-     ],
-     "answer_with": "F7 establishing that clauses 4 and 6 are legally binding on both parties."
-    },
-    {
-     "title": "Misinterpretation of Section 74",
-     "objection": "Kiran Robotics cites Section 74 of the Indian Contract Act, 1872 regarding forfeiture of received amounts, but the quoted text does not appear in the actual statute.",
-     "strength": "strong",
-     "targets": [
-      "F33",
-      "L1",
-      "Q1"
-     ],
-     "answer_with": "L1 showing the actual text of Section 74 of the Indian Contract Act, 1872."
+     "answer_with": "F5"
     }
    ],
    "letter": {
     "version": 2,
-    "subject": "Outstanding Pilot Costs",
+    "subject": "Payment of remaining approved pilot costs",
     "sentences": [
      {
       "text": "Dear Kiran Robotics,",
@@ -761,7 +695,30 @@
       "basis": "none"
      },
      {
-      "text": "We are writing regarding the remaining balance for the warehouse robot pilot.",
+      "text": "Kiran Robotics approved the pilot budget of INR 180,000 on 10 July 2026.",
+      "role": "claim",
+      "cites": [
+       "F9",
+       "F20"
+      ],
+      "paragraph": 2,
+      "disputed": false,
+      "basis": "quote"
+     },
+     {
+      "text": "Aster Labs issued a cost statement for the warehouse pilot on 5 October 2026 totaling INR 180,000.",
+      "role": "claim",
+      "cites": [
+       "F11",
+       "F12",
+       "F16"
+      ],
+      "paragraph": 2,
+      "disputed": true,
+      "basis": "quote"
+     },
+     {
+      "text": "Each party is required to pay half of the approved pilot costs within 15 days of receiving a cost statement.",
       "role": "claim",
       "cites": [
        "F4"
@@ -771,80 +728,85 @@
       "basis": "quote"
      },
      {
-      "text": "On 10 July 2026, Kiran Robotics approved the pilot budget of INR 180,000 as shown in the budget approval email.",
+      "text": "Half of the total approved pilot costs amounts to INR 90,000.",
       "role": "claim",
       "cites": [
-       "F11",
-       "F13"
-      ],
-      "paragraph": 2,
-      "disputed": true,
-      "basis": "quote"
-     },
-     {
-      "text": "The total approved cost of INR 180,000 is supported by the budget approval email and the itemized calculations.",
-      "role": "claim",
-      "cites": [
-       "F13",
        "C1"
       ],
       "paragraph": 2,
-      "disputed": true,
+      "disputed": false,
       "basis": "code"
      },
      {
-      "text": "Under Clause 4 of the Memorandum of Understanding signed on 20 June 2026, each party shall pay half of the approved pilot costs.",
+      "text": "Aster Labs received a transfer of INR 40,000 from Kiran Robotics on 25 October 2026.",
       "role": "claim",
       "cites": [
-       "F3",
-       "F5"
+       "F19"
       ],
       "paragraph": 2,
       "disputed": false,
       "basis": "quote"
      },
      {
-      "text": "Aster Labs sent the cost statement on 5 October 2026, and Kiran Robotics subsequently transferred INR 40,000.00 on 25 October 2026.",
+      "text": "The remaining balance still owed by Kiran Robotics is INR 50,000.",
       "role": "claim",
       "cites": [
-       "F16",
-       "F24"
+       "C2"
+      ],
+      "paragraph": 2,
+      "disputed": false,
+      "basis": "code"
+     },
+     {
+      "text": "Kiran Robotics claims they only ever approved a budget of INR 120,000, but written approval was given for INR 180,000.",
+      "role": "claim",
+      "cites": [
+       "F20",
+       "F26"
+      ],
+      "paragraph": 3,
+      "disputed": true,
+      "basis": "quote"
+     },
+     {
+      "text": "Kiran Robotics also claims they ended the pilot by phone on 14 August 2026.",
+      "role": "claim",
+      "cites": [
+       "F25"
       ],
       "paragraph": 3,
       "disputed": false,
       "basis": "quote"
      },
      {
-      "text": "Regarding the termination claim, Clause 6 requires 30 days' notice in writing, and costs approved before the pilot ends remain payable.",
+      "text": "Clause 6 states that either party may end the pilot by giving 30 days notice in writing, and costs approved before the pilot ends remain payable.",
       "role": "claim",
       "cites": [
-       "F6",
-       "F30"
+       "F5"
       ],
       "paragraph": 3,
       "disputed": false,
       "basis": "quote"
      },
      {
-      "text": "Clause 8 states that clauses 4 and 6 are legally binding on both parties.",
+      "text": "The quoted words regarding forfeiture do not appear in the official text of Section 74 of the Indian Contract Act, 1872.",
       "role": "claim",
       "cites": [
-       "F7"
-      ],
-      "paragraph": 3,
-      "disputed": false,
-      "basis": "quote"
-     },
-     {
-      "text": "Section 74 of the Indian Contract Act, 1872 provides for reasonable compensation upon breach, and the quotation regarding forfeiture cited in your message does not appear in the official text.",
-      "role": "claim",
-      "cites": [
-       "L1",
        "Q1"
       ],
       "paragraph": 3,
       "disputed": false,
-      "basis": "law"
+      "basis": "code"
+     },
+     {
+      "text": "Please pay the remaining balance of INR 50,000.",
+      "role": "request",
+      "cites": [
+       "C2"
+      ],
+      "paragraph": 4,
+      "disputed": false,
+      "basis": "code"
      },
      {
       "text": "Sincerely,",
@@ -863,56 +825,7 @@
       "basis": "none"
      }
     ],
-    "blocked": [
-     {
-      "text": "On 10 July 2026, Kiran Robotics approved the pilot budget of INR 180,000.",
-      "reason": "It uses numbers that its citations do not contain: 10, 2026.",
-      "by": "code",
-      "round": 1
-     },
-     {
-      "text": "The remaining balance owed for the approved pilot costs is INR 50,000.00.",
-      "reason": "It uses numbers that its citations do not contain: 50,000.",
-      "by": "code",
-      "round": 1
-     },
-     {
-      "text": "Clause 7 states that clauses 4 and 6 are legally binding on both parties.",
-      "reason": "It uses numbers that its citations do not contain: 7.",
-      "by": "code",
-      "round": 1
-     },
-     {
-      "text": "Please pay the remaining amount of INR 50,000.00.",
-      "reason": "It uses numbers that its citations do not contain: 50,000.",
-      "by": "code",
-      "round": 1
-     },
-     {
-      "text": "The remaining balance owed for the approved pilot costs is INR 50,000.00 after accounting for the partial transfer.",
-      "reason": "It uses numbers that its citations do not contain: 50,000.",
-      "by": "code",
-      "round": 2
-     },
-     {
-      "text": "Please pay the remaining amount of INR 50,000.00.",
-      "reason": "It uses numbers that its citations do not contain: 50,000.",
-      "by": "code",
-      "round": 2
-     },
-     {
-      "text": "The total approved cost is INR 180,000, half of which is INR 90,000, and after deducting the partial transfer of INR 40,000.00 the remaining balance is INR 50,000.",
-      "reason": "It uses numbers that its citations do not contain: 50,000, 90,000.",
-      "by": "code",
-      "round": 3
-     },
-     {
-      "text": "Please pay the remaining amount of INR 50,000.",
-      "reason": "It uses numbers that its citations do not contain: 50,000.",
-      "by": "code",
-      "round": 3
-     }
-    ],
+    "blocked": [],
     "trace": [
      [
       {
@@ -924,9 +837,10 @@
        "by": null
       },
       {
-       "text": "We are writing regarding the remaining balance for the warehouse robot pilot.",
+       "text": "Kiran Robotics approved the pilot budget of INR 180,000 on 10 July 2026.",
        "cites": [
-        "F4"
+        "F9",
+        "F20"
        ],
        "passed": true,
        "greeting": false,
@@ -934,143 +848,11 @@
        "by": null
       },
       {
-       "text": "On 10 July 2026, Kiran Robotics approved the pilot budget of INR 180,000.",
-       "cites": [
-        "F13"
-       ],
-       "passed": false,
-       "greeting": false,
-       "reason": "It uses numbers that its citations do not contain: 10, 2026.",
-       "by": "code"
-      },
-      {
-       "text": "The total approved cost of INR 180,000 is supported by the budget approval email.",
-       "cites": [
-        "F13",
-        "C1"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Under Clause 4 of the Memorandum of Understanding signed on 20 June 2026, each party shall pay half of the approved pilot costs.",
-       "cites": [
-        "F3",
-        "F5"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Aster Labs sent the cost statement on 5 October 2026, and Kiran Robotics subsequently transferred INR 40,000.00 on 25 October 2026.",
-       "cites": [
-        "F16",
-        "F24"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "The remaining balance owed for the approved pilot costs is INR 50,000.00.",
-       "cites": [
-        "C1",
-        "F24"
-       ],
-       "passed": false,
-       "greeting": false,
-       "reason": "It uses numbers that its citations do not contain: 50,000.",
-       "by": "code"
-      },
-      {
-       "text": "Regarding the termination claim, Clause 6 requires 30 days' notice in writing, and costs approved before the pilot ends remain payable.",
-       "cites": [
-        "F6",
-        "F30"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Clause 7 states that clauses 4 and 6 are legally binding on both parties.",
-       "cites": [
-        "F7"
-       ],
-       "passed": false,
-       "greeting": false,
-       "reason": "It uses numbers that its citations do not contain: 7.",
-       "by": "code"
-      },
-      {
-       "text": "Section 74 of the Indian Contract Act, 1872 provides for reasonable compensation upon breach, and the quotation regarding forfeiture cited in your message does not appear in the official text.",
-       "cites": [
-        "L1",
-        "Q1"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Please pay the remaining amount of INR 50,000.00.",
-       "cites": [
-        "C1",
-        "F24"
-       ],
-       "passed": false,
-       "greeting": false,
-       "reason": "It uses numbers that its citations do not contain: 50,000.",
-       "by": "code"
-      },
-      {
-       "text": "Sincerely,",
-       "cites": [],
-       "passed": true,
-       "greeting": true,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Aster Labs",
-       "cites": [],
-       "passed": true,
-       "greeting": true,
-       "reason": null,
-       "by": null
-      }
-     ],
-     [
-      {
-       "text": "Dear Kiran Robotics,",
-       "cites": [],
-       "passed": true,
-       "greeting": true,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "We are writing regarding the remaining balance for the warehouse robot pilot.",
-       "cites": [
-        "F4"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "On 10 July 2026, Kiran Robotics approved the pilot budget of INR 180,000 as shown in the budget approval email.",
+       "text": "Aster Labs issued a cost statement for the warehouse pilot on 5 October 2026 totaling INR 180,000.",
        "cites": [
         "F11",
-        "F13"
+        "F12",
+        "F16"
        ],
        "passed": true,
        "greeting": false,
@@ -1078,120 +860,7 @@
        "by": null
       },
       {
-       "text": "The total approved cost of INR 180,000 is supported by the budget approval email and the itemized calculations.",
-       "cites": [
-        "F13",
-        "C1"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Under Clause 4 of the Memorandum of Understanding signed on 20 June 2026, each party shall pay half of the approved pilot costs.",
-       "cites": [
-        "F3",
-        "F5"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Aster Labs sent the cost statement on 5 October 2026, and Kiran Robotics subsequently transferred INR 40,000.00 on 25 October 2026.",
-       "cites": [
-        "F16",
-        "F24"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "The remaining balance owed for the approved pilot costs is INR 50,000.00 after accounting for the partial transfer.",
-       "cites": [
-        "C1",
-        "F24"
-       ],
-       "passed": false,
-       "greeting": false,
-       "reason": "It uses numbers that its citations do not contain: 50,000.",
-       "by": "code"
-      },
-      {
-       "text": "Regarding the termination claim, Clause 6 requires 30 days' notice in writing, and costs approved before the pilot ends remain payable.",
-       "cites": [
-        "F6",
-        "F30"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Clause 8 states that clauses 4 and 6 are legally binding on both parties.",
-       "cites": [
-        "F7"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Section 74 of the Indian Contract Act, 1872 provides for reasonable compensation upon breach, and the quotation regarding forfeiture cited in your message does not appear in the official text.",
-       "cites": [
-        "L1",
-        "Q1"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Please pay the remaining amount of INR 50,000.00.",
-       "cites": [
-        "C1",
-        "F24"
-       ],
-       "passed": false,
-       "greeting": false,
-       "reason": "It uses numbers that its citations do not contain: 50,000.",
-       "by": "code"
-      },
-      {
-       "text": "Sincerely,",
-       "cites": [],
-       "passed": true,
-       "greeting": true,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Aster Labs",
-       "cites": [],
-       "passed": true,
-       "greeting": true,
-       "reason": null,
-       "by": null
-      }
-     ],
-     [
-      {
-       "text": "Dear Kiran Robotics,",
-       "cites": [],
-       "passed": true,
-       "greeting": true,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "We are writing regarding the remaining balance for the warehouse robot pilot.",
+       "text": "Each party is required to pay half of the approved pilot costs within 15 days of receiving a cost statement.",
        "cites": [
         "F4"
        ],
@@ -1201,20 +870,8 @@
        "by": null
       },
       {
-       "text": "On 10 July 2026, Kiran Robotics approved the pilot budget of INR 180,000 as shown in the budget approval email.",
+       "text": "Half of the total approved pilot costs amounts to INR 90,000.",
        "cites": [
-        "F11",
-        "F13"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "The total approved cost of INR 180,000 is supported by the budget approval email and the itemized calculations.",
-       "cites": [
-        "F13",
         "C1"
        ],
        "passed": true,
@@ -1223,9 +880,49 @@
        "by": null
       },
       {
-       "text": "Under Clause 4 of the Memorandum of Understanding signed on 20 June 2026, each party shall pay half of the approved pilot costs.",
+       "text": "Aster Labs received a transfer of INR 40,000 from Kiran Robotics on 25 October 2026.",
        "cites": [
-        "F3",
+        "F19"
+       ],
+       "passed": true,
+       "greeting": false,
+       "reason": null,
+       "by": null
+      },
+      {
+       "text": "The remaining balance still owed by Kiran Robotics is INR 50,000.",
+       "cites": [
+        "C2"
+       ],
+       "passed": true,
+       "greeting": false,
+       "reason": null,
+       "by": null
+      },
+      {
+       "text": "Kiran Robotics claims they only ever approved a budget of INR 120,000, but written approval was given for INR 180,000.",
+       "cites": [
+        "F20",
+        "F26"
+       ],
+       "passed": true,
+       "greeting": false,
+       "reason": null,
+       "by": null
+      },
+      {
+       "text": "Kiran Robotics also claims they ended the pilot by phone on 14 August 2026.",
+       "cites": [
+        "F25"
+       ],
+       "passed": true,
+       "greeting": false,
+       "reason": null,
+       "by": null
+      },
+      {
+       "text": "Clause 6 states that either party may end the pilot by giving 30 days notice in writing, and costs approved before the pilot ends remain payable.",
+       "cites": [
         "F5"
        ],
        "passed": true,
@@ -1234,54 +931,8 @@
        "by": null
       },
       {
-       "text": "Aster Labs sent the cost statement on 5 October 2026, and Kiran Robotics subsequently transferred INR 40,000.00 on 25 October 2026.",
+       "text": "The quoted words regarding forfeiture do not appear in the official text of Section 74 of the Indian Contract Act, 1872.",
        "cites": [
-        "F16",
-        "F24"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "The total approved cost is INR 180,000, half of which is INR 90,000, and after deducting the partial transfer of INR 40,000.00 the remaining balance is INR 50,000.",
-       "cites": [
-        "C1",
-        "F20",
-        "F21",
-        "F24"
-       ],
-       "passed": false,
-       "greeting": false,
-       "reason": "It uses numbers that its citations do not contain: 50,000, 90,000.",
-       "by": "code"
-      },
-      {
-       "text": "Regarding the termination claim, Clause 6 requires 30 days' notice in writing, and costs approved before the pilot ends remain payable.",
-       "cites": [
-        "F6",
-        "F30"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Clause 8 states that clauses 4 and 6 are legally binding on both parties.",
-       "cites": [
-        "F7"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Section 74 of the Indian Contract Act, 1872 provides for reasonable compensation upon breach, and the quotation regarding forfeiture cited in your message does not appear in the official text.",
-       "cites": [
-        "L1",
         "Q1"
        ],
        "passed": true,
@@ -1290,17 +941,14 @@
        "by": null
       },
       {
-       "text": "Please pay the remaining amount of INR 50,000.",
+       "text": "Please pay the remaining balance of INR 50,000.",
        "cites": [
-        "C1",
-        "F20",
-        "F21",
-        "F24"
+        "C2"
        ],
-       "passed": false,
+       "passed": true,
        "greeting": false,
-       "reason": "It uses numbers that its citations do not contain: 50,000.",
-       "by": "code"
+       "reason": null,
+       "by": null
       },
       {
        "text": "Sincerely,",
@@ -1320,7 +968,7 @@
       }
      ]
     ],
-    "removed": 2,
+    "removed": 0,
     "run": "demo-mou-2"
    },
    "letters": [
@@ -1337,67 +985,112 @@
        "basis": "none"
       },
       {
-       "text": "Under the Memorandum of Understanding signed on 20 June 2026, both parties agreed that each party shall pay half of the approved pilot costs.",
+       "text": "On 20 June 2026, Aster Labs and Kiran Robotics signed a Memorandum of Understanding regarding a warehouse robot pilot.",
        "role": "claim",
        "cites": [
-        "F3",
-        "F5"
+        "F1",
+        "F2"
        ],
        "paragraph": 2,
        "disputed": false,
        "basis": "quote"
       },
       {
-       "text": "Kiran Robotics approved the total pilot budget of INR 180,000 on 10 July 2026.",
+       "text": "Kiran Robotics approved the pilot budget of INR 180,000 on 10 July 2026.",
+       "role": "claim",
+       "cites": [
+        "F9",
+        "F16",
+        "F20"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Clause 4 specifies that each party shall pay half of the approved pilot costs within 15 days of receiving a cost statement.",
+       "role": "claim",
+       "cites": [
+        "F4"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Clause 8 states that Clauses 4 and 6 are legally binding on both parties.",
+       "role": "claim",
+       "cites": [
+        "F6"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Aster Labs issued the cost statement for the warehouse pilot on 5 October 2026 for a total of INR 180,000.",
        "role": "claim",
        "cites": [
         "F11",
-        "F13"
+        "F12",
+        "F16"
        ],
-       "paragraph": 2,
+       "paragraph": 3,
        "disputed": false,
        "basis": "quote"
       },
       {
-       "text": "Aster Labs issued the cost statement totaling INR 180,000 on 5 October 2026, setting the share payable by Kiran Robotics at half of that total.",
+       "text": "The Memorandum of Understanding does not set a deadline for issuing the cost statement after the pilot completion date.",
        "role": "claim",
        "cites": [
+        "F1",
+        "F3",
+        "F12"
+       ],
+       "paragraph": 3,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Half of the total approved pilot costs is INR 90,000.",
+       "role": "claim",
+       "cites": [
+        "C1",
         "F16",
-        "F20",
-        "F21"
+        "F17"
        ],
-       "paragraph": 2,
+       "paragraph": 3,
        "disputed": false,
-       "basis": "quote"
+       "basis": "code"
       },
       {
-       "text": "We acknowledge that Aster Labs received a transfer of INR 40,000.00 from Kiran Robotics on 25 October 2026 with the reference PILOT COSTS.",
+       "text": "On 25 October 2026, Aster Labs received a transfer of INR 40,000 from Kiran Robotics referenced as pilot costs.",
        "role": "claim",
        "cites": [
-        "F24"
+        "F19"
        ],
        "paragraph": 3,
        "disputed": false,
        "basis": "quote"
       },
       {
-       "text": "Clause 4 and Clause 6 of the agreement remain legally binding on both parties.",
+       "text": "Subtracting the received amount of INR 40,000 from the share payable leaves an outstanding balance of INR 50,000.",
        "role": "claim",
        "cites": [
-        "F6",
-        "F7"
+        "C2",
+        "C1",
+        "F19"
        ],
        "paragraph": 3,
        "disputed": false,
-       "basis": "quote"
+       "basis": "code"
       },
       {
-       "text": "Please pay the remaining unpaid amount for your share of the approved pilot costs.",
+       "text": "Please pay the remaining balance of INR 50,000 for the approved pilot costs under Clause 4.",
        "role": "request",
        "cites": [
-        "F21",
-        "F24",
-        "C1"
+        "C2",
+        "F4"
        ],
        "paragraph": 4,
        "disputed": false,
@@ -1420,20 +1113,7 @@
        "basis": "none"
       }
      ],
-     "blocked": [
-      {
-       "text": "Half of the total approved pilot costs amounts to INR 90,000, leaving a remaining unpaid balance of INR 50,000 after accounting for the partial payment.",
-       "reason": "It uses numbers that its citations do not contain: 50,000, 90,000.",
-       "by": "code",
-       "round": 1
-      },
-      {
-       "text": "Please pay the remaining balance of INR 50,000 for your share of the approved pilot costs.",
-       "reason": "It uses numbers that its citations do not contain: 50,000.",
-       "by": "code",
-       "round": 1
-      }
-     ],
+     "blocked": [],
      "trace": [
       [
        {
@@ -1445,10 +1125,10 @@
         "by": null
        },
        {
-        "text": "Under the Memorandum of Understanding signed on 20 June 2026, both parties agreed that each party shall pay half of the approved pilot costs.",
+        "text": "On 20 June 2026, Aster Labs and Kiran Robotics signed a Memorandum of Understanding regarding a warehouse robot pilot.",
         "cites": [
-         "F3",
-         "F5"
+         "F1",
+         "F2"
         ],
         "passed": true,
         "greeting": false,
@@ -1456,10 +1136,43 @@
         "by": null
        },
        {
-        "text": "Kiran Robotics approved the total pilot budget of INR 180,000 on 10 July 2026.",
+        "text": "Kiran Robotics approved the pilot budget of INR 180,000 on 10 July 2026.",
+        "cites": [
+         "F9",
+         "F16",
+         "F20"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Clause 4 specifies that each party shall pay half of the approved pilot costs within 15 days of receiving a cost statement.",
+        "cites": [
+         "F4"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Clause 8 states that Clauses 4 and 6 are legally binding on both parties.",
+        "cites": [
+         "F6"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Aster Labs issued the cost statement for the warehouse pilot on 5 October 2026 for a total of INR 180,000.",
         "cites": [
          "F11",
-         "F13"
+         "F12",
+         "F16"
         ],
         "passed": true,
         "greeting": false,
@@ -1467,94 +1180,11 @@
         "by": null
        },
        {
-        "text": "Aster Labs issued the cost statement totaling INR 180,000 on 5 October 2026, setting the share payable by Kiran Robotics at half of that total.",
+        "text": "The Memorandum of Understanding does not set a deadline for issuing the cost statement after the pilot completion date.",
         "cites": [
-         "F16",
-         "F20",
-         "F21"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "We acknowledge that Aster Labs received a transfer of INR 40,000.00 from Kiran Robotics on 25 October 2026 with the reference PILOT COSTS.",
-        "cites": [
-         "F24"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Half of the total approved pilot costs amounts to INR 90,000, leaving a remaining unpaid balance of INR 50,000 after accounting for the partial payment.",
-        "cites": [
-         "F20",
-         "F21",
-         "F24",
-         "C1"
-        ],
-        "passed": false,
-        "greeting": false,
-        "reason": "It uses numbers that its citations do not contain: 50,000, 90,000.",
-        "by": "code"
-       },
-       {
-        "text": "Clause 4 and Clause 6 of the agreement remain legally binding on both parties.",
-        "cites": [
-         "F6",
-         "F7"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Please pay the remaining balance of INR 50,000 for your share of the approved pilot costs.",
-        "cites": [
-         "F21",
-         "F24",
-         "C1"
-        ],
-        "passed": false,
-        "greeting": false,
-        "reason": "It uses numbers that its citations do not contain: 50,000.",
-        "by": "code"
-       },
-       {
-        "text": "Sincerely,",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Aster Labs",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       }
-      ],
-      [
-       {
-        "text": "Dear Kiran Robotics,",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Under the Memorandum of Understanding signed on 20 June 2026, both parties agreed that each party shall pay half of the approved pilot costs.",
-        "cites": [
+         "F1",
          "F3",
-         "F5"
+         "F12"
         ],
         "passed": true,
         "greeting": false,
@@ -1562,22 +1192,11 @@
         "by": null
        },
        {
-        "text": "Kiran Robotics approved the total pilot budget of INR 180,000 on 10 July 2026.",
+        "text": "Half of the total approved pilot costs is INR 90,000.",
         "cites": [
-         "F11",
-         "F13"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Aster Labs issued the cost statement totaling INR 180,000 on 5 October 2026, setting the share payable by Kiran Robotics at half of that total.",
-        "cites": [
+         "C1",
          "F16",
-         "F20",
-         "F21"
+         "F17"
         ],
         "passed": true,
         "greeting": false,
@@ -1585,9 +1204,9 @@
         "by": null
        },
        {
-        "text": "We acknowledge that Aster Labs received a transfer of INR 40,000.00 from Kiran Robotics on 25 October 2026 with the reference PILOT COSTS.",
+        "text": "On 25 October 2026, Aster Labs received a transfer of INR 40,000 from Kiran Robotics referenced as pilot costs.",
         "cites": [
-         "F24"
+         "F19"
         ],
         "passed": true,
         "greeting": false,
@@ -1595,10 +1214,11 @@
         "by": null
        },
        {
-        "text": "Clause 4 and Clause 6 of the agreement remain legally binding on both parties.",
+        "text": "Subtracting the received amount of INR 40,000 from the share payable leaves an outstanding balance of INR 50,000.",
         "cites": [
-         "F6",
-         "F7"
+         "C2",
+         "C1",
+         "F19"
         ],
         "passed": true,
         "greeting": false,
@@ -1606,11 +1226,10 @@
         "by": null
        },
        {
-        "text": "Please pay the remaining unpaid amount for your share of the approved pilot costs.",
+        "text": "Please pay the remaining balance of INR 50,000 for the approved pilot costs under Clause 4.",
         "cites": [
-         "F21",
-         "F24",
-         "C1"
+         "C2",
+         "F4"
         ],
         "passed": true,
         "greeting": false,
@@ -1640,7 +1259,7 @@
     },
     {
      "version": 2,
-     "subject": "Outstanding Pilot Costs",
+     "subject": "Payment of remaining approved pilot costs",
      "sentences": [
       {
        "text": "Dear Kiran Robotics,",
@@ -1651,7 +1270,30 @@
        "basis": "none"
       },
       {
-       "text": "We are writing regarding the remaining balance for the warehouse robot pilot.",
+       "text": "Kiran Robotics approved the pilot budget of INR 180,000 on 10 July 2026.",
+       "role": "claim",
+       "cites": [
+        "F9",
+        "F20"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Aster Labs issued a cost statement for the warehouse pilot on 5 October 2026 totaling INR 180,000.",
+       "role": "claim",
+       "cites": [
+        "F11",
+        "F12",
+        "F16"
+       ],
+       "paragraph": 2,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "Each party is required to pay half of the approved pilot costs within 15 days of receiving a cost statement.",
        "role": "claim",
        "cites": [
         "F4"
@@ -1661,80 +1303,85 @@
        "basis": "quote"
       },
       {
-       "text": "On 10 July 2026, Kiran Robotics approved the pilot budget of INR 180,000 as shown in the budget approval email.",
+       "text": "Half of the total approved pilot costs amounts to INR 90,000.",
        "role": "claim",
        "cites": [
-        "F11",
-        "F13"
-       ],
-       "paragraph": 2,
-       "disputed": true,
-       "basis": "quote"
-      },
-      {
-       "text": "The total approved cost of INR 180,000 is supported by the budget approval email and the itemized calculations.",
-       "role": "claim",
-       "cites": [
-        "F13",
         "C1"
        ],
        "paragraph": 2,
-       "disputed": true,
+       "disputed": false,
        "basis": "code"
       },
       {
-       "text": "Under Clause 4 of the Memorandum of Understanding signed on 20 June 2026, each party shall pay half of the approved pilot costs.",
+       "text": "Aster Labs received a transfer of INR 40,000 from Kiran Robotics on 25 October 2026.",
        "role": "claim",
        "cites": [
-        "F3",
-        "F5"
+        "F19"
        ],
        "paragraph": 2,
        "disputed": false,
        "basis": "quote"
       },
       {
-       "text": "Aster Labs sent the cost statement on 5 October 2026, and Kiran Robotics subsequently transferred INR 40,000.00 on 25 October 2026.",
+       "text": "The remaining balance still owed by Kiran Robotics is INR 50,000.",
        "role": "claim",
        "cites": [
-        "F16",
-        "F24"
+        "C2"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "code"
+      },
+      {
+       "text": "Kiran Robotics claims they only ever approved a budget of INR 120,000, but written approval was given for INR 180,000.",
+       "role": "claim",
+       "cites": [
+        "F20",
+        "F26"
+       ],
+       "paragraph": 3,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "Kiran Robotics also claims they ended the pilot by phone on 14 August 2026.",
+       "role": "claim",
+       "cites": [
+        "F25"
        ],
        "paragraph": 3,
        "disputed": false,
        "basis": "quote"
       },
       {
-       "text": "Regarding the termination claim, Clause 6 requires 30 days' notice in writing, and costs approved before the pilot ends remain payable.",
+       "text": "Clause 6 states that either party may end the pilot by giving 30 days notice in writing, and costs approved before the pilot ends remain payable.",
        "role": "claim",
        "cites": [
-        "F6",
-        "F30"
+        "F5"
        ],
        "paragraph": 3,
        "disputed": false,
        "basis": "quote"
       },
       {
-       "text": "Clause 8 states that clauses 4 and 6 are legally binding on both parties.",
+       "text": "The quoted words regarding forfeiture do not appear in the official text of Section 74 of the Indian Contract Act, 1872.",
        "role": "claim",
        "cites": [
-        "F7"
-       ],
-       "paragraph": 3,
-       "disputed": false,
-       "basis": "quote"
-      },
-      {
-       "text": "Section 74 of the Indian Contract Act, 1872 provides for reasonable compensation upon breach, and the quotation regarding forfeiture cited in your message does not appear in the official text.",
-       "role": "claim",
-       "cites": [
-        "L1",
         "Q1"
        ],
        "paragraph": 3,
        "disputed": false,
-       "basis": "law"
+       "basis": "code"
+      },
+      {
+       "text": "Please pay the remaining balance of INR 50,000.",
+       "role": "request",
+       "cites": [
+        "C2"
+       ],
+       "paragraph": 4,
+       "disputed": false,
+       "basis": "code"
       },
       {
        "text": "Sincerely,",
@@ -1753,56 +1400,7 @@
        "basis": "none"
       }
      ],
-     "blocked": [
-      {
-       "text": "On 10 July 2026, Kiran Robotics approved the pilot budget of INR 180,000.",
-       "reason": "It uses numbers that its citations do not contain: 10, 2026.",
-       "by": "code",
-       "round": 1
-      },
-      {
-       "text": "The remaining balance owed for the approved pilot costs is INR 50,000.00.",
-       "reason": "It uses numbers that its citations do not contain: 50,000.",
-       "by": "code",
-       "round": 1
-      },
-      {
-       "text": "Clause 7 states that clauses 4 and 6 are legally binding on both parties.",
-       "reason": "It uses numbers that its citations do not contain: 7.",
-       "by": "code",
-       "round": 1
-      },
-      {
-       "text": "Please pay the remaining amount of INR 50,000.00.",
-       "reason": "It uses numbers that its citations do not contain: 50,000.",
-       "by": "code",
-       "round": 1
-      },
-      {
-       "text": "The remaining balance owed for the approved pilot costs is INR 50,000.00 after accounting for the partial transfer.",
-       "reason": "It uses numbers that its citations do not contain: 50,000.",
-       "by": "code",
-       "round": 2
-      },
-      {
-       "text": "Please pay the remaining amount of INR 50,000.00.",
-       "reason": "It uses numbers that its citations do not contain: 50,000.",
-       "by": "code",
-       "round": 2
-      },
-      {
-       "text": "The total approved cost is INR 180,000, half of which is INR 90,000, and after deducting the partial transfer of INR 40,000.00 the remaining balance is INR 50,000.",
-       "reason": "It uses numbers that its citations do not contain: 50,000, 90,000.",
-       "by": "code",
-       "round": 3
-      },
-      {
-       "text": "Please pay the remaining amount of INR 50,000.",
-       "reason": "It uses numbers that its citations do not contain: 50,000.",
-       "by": "code",
-       "round": 3
-      }
-     ],
+     "blocked": [],
      "trace": [
       [
        {
@@ -1814,9 +1412,10 @@
         "by": null
        },
        {
-        "text": "We are writing regarding the remaining balance for the warehouse robot pilot.",
+        "text": "Kiran Robotics approved the pilot budget of INR 180,000 on 10 July 2026.",
         "cites": [
-         "F4"
+         "F9",
+         "F20"
         ],
         "passed": true,
         "greeting": false,
@@ -1824,143 +1423,11 @@
         "by": null
        },
        {
-        "text": "On 10 July 2026, Kiran Robotics approved the pilot budget of INR 180,000.",
-        "cites": [
-         "F13"
-        ],
-        "passed": false,
-        "greeting": false,
-        "reason": "It uses numbers that its citations do not contain: 10, 2026.",
-        "by": "code"
-       },
-       {
-        "text": "The total approved cost of INR 180,000 is supported by the budget approval email.",
-        "cites": [
-         "F13",
-         "C1"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Under Clause 4 of the Memorandum of Understanding signed on 20 June 2026, each party shall pay half of the approved pilot costs.",
-        "cites": [
-         "F3",
-         "F5"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Aster Labs sent the cost statement on 5 October 2026, and Kiran Robotics subsequently transferred INR 40,000.00 on 25 October 2026.",
-        "cites": [
-         "F16",
-         "F24"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "The remaining balance owed for the approved pilot costs is INR 50,000.00.",
-        "cites": [
-         "C1",
-         "F24"
-        ],
-        "passed": false,
-        "greeting": false,
-        "reason": "It uses numbers that its citations do not contain: 50,000.",
-        "by": "code"
-       },
-       {
-        "text": "Regarding the termination claim, Clause 6 requires 30 days' notice in writing, and costs approved before the pilot ends remain payable.",
-        "cites": [
-         "F6",
-         "F30"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Clause 7 states that clauses 4 and 6 are legally binding on both parties.",
-        "cites": [
-         "F7"
-        ],
-        "passed": false,
-        "greeting": false,
-        "reason": "It uses numbers that its citations do not contain: 7.",
-        "by": "code"
-       },
-       {
-        "text": "Section 74 of the Indian Contract Act, 1872 provides for reasonable compensation upon breach, and the quotation regarding forfeiture cited in your message does not appear in the official text.",
-        "cites": [
-         "L1",
-         "Q1"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Please pay the remaining amount of INR 50,000.00.",
-        "cites": [
-         "C1",
-         "F24"
-        ],
-        "passed": false,
-        "greeting": false,
-        "reason": "It uses numbers that its citations do not contain: 50,000.",
-        "by": "code"
-       },
-       {
-        "text": "Sincerely,",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Aster Labs",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       }
-      ],
-      [
-       {
-        "text": "Dear Kiran Robotics,",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "We are writing regarding the remaining balance for the warehouse robot pilot.",
-        "cites": [
-         "F4"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "On 10 July 2026, Kiran Robotics approved the pilot budget of INR 180,000 as shown in the budget approval email.",
+        "text": "Aster Labs issued a cost statement for the warehouse pilot on 5 October 2026 totaling INR 180,000.",
         "cites": [
          "F11",
-         "F13"
+         "F12",
+         "F16"
         ],
         "passed": true,
         "greeting": false,
@@ -1968,120 +1435,7 @@
         "by": null
        },
        {
-        "text": "The total approved cost of INR 180,000 is supported by the budget approval email and the itemized calculations.",
-        "cites": [
-         "F13",
-         "C1"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Under Clause 4 of the Memorandum of Understanding signed on 20 June 2026, each party shall pay half of the approved pilot costs.",
-        "cites": [
-         "F3",
-         "F5"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Aster Labs sent the cost statement on 5 October 2026, and Kiran Robotics subsequently transferred INR 40,000.00 on 25 October 2026.",
-        "cites": [
-         "F16",
-         "F24"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "The remaining balance owed for the approved pilot costs is INR 50,000.00 after accounting for the partial transfer.",
-        "cites": [
-         "C1",
-         "F24"
-        ],
-        "passed": false,
-        "greeting": false,
-        "reason": "It uses numbers that its citations do not contain: 50,000.",
-        "by": "code"
-       },
-       {
-        "text": "Regarding the termination claim, Clause 6 requires 30 days' notice in writing, and costs approved before the pilot ends remain payable.",
-        "cites": [
-         "F6",
-         "F30"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Clause 8 states that clauses 4 and 6 are legally binding on both parties.",
-        "cites": [
-         "F7"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Section 74 of the Indian Contract Act, 1872 provides for reasonable compensation upon breach, and the quotation regarding forfeiture cited in your message does not appear in the official text.",
-        "cites": [
-         "L1",
-         "Q1"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Please pay the remaining amount of INR 50,000.00.",
-        "cites": [
-         "C1",
-         "F24"
-        ],
-        "passed": false,
-        "greeting": false,
-        "reason": "It uses numbers that its citations do not contain: 50,000.",
-        "by": "code"
-       },
-       {
-        "text": "Sincerely,",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Aster Labs",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       }
-      ],
-      [
-       {
-        "text": "Dear Kiran Robotics,",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "We are writing regarding the remaining balance for the warehouse robot pilot.",
+        "text": "Each party is required to pay half of the approved pilot costs within 15 days of receiving a cost statement.",
         "cites": [
          "F4"
         ],
@@ -2091,20 +1445,8 @@
         "by": null
        },
        {
-        "text": "On 10 July 2026, Kiran Robotics approved the pilot budget of INR 180,000 as shown in the budget approval email.",
+        "text": "Half of the total approved pilot costs amounts to INR 90,000.",
         "cites": [
-         "F11",
-         "F13"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "The total approved cost of INR 180,000 is supported by the budget approval email and the itemized calculations.",
-        "cites": [
-         "F13",
          "C1"
         ],
         "passed": true,
@@ -2113,9 +1455,49 @@
         "by": null
        },
        {
-        "text": "Under Clause 4 of the Memorandum of Understanding signed on 20 June 2026, each party shall pay half of the approved pilot costs.",
+        "text": "Aster Labs received a transfer of INR 40,000 from Kiran Robotics on 25 October 2026.",
         "cites": [
-         "F3",
+         "F19"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "The remaining balance still owed by Kiran Robotics is INR 50,000.",
+        "cites": [
+         "C2"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Kiran Robotics claims they only ever approved a budget of INR 120,000, but written approval was given for INR 180,000.",
+        "cites": [
+         "F20",
+         "F26"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Kiran Robotics also claims they ended the pilot by phone on 14 August 2026.",
+        "cites": [
+         "F25"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Clause 6 states that either party may end the pilot by giving 30 days notice in writing, and costs approved before the pilot ends remain payable.",
+        "cites": [
          "F5"
         ],
         "passed": true,
@@ -2124,54 +1506,8 @@
         "by": null
        },
        {
-        "text": "Aster Labs sent the cost statement on 5 October 2026, and Kiran Robotics subsequently transferred INR 40,000.00 on 25 October 2026.",
+        "text": "The quoted words regarding forfeiture do not appear in the official text of Section 74 of the Indian Contract Act, 1872.",
         "cites": [
-         "F16",
-         "F24"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "The total approved cost is INR 180,000, half of which is INR 90,000, and after deducting the partial transfer of INR 40,000.00 the remaining balance is INR 50,000.",
-        "cites": [
-         "C1",
-         "F20",
-         "F21",
-         "F24"
-        ],
-        "passed": false,
-        "greeting": false,
-        "reason": "It uses numbers that its citations do not contain: 50,000, 90,000.",
-        "by": "code"
-       },
-       {
-        "text": "Regarding the termination claim, Clause 6 requires 30 days' notice in writing, and costs approved before the pilot ends remain payable.",
-        "cites": [
-         "F6",
-         "F30"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Clause 8 states that clauses 4 and 6 are legally binding on both parties.",
-        "cites": [
-         "F7"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Section 74 of the Indian Contract Act, 1872 provides for reasonable compensation upon breach, and the quotation regarding forfeiture cited in your message does not appear in the official text.",
-        "cites": [
-         "L1",
          "Q1"
         ],
         "passed": true,
@@ -2180,17 +1516,14 @@
         "by": null
        },
        {
-        "text": "Please pay the remaining amount of INR 50,000.",
+        "text": "Please pay the remaining balance of INR 50,000.",
         "cites": [
-         "C1",
-         "F20",
-         "F21",
-         "F24"
+         "C2"
         ],
-        "passed": false,
+        "passed": true,
         "greeting": false,
-        "reason": "It uses numbers that its citations do not contain: 50,000.",
-        "by": "code"
+        "reason": null,
+        "by": null
        },
        {
         "text": "Sincerely,",
@@ -2210,7 +1543,7 @@
        }
       ]
      ],
-     "removed": 2,
+     "removed": 0,
      "run": "demo-mou-2"
     }
    ],
@@ -2232,6 +1565,8 @@
      ],
      "facts_added": [
       "C1",
+      "C2",
+      "C3",
       "F1",
       "F2",
       "F3",
@@ -2251,11 +1586,7 @@
       "F17",
       "F18",
       "F19",
-      "F20",
-      "F21",
-      "F22",
-      "F23",
-      "F24"
+      "F20"
      ],
      "facts_retired": [],
      "contradictions_added": [],
@@ -2267,15 +1598,14 @@
       "D5"
      ],
      "facts_added": [
+      "F21",
+      "F22",
+      "F23",
+      "F24",
       "F25",
       "F26",
       "F27",
       "F28",
-      "F29",
-      "F30",
-      "F31",
-      "F32",
-      "F33",
       "L1",
       "Q1"
      ],
@@ -2295,13 +1625,13 @@
     "D5"
    ],
    "recorded": {
-    "at": "2026-12-29T15:27:41+00:00",
+    "at": "2026-12-29T15:40:46+00:00",
     "models": [
      "gemini-3.5-flash-lite"
     ]
    }
   },
-  "created_at": "2026-12-29T15:24:36+00:00"
+  "created_at": "2026-12-29T15:37:48+00:00"
  },
  "documents": [
   {
@@ -2309,35 +1639,35 @@
    "label": "D1",
    "name": "Memorandum of Understanding",
    "text": "FICTIONAL SAMPLE DOCUMENT\nMemorandum of Understanding (extract)\nBetween Aster Labs and Kiran Robotics, signed 20 June 2026.\nClause 1. The parties will run a warehouse robot pilot from 1 July 2026 to 30 September 2026.\nClause 4. Each party shall pay half of the approved pilot costs within 15 days of receiving a cost statement.\nClause 6. Either party may end the pilot by giving 30 days' notice in writing. Costs approved before the pilot ends remain payable.\nClause 8. This MoU does not create a partnership. Clauses 4 and 6 are legally binding on both parties.",
-   "created_at": "2026-12-29T15:24:36+00:00"
+   "created_at": "2026-12-29T15:37:48+00:00"
   },
   {
    "case_id": "demo-mou",
    "label": "D2",
    "name": "Budget approval email",
    "text": "FICTIONAL SAMPLE DOCUMENT\nFrom: Kiran Robotics\nTo: Aster Labs\nDate: 10 July 2026\nSubject: Pilot budget\n\nWe approve the pilot budget of INR 180,000. Please go ahead with setup.",
-   "created_at": "2026-12-29T15:24:36+00:00"
+   "created_at": "2026-12-29T15:37:48+00:00"
   },
   {
    "case_id": "demo-mou",
    "label": "D3",
    "name": "Cost statement",
    "text": "FICTIONAL SAMPLE DOCUMENT\nAster Labs, cost statement for the warehouse pilot\nDate: 5 October 2026\nSite setup: INR 60,000\nSensors: INR 85,000\nSafety training: INR 35,000\nTotal: INR 180,000\nShare payable by Kiran Robotics: half of the total",
-   "created_at": "2026-12-29T15:24:36+00:00"
+   "created_at": "2026-12-29T15:37:48+00:00"
   },
   {
    "case_id": "demo-mou",
    "label": "D4",
    "name": "Bank entry",
    "text": "FICTIONAL SAMPLE DOCUMENT\nAccount of Aster Labs, selected entry\n25/10/2026  Transfer from KIRAN ROBOTICS  ref PILOT COSTS  Credit INR 40,000.00",
-   "created_at": "2026-12-29T15:24:36+00:00"
+   "created_at": "2026-12-29T15:37:48+00:00"
   },
   {
    "case_id": "demo-mou",
    "label": "D5",
    "name": "Partner's reply email",
    "text": "FICTIONAL SAMPLE DOCUMENT\nFrom: Kiran Robotics\nTo: Aster Labs\nDate: 12 November 2026\nSubject: Re: Pilot costs\n\nWe ended the pilot by phone on 14 August 2026, so later costs are not ours.\nWe only ever approved a budget of INR 120,000.\nAn MoU is never binding. Section 74 of the Indian Contract Act, 1872 also says \"a party that asks for payment forfeits every amount already received\".\nWe will not pay anything more.",
-   "created_at": "2026-12-29T15:25:47+00:00"
+   "created_at": "2026-12-29T15:39:28+00:00"
   }
  ],
  "runs": [
@@ -2354,14 +1684,14 @@
     "gaps_closed": []
    },
    "usage": {
-    "calls": 12,
-    "input_tokens": 28591,
-    "output_tokens": 4048,
+    "calls": 14,
+    "input_tokens": 41149,
+    "output_tokens": 3428,
     "models": [
      "gemini-3.5-flash-lite"
     ]
    },
-   "created_at": "2026-12-29T15:24:36+00:00"
+   "created_at": "2026-12-29T15:37:48+00:00"
   },
   {
    "id": "demo-mou-2",
@@ -2397,24 +1727,22 @@
      "F18",
      "F19",
      "F20",
-     "F21",
-     "F22",
-     "F23",
-     "F24",
-     "C1"
+     "C1",
+     "C2",
+     "C3"
     ],
     "contradictions": [],
     "gaps_closed": []
    },
    "usage": {
-    "calls": 20,
-    "input_tokens": 75616,
-    "output_tokens": 5156,
+    "calls": 13,
+    "input_tokens": 49446,
+    "output_tokens": 2981,
     "models": [
      "gemini-3.5-flash-lite"
     ]
    },
-   "created_at": "2026-12-29T15:25:47+00:00"
+   "created_at": "2026-12-29T15:39:28+00:00"
   }
  ],
  "events": [
@@ -2424,16 +1752,16 @@
    "payload": {
     "stage": "investigate"
    },
-   "at": "2026-12-29T15:24:36+00:00"
+   "at": "2026-12-29T15:37:48+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 2.38,
+    "seconds": 6.7,
     "input_tokens": 953,
-    "output_tokens": 68,
+    "output_tokens": 92,
     "output": null,
     "tools": [
      "read_document",
@@ -2442,7 +1770,7 @@
      "read_document"
     ]
    },
-   "at": "2026-12-29T15:24:39+00:00"
+   "at": "2026-12-29T15:37:55+00:00"
   },
   {
    "run_id": "demo-mou-1",
@@ -2451,7 +1779,7 @@
     "id": "D1",
     "text": "Memorandum of Understanding"
    },
-   "at": "2026-12-29T15:24:39+00:00"
+   "at": "2026-12-29T15:37:55+00:00"
   },
   {
    "run_id": "demo-mou-1",
@@ -2460,7 +1788,7 @@
     "id": "D2",
     "text": "Budget approval email"
    },
-   "at": "2026-12-29T15:24:39+00:00"
+   "at": "2026-12-29T15:37:55+00:00"
   },
   {
    "run_id": "demo-mou-1",
@@ -2469,7 +1797,7 @@
     "id": "D3",
     "text": "Cost statement"
    },
-   "at": "2026-12-29T15:24:39+00:00"
+   "at": "2026-12-29T15:37:55+00:00"
   },
   {
    "run_id": "demo-mou-1",
@@ -2478,30 +1806,18 @@
     "id": "D4",
     "text": "Bank entry"
    },
-   "at": "2026-12-29T15:24:39+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "retry",
-   "payload": {
-    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
-   },
-   "at": "2026-12-29T15:24:43+00:00"
+   "at": "2026-12-29T15:37:55+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 3.95,
-    "input_tokens": 1553,
-    "output_tokens": 1501,
+    "seconds": 9.61,
+    "input_tokens": 1561,
+    "output_tokens": 1440,
     "output": null,
     "tools": [
-     "record_fact",
-     "record_fact",
-     "record_fact",
-     "record_fact",
      "record_fact",
      "record_fact",
      "record_fact",
@@ -2524,246 +1840,234 @@
      "record_fact"
     ]
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F1",
-    "text": "The Memorandum of Understanding is a fictional sample document."
+    "text": "The document is an extract from a Memorandum of Understanding."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F2",
-    "text": "The document is an extract of a Memorandum of Understanding."
+    "text": "The Memorandum of Understanding was signed between Aster Labs and Kiran Robotics on 20 June 2026."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F3",
-    "text": "The Memorandum of Understanding is between Aster Labs and Kiran Robotics and was signed on 20 June 2026."
+    "text": "Clause 1 states the parties will run a warehouse robot pilot from 1 July 2026 to 30 September 2026."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F4",
-    "text": "Clause 1 states that the parties will run a warehouse robot pilot from 1 July 2026 to 30 September 2026."
+    "text": "Clause 4 states each party shall pay half of the approved pilot costs within 15 days of receiving a cost statement."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F5",
-    "text": "Clause 4 states that each party shall pay half of the approved pilot costs within 15 days of receiving a cost statement."
+    "text": "Clause 6 states either party may end the pilot by giving 30 days' notice in writing, and costs approved before the pilot ends remain payable."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F6",
-    "text": "Clause 6 states that either party may end the pilot by giving 30 days' notice in writing, and costs approved before the pilot ends remain payable."
+    "text": "Clause 8 states the MoU does not create a partnership, but Clauses 4 and 6 are legally binding on both parties."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F7",
-    "text": "Clause 8 states that the MoU does not create a partnership and that clauses 4 and 6 are legally binding on both parties."
+    "text": "The budget approval email is from Kiran Robotics."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F8",
-    "text": "The budget approval email is a fictional sample document."
+    "text": "The budget approval email is to Aster Labs."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F9",
-    "text": "The budget approval email is from Kiran Robotics."
+    "text": "The budget approval email is dated 10 July 2026."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F10",
-    "text": "The budget approval email is to Aster Labs."
+    "text": "The subject of the email is Pilot budget."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
+  },
+  {
+   "run_id": "demo-mou-1",
+   "kind": "rejected",
+   "payload": {
+    "tool": "record_fact",
+    "text": "The statement uses numbers the quote does not contain: 10, 2,026. Leave them out, or quote the line that has them. Then record the fact again."
+   },
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F11",
-    "text": "The budget approval email is dated 10 July 2026."
+    "text": "The document is a cost statement for the warehouse pilot from Aster Labs."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F12",
-    "text": "The subject of the budget approval email is Pilot budget."
+    "text": "The cost statement is dated 5 October 2026."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F13",
-    "text": "Kiran Robotics states that they approve the pilot budget of INR 180,000 and asks Aster Labs to go ahead with setup."
+    "text": "The site setup cost in the cost statement is INR 60,000."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F14",
-    "text": "The cost statement is a fictional sample document."
+    "text": "The sensors cost in the cost statement is INR 85,000."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F15",
-    "text": "The cost statement is from Aster Labs for the warehouse pilot."
+    "text": "The safety training cost in the cost statement is INR 35,000."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F16",
-    "text": "The cost statement is dated 5 October 2026."
+    "text": "The total cost in the cost statement is INR 180,000."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F17",
-    "text": "The cost statement lists site setup as INR 60,000."
+    "text": "The cost statement states the share payable by Kiran Robotics is half of the total."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F18",
-    "text": "The cost statement lists sensors as INR 85,000."
+    "text": "The document is a selected bank entry from the account of Aster Labs."
    },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "record_fact",
    "payload": {
     "id": "F19",
-    "text": "The cost statement lists safety training as INR 35,000."
+    "text": "On 25 October 2026, Aster Labs received a transfer of INR 40,000.00 from Kiran Robotics referenced as PILOT COSTS."
    },
-   "at": "2026-12-29T15:24:49+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "record_fact",
-   "payload": {
-    "id": "F20",
-    "text": "The cost statement totals INR 180,000."
-   },
-   "at": "2026-12-29T15:24:49+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "record_fact",
-   "payload": {
-    "id": "F21",
-    "text": "The cost statement states that the share payable by Kiran Robotics is half of the total."
-   },
-   "at": "2026-12-29T15:24:49+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "record_fact",
-   "payload": {
-    "id": "F22",
-    "text": "The bank entry is a fictional sample document."
-   },
-   "at": "2026-12-29T15:24:49+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "record_fact",
-   "payload": {
-    "id": "F23",
-    "text": "The bank entry is from the account of Aster Labs."
-   },
-   "at": "2026-12-29T15:24:49+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "record_fact",
-   "payload": {
-    "id": "F24",
-    "text": "On 25 October 2026, Aster Labs received a transfer of INR 40,000.00 from Kiran Robotics with reference PILOT COSTS."
-   },
-   "at": "2026-12-29T15:24:49+00:00"
+   "at": "2026-12-29T15:38:04+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 2.85,
-    "input_tokens": 4185,
-    "output_tokens": 52,
+    "seconds": 6.49,
+    "input_tokens": 3975,
+    "output_tokens": 116,
+    "output": null,
+    "tools": [
+     "record_fact"
+    ]
+   },
+   "at": "2026-12-29T15:38:11+00:00"
+  },
+  {
+   "run_id": "demo-mou-1",
+   "kind": "record_fact",
+   "payload": {
+    "id": "F20",
+    "text": "Kiran Robotics approved the pilot budget of INR 180,000 on 10 July 2026 and told Aster Labs to go ahead with setup."
+   },
+   "at": "2026-12-29T15:38:11+00:00"
+  },
+  {
+   "run_id": "demo-mou-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 9.39,
+    "input_tokens": 4159,
+    "output_tokens": 44,
     "output": null,
     "tools": [
      "finish"
     ]
    },
-   "at": "2026-12-29T15:24:53+00:00"
+   "at": "2026-12-29T15:38:20+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "finish",
    "payload": {
-    "text": "All documents (D1 through D4) have been fully reviewed and their contents recorded into the ledger. The ledger covers the MoU terms, budget approval, cost statement, and bank payment entry."
+    "text": "All documents have been thoroughly reviewed and all relevant facts regarding the MoU, budget approval, cost statement, and bank transfer have been successfully recorded in the ledger."
    },
-   "at": "2026-12-29T15:24:53+00:00"
+   "at": "2026-12-29T15:38:20+00:00"
   },
   {
    "run_id": "demo-mou-1",
@@ -2771,91 +2075,163 @@
    "payload": {
     "stage": "examine"
    },
-   "at": "2026-12-29T15:24:53+00:00"
+   "at": "2026-12-29T15:38:20+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 3.07,
-    "input_tokens": 3536,
-    "output_tokens": 34,
+    "seconds": 9.04,
+    "input_tokens": 3650,
+    "output_tokens": 28,
     "output": null,
     "tools": [
      "calculate"
     ]
    },
-   "at": "2026-12-29T15:24:57+00:00"
+   "at": "2026-12-29T15:38:29+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "calculate",
    "payload": {
     "id": "C1",
-    "text": "60,000 + 85,000 + 35,000 = 180,000 INR"
+    "text": "Half of 180,000 = 90,000 INR"
    },
-   "at": "2026-12-29T15:24:57+00:00"
+   "at": "2026-12-29T15:38:29+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 13.58,
-    "input_tokens": 3631,
-    "output_tokens": 22,
+    "seconds": 7.1,
+    "input_tokens": 3726,
+    "output_tokens": 27,
     "output": null,
     "tools": [
      "calculate"
     ]
    },
-   "at": "2026-12-29T15:25:12+00:00"
+   "at": "2026-12-29T15:38:36+00:00"
+  },
+  {
+   "run_id": "demo-mou-1",
+   "kind": "calculate",
+   "payload": {
+    "id": "C2",
+    "text": "90,000 - 40,000 = 50,000 INR"
+   },
+   "at": "2026-12-29T15:38:36+00:00"
+  },
+  {
+   "run_id": "demo-mou-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 6.81,
+    "input_tokens": 3805,
+    "output_tokens": 31,
+    "output": null,
+    "tools": [
+     " calculate"
+    ]
+   },
+   "at": "2026-12-29T15:38:43+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "rejected",
    "payload": {
-    "tool": "calculate",
-    "text": "sum needs at least two facts with amounts."
+    "tool": " calculate",
+    "text": "There is no tool called  calculate."
    },
-   "at": "2026-12-29T15:25:12+00:00"
+   "at": "2026-12-29T15:38:43+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 1.09,
-    "input_tokens": 3678,
-    "output_tokens": 304,
+    "seconds": 0.8,
+    "input_tokens": 3859,
+    "output_tokens": 30,
+    "output": null,
+    "tools": [
+     "calculate"
+    ]
+   },
+   "at": "2026-12-29T15:38:44+00:00"
+  },
+  {
+   "run_id": "demo-mou-1",
+   "kind": "calculate",
+   "payload": {
+    "id": "C3",
+    "text": "20 days from 2026-10-05 to 2026-10-25"
+   },
+   "at": "2026-12-29T15:38:44+00:00"
+  },
+  {
+   "run_id": "demo-mou-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 2.03,
+    "input_tokens": 3945,
+    "output_tokens": 51,
+    "output": null,
+    "tools": [
+     "check_quotation"
+    ]
+   },
+   "at": "2026-12-29T15:38:49+00:00"
+  },
+  {
+   "run_id": "demo-mou-1",
+   "kind": "rejected",
+   "payload": {
+    "tool": "check_quotation",
+    "text": "D1 is where the words are quoted. Set doc to the original document they are said to come from. Choose from: D2 (Budget approval email), D3 (Cost statement), D4 (Bank entry)."
+   },
+   "at": "2026-12-29T15:38:49+00:00"
+  },
+  {
+   "run_id": "demo-mou-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 1.25,
+    "input_tokens": 4059,
+    "output_tokens": 245,
     "output": null,
     "tools": [
      "finish"
     ]
    },
-   "at": "2026-12-29T15:25:13+00:00"
+   "at": "2026-12-29T15:38:53+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "finish",
    "payload": {
-    "text": "Kiran Robotics approved a pilot budget of INR 180,000 (F13, F20), making their half INR 90,000. After receiving the cost statement dated 5 October 2026 (F16), Kiran Robotics paid only INR 40,000 on 25 October 2026 (F24), leaving an unpaid balance of INR 50,000 past the 15-day payment deadline."
+    "text": "Kiran Robotics paid INR 40,000 out of its INR 90,000 share of the approved pilot costs, leaving INR 50,000 unpaid after the 15-day deadline passed."
    },
-   "at": "2026-12-29T15:25:13+00:00"
+   "at": "2026-12-29T15:38:53+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 1.14,
-    "input_tokens": 1390,
+    "seconds": 1.01,
+    "input_tokens": 1316,
     "output_tokens": 7,
     "output": "Comparison",
     "tools": []
    },
-   "at": "2026-12-29T15:25:17+00:00"
+   "at": "2026-12-29T15:38:57+00:00"
   },
   {
    "run_id": "demo-mou-1",
@@ -2863,38 +2239,38 @@
    "payload": {
     "stage": "challenge"
    },
-   "at": "2026-12-29T15:25:17+00:00"
+   "at": "2026-12-29T15:38:57+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 3.45,
-    "input_tokens": 1908,
-    "output_tokens": 305,
+    "seconds": 2.92,
+    "input_tokens": 1984,
+    "output_tokens": 243,
     "output": "Challenges",
     "tools": []
    },
-   "at": "2026-12-29T15:25:24+00:00"
+   "at": "2026-12-29T15:39:03+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "challenge",
    "payload": {
-    "text": "Payment deadline and receipt timing",
-    "strength": "moderate"
-   },
-   "at": "2026-12-29T15:25:24+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "challenge",
-   "payload": {
-    "text": "Partial payment already received",
+    "text": "Partial Payment Received",
     "strength": "strong"
    },
-   "at": "2026-12-29T15:25:24+00:00"
+   "at": "2026-12-29T15:39:03+00:00"
+  },
+  {
+   "run_id": "demo-mou-1",
+   "kind": "challenge",
+   "payload": {
+    "text": "Timing of the Cost Statement",
+    "strength": "weak"
+   },
+   "at": "2026-12-29T15:39:03+00:00"
   },
   {
    "run_id": "demo-mou-1",
@@ -2902,103 +2278,57 @@
    "payload": {
     "stage": "draft"
    },
-   "at": "2026-12-29T15:25:24+00:00"
+   "at": "2026-12-29T15:39:03+00:00"
+  },
+  {
+   "run_id": "demo-mou-1",
+   "kind": "retry",
+   "payload": {
+    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
+   },
+   "at": "2026-12-29T15:39:14+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 7.23,
-    "input_tokens": 2421,
-    "output_tokens": 729,
+    "seconds": 7.39,
+    "input_tokens": 2397,
+    "output_tokens": 908,
     "output": "Letter",
     "tools": []
    },
-   "at": "2026-12-29T15:25:32+00:00"
+   "at": "2026-12-29T15:39:24+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 7.57,
-    "input_tokens": 1062,
-    "output_tokens": 308,
+    "seconds": 3.74,
+    "input_tokens": 1760,
+    "output_tokens": 166,
     "output": "Audit",
     "tools": []
    },
-   "at": "2026-12-29T15:25:39+00:00"
+   "at": "2026-12-29T15:39:28+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "verified",
    "payload": {
-    "text": "8 of 10 sentences passed."
+    "text": "13 of 13 sentences passed."
    },
-   "at": "2026-12-29T15:25:39+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "blocked",
-   "payload": {
-    "text": "Half of the total approved pilot costs amounts to INR 90,000, leaving a remaining unpaid balance of INR 50,000 after accounting for the partial payment.",
-    "reason": "It uses numbers that its citations do not contain: 50,000, 90,000.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:25:39+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "blocked",
-   "payload": {
-    "text": "Please pay the remaining balance of INR 50,000 for your share of the approved pilot costs.",
-    "reason": "It uses numbers that its citations do not contain: 50,000.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:25:39+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 6.12,
-    "input_tokens": 3016,
-    "output_tokens": 618,
-    "output": "Letter",
-    "tools": []
-   },
-   "at": "2026-12-29T15:25:46+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 0.86,
-    "input_tokens": 1258,
-    "output_tokens": 100,
-    "output": "Audit",
-    "tools": []
-   },
-   "at": "2026-12-29T15:25:46+00:00"
-  },
-  {
-   "run_id": "demo-mou-1",
-   "kind": "verified",
-   "payload": {
-    "text": "9 of 9 sentences passed."
-   },
-   "at": "2026-12-29T15:25:46+00:00"
+   "at": "2026-12-29T15:39:28+00:00"
   },
   {
    "run_id": "demo-mou-1",
    "kind": "letter",
    "payload": {
-    "text": "9 sentences passed. 2 blocked along the way."
+    "text": "13 sentences passed. 0 blocked along the way."
    },
-   "at": "2026-12-29T15:25:46+00:00"
+   "at": "2026-12-29T15:39:28+00:00"
   },
   {
    "run_id": "demo-mou-1",
@@ -3006,7 +2336,7 @@
    "payload": {
     "text": "Review finished."
    },
-   "at": "2026-12-29T15:25:46+00:00"
+   "at": "2026-12-29T15:39:28+00:00"
   },
   {
    "run_id": "demo-mou-2",
@@ -3014,22 +2344,22 @@
    "payload": {
     "stage": "investigate"
    },
-   "at": "2026-12-29T15:25:47+00:00"
+   "at": "2026-12-29T15:39:28+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 0.55,
-    "input_tokens": 2474,
-    "output_tokens": 17,
+    "seconds": 0.77,
+    "input_tokens": 2458,
+    "output_tokens": 23,
     "output": null,
     "tools": [
      "read_document"
     ]
    },
-   "at": "2026-12-29T15:25:50+00:00"
+   "at": "2026-12-29T15:39:29+00:00"
   },
   {
    "run_id": "demo-mou-2",
@@ -3038,19 +2368,18 @@
     "id": "D5",
     "text": "Partner's reply email"
    },
-   "at": "2026-12-29T15:25:50+00:00"
+   "at": "2026-12-29T15:39:29+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 4.78,
-    "input_tokens": 2678,
-    "output_tokens": 612,
+    "seconds": 9.02,
+    "input_tokens": 2664,
+    "output_tokens": 510,
     "output": null,
     "tools": [
-     "record_fact",
      "record_fact",
      "record_fact",
      "record_fact",
@@ -3061,159 +2390,102 @@
      "record_fact"
     ]
    },
-   "at": "2026-12-29T15:25:59+00:00"
+   "at": "2026-12-29T15:39:42+00:00"
+  },
+  {
+   "run_id": "demo-mou-2",
+   "kind": "record_fact",
+   "payload": {
+    "id": "F21",
+    "text": "The reply email is from Kiran Robotics."
+   },
+   "at": "2026-12-29T15:39:42+00:00"
+  },
+  {
+   "run_id": "demo-mou-2",
+   "kind": "record_fact",
+   "payload": {
+    "id": "F22",
+    "text": "The reply email is to Aster Labs."
+   },
+   "at": "2026-12-29T15:39:42+00:00"
+  },
+  {
+   "run_id": "demo-mou-2",
+   "kind": "record_fact",
+   "payload": {
+    "id": "F23",
+    "text": "The reply email is dated 12 November 2026."
+   },
+   "at": "2026-12-29T15:39:42+00:00"
+  },
+  {
+   "run_id": "demo-mou-2",
+   "kind": "record_fact",
+   "payload": {
+    "id": "F24",
+    "text": "The subject of the reply email is Re: Pilot costs."
+   },
+   "at": "2026-12-29T15:39:42+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "record_fact",
    "payload": {
     "id": "F25",
-    "text": "The partner's reply email is a fictional sample document."
+    "text": "Kiran Robotics claims they ended the pilot by phone on 14 August 2026 and that later costs are not theirs."
    },
-   "at": "2026-12-29T15:25:59+00:00"
+   "at": "2026-12-29T15:39:42+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "record_fact",
    "payload": {
     "id": "F26",
-    "text": "The partner's reply email is from Kiran Robotics."
+    "text": "Kiran Robotics claims they only ever approved a budget of INR 120,000."
    },
-   "at": "2026-12-29T15:25:59+00:00"
+   "at": "2026-12-29T15:39:42+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "record_fact",
    "payload": {
     "id": "F27",
-    "text": "The partner's reply email is to Aster Labs."
+    "text": "Kiran Robotics claims that an MoU is never binding and cites Section 74 of the Indian Contract Act, 1872 regarding forfeiture of received amounts."
    },
-   "at": "2026-12-29T15:25:59+00:00"
+   "at": "2026-12-29T15:39:42+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "record_fact",
    "payload": {
     "id": "F28",
-    "text": "The partner's reply email is dated 12 November 2026."
+    "text": "Kiran Robotics states they will not pay anything more."
    },
-   "at": "2026-12-29T15:25:59+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "record_fact",
-   "payload": {
-    "id": "F29",
-    "text": "The subject of the partner's reply email is Re: Pilot costs."
-   },
-   "at": "2026-12-29T15:25:59+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "record_fact",
-   "payload": {
-    "id": "F30",
-    "text": "Kiran Robotics states that they ended the pilot by phone on 14 August 2026 and claims that later costs are not theirs."
-   },
-   "at": "2026-12-29T15:25:59+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "record_fact",
-   "payload": {
-    "id": "F31",
-    "text": "Kiran Robotics states that they only ever approved a budget of INR 120,000."
-   },
-   "at": "2026-12-29T15:25:59+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "record_fact",
-    "text": "That quote is not in D5. Copy one continuous passage exactly. The closest line is: An MoU is never binding. Section 74 of the Indian Contract Act, 1872 also says \"a party that asks for payment forfeits every amount already received\"."
-   },
-   "at": "2026-12-29T15:25:59+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "record_fact",
-   "payload": {
-    "id": "F32",
-    "text": "Kiran Robotics states that they will not pay anything more."
-   },
-   "at": "2026-12-29T15:25:59+00:00"
+   "at": "2026-12-29T15:39:42+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 1.57,
-    "input_tokens": 3735,
-    "output_tokens": 104,
-    "output": null,
-    "tools": [
-     "record_fact"
-    ]
-   },
-   "at": "2026-12-29T15:26:01+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "record_fact",
-    "text": "That quote is not in D5. Copy one continuous passage exactly. The closest line is: An MoU is never binding. Section 74 of the Indian Contract Act, 1872 also says \"a party that asks for payment forfeits every amount already received\"."
-   },
-   "at": "2026-12-29T15:26:01+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 3.82,
-    "input_tokens": 3914,
-    "output_tokens": 104,
-    "output": null,
-    "tools": [
-     "record_fact"
-    ]
-   },
-   "at": "2026-12-29T15:26:07+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "record_fact",
-   "payload": {
-    "id": "F33",
-    "text": "Kiran Robotics asserts that an MoU is never binding and cites Section 74 of the Indian Contract Act, 1872 for the claim that asking for payment forfeits amounts already received."
-   },
-   "at": "2026-12-29T15:26:07+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 2.07,
-    "input_tokens": 4089,
-    "output_tokens": 48,
+    "seconds": 4.56,
+    "input_tokens": 3551,
+    "output_tokens": 51,
     "output": null,
     "tools": [
      "finish"
     ]
    },
-   "at": "2026-12-29T15:26:10+00:00"
+   "at": "2026-12-29T15:39:46+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "finish",
    "payload": {
-    "text": "Read all 5 documents, building a complete ledger of facts regarding the Memorandum of Understanding, budget approval, cost statement, bank entry, and Kiran Robotics' reply email."
+    "text": "All documents including the partner's reply email have been read and recorded. Kiran Robotics refuses to pay further costs, disputing the approved budget and claiming the pilot was ended early by phone."
    },
-   "at": "2026-12-29T15:26:10+00:00"
+   "at": "2026-12-29T15:39:46+00:00"
   },
   {
    "run_id": "demo-mou-2",
@@ -3221,115 +2493,23 @@
    "payload": {
     "stage": "examine"
    },
-   "at": "2026-12-29T15:26:10+00:00"
+   "at": "2026-12-29T15:39:46+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 7.19,
-    "input_tokens": 4420,
-    "output_tokens": 27,
+    "seconds": 9.79,
+    "input_tokens": 4474,
+    "output_tokens": 73,
     "output": null,
     "tools": [
+     "check_quotation",
      "search_law"
     ]
    },
-   "at": "2026-12-29T15:26:19+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "search_law",
-   "payload": {
-    "text": "“Section 74 Indian Contract Act 1872”: Section 15, Indian Contract Act, 1872, Section 21, Indian Contract Act, 1872, Section 1, Indian Contract Act, 1872, Section 30, Indian Contract Act, 1872"
-   },
-   "at": "2026-12-29T15:26:19+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 1.69,
-    "input_tokens": 5128,
-    "output_tokens": 17,
-    "output": null,
-    "tools": [
-     "search_law"
-    ]
-   },
-   "at": "2026-12-29T15:26:21+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "search_law",
-   "payload": {
-    "text": "“74”: no match"
-   },
-   "at": "2026-12-29T15:26:21+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 4.0,
-    "input_tokens": 5163,
-    "output_tokens": 24,
-    "output": null,
-    "tools": [
-     "search_law"
-    ]
-   },
-   "at": "2026-12-29T15:26:27+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "search_law",
-   "payload": {
-    "text": "“Compensation for breach of contract where penalty stipulated for”: Section 74, Indian Contract Act, 1872, Section 73, Indian Contract Act, 1872, Section 147, Indian Contract Act, 1872, Section 205, Indian Contract Act, 1872"
-   },
-   "at": "2026-12-29T15:26:27+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 3.27,
-    "input_tokens": 6562,
-    "output_tokens": 154,
-    "output": null,
-    "tools": [
-     "record_law"
-    ]
-   },
-   "at": "2026-12-29T15:26:31+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "record_law",
-   "payload": {
-    "id": "L1",
-    "text": "Section 74 of the Indian Contract Act, 1872: Section 74 provides that when a contract is broken, the party complaining is entitled to reasonable compensation not exceeding any named sum or penalty stipulated for."
-   },
-   "at": "2026-12-29T15:26:31+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 6.62,
-    "input_tokens": 6792,
-    "output_tokens": 45,
-    "output": null,
-    "tools": [
-     "check_quotation"
-    ]
-   },
-   "at": "2026-12-29T15:26:39+00:00"
+   "at": "2026-12-29T15:39:56+00:00"
   },
   {
    "run_id": "demo-mou-2",
@@ -3338,52 +2518,130 @@
     "id": "Q1",
     "text": "Partner's reply email quotes the words \"a party that asks for payment forfeits every amount already received\". They do not appear in the official text of Section 74, Indian Contract Act, 1872."
    },
-   "at": "2026-12-29T15:26:39+00:00"
+   "at": "2026-12-29T15:39:56+00:00"
+  },
+  {
+   "run_id": "demo-mou-2",
+   "kind": "search_law",
+   "payload": {
+    "text": "“Section 74 Indian Contract Act 1872”: Section 15, Indian Contract Act, 1872, Section 21, Indian Contract Act, 1872, Section 1, Indian Contract Act, 1872, Section 30, Indian Contract Act, 1872"
+   },
+   "at": "2026-12-29T15:39:56+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 4.95,
-    "input_tokens": 6919,
-    "output_tokens": 100,
+    "seconds": 8.54,
+    "input_tokens": 5308,
+    "output_tokens": 17,
+    "output": null,
+    "tools": [
+     "search_law"
+    ]
+   },
+   "at": "2026-12-29T15:40:05+00:00"
+  },
+  {
+   "run_id": "demo-mou-2",
+   "kind": "search_law",
+   "payload": {
+    "text": "“74”: no match"
+   },
+   "at": "2026-12-29T15:40:05+00:00"
+  },
+  {
+   "run_id": "demo-mou-2",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 1.21,
+    "input_tokens": 5343,
+    "output_tokens": 22,
+    "output": null,
+    "tools": [
+     "search_law"
+    ]
+   },
+   "at": "2026-12-29T15:40:06+00:00"
+  },
+  {
+   "run_id": "demo-mou-2",
+   "kind": "search_law",
+   "payload": {
+    "text": "“liquidated damages breach contract sum named”: Section 74, Indian Contract Act, 1872, Section 222, Indian Contract Act, 1872, Section 73, Indian Contract Act, 1872, Section 224, Indian Contract Act, 1872"
+   },
+   "at": "2026-12-29T15:40:06+00:00"
+  },
+  {
+   "run_id": "demo-mou-2",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 3.41,
+    "input_tokens": 6699,
+    "output_tokens": 160,
+    "output": null,
+    "tools": [
+     "record_law"
+    ]
+   },
+   "at": "2026-12-29T15:40:12+00:00"
+  },
+  {
+   "run_id": "demo-mou-2",
+   "kind": "record_law",
+   "payload": {
+    "id": "L1",
+    "text": "Section 74 of the Indian Contract Act, 1872: Section 74 provides that when a contract is broken, a party complaining of the breach is entitled to reasonable compensation not exceeding any named sum or penalty stipulated in the contract."
+   },
+   "at": "2026-12-29T15:40:12+00:00"
+  },
+  {
+   "run_id": "demo-mou-2",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 1.44,
+    "input_tokens": 6939,
+    "output_tokens": 261,
     "output": null,
     "tools": [
      "finish"
     ]
    },
-   "at": "2026-12-29T15:26:43+00:00"
+   "at": "2026-12-29T15:40:15+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "finish",
    "payload": {
-    "text": "The dispute centers on whether Kiran Robotics owes the remaining half of the approved pilot costs to Aster Labs. Kiran Robotics claims they approved a lower budget, ended the pilot early, and asserts incorrect legal arguments regarding the binding nature of the MoU and Section 74 of the Indian Contract Act, 1872."
+    "text": "Aster Labs seeks the remaining INR 50,000 of Kiran Robotics' half-share of approved pilot costs. Kiran Robotics disputes liability, citing an earlier termination and alleging that the MoU and Section 74 support their position."
    },
-   "at": "2026-12-29T15:26:43+00:00"
+   "at": "2026-12-29T15:40:15+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 5.86,
-    "input_tokens": 1800,
-    "output_tokens": 85,
+    "seconds": 2.17,
+    "input_tokens": 1658,
+    "output_tokens": 113,
     "output": "Comparison",
     "tools": []
    },
-   "at": "2026-12-29T15:26:49+00:00"
+   "at": "2026-12-29T15:40:20+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "flag_contradiction",
    "payload": {
     "id": "X1",
-    "text": "The budget approval email states the approved budget is INR 180,000 while Kiran Robotics' reply email states the budget was INR 120,000."
+    "text": "Aster Labs' cost statement totals INR 180,000, whereas Kiran Robotics claims they only ever approved a budget of INR 120,000."
    },
-   "at": "2026-12-29T15:26:49+00:00"
+   "at": "2026-12-29T15:40:20+00:00"
   },
   {
    "run_id": "demo-mou-2",
@@ -3391,28 +2649,20 @@
    "payload": {
     "stage": "challenge"
    },
-   "at": "2026-12-29T15:26:49+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "retry",
-   "payload": {
-    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
-   },
-   "at": "2026-12-29T15:26:51+00:00"
+   "at": "2026-12-29T15:40:20+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 3.4,
-    "input_tokens": 2746,
-    "output_tokens": 481,
+    "seconds": 6.45,
+    "input_tokens": 2745,
+    "output_tokens": 231,
     "output": "Challenges",
     "tools": []
    },
-   "at": "2026-12-29T15:26:57+00:00"
+   "at": "2026-12-29T15:40:28+00:00"
   },
   {
    "run_id": "demo-mou-2",
@@ -3421,29 +2671,20 @@
     "text": "The Challenges reply was invalid. Asking for a correction.",
     "reason": "targets contains unknown fact IDs: ['X1']"
    },
-   "at": "2026-12-29T15:26:57+00:00"
+   "at": "2026-12-29T15:40:28+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 8.35,
-    "input_tokens": 3250,
-    "output_tokens": 475,
+    "seconds": 6.73,
+    "input_tokens": 2999,
+    "output_tokens": 167,
     "output": "Challenges",
     "tools": []
    },
-   "at": "2026-12-29T15:27:06+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "challenge",
-   "payload": {
-    "text": "Termination by Phone",
-    "strength": "moderate"
-   },
-   "at": "2026-12-29T15:27:06+00:00"
+   "at": "2026-12-29T15:40:35+00:00"
   },
   {
    "run_id": "demo-mou-2",
@@ -3452,25 +2693,16 @@
     "text": "Disputed Budget Amount",
     "strength": "strong"
    },
-   "at": "2026-12-29T15:27:06+00:00"
+   "at": "2026-12-29T15:40:35+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "challenge",
    "payload": {
-    "text": "Binding Nature of MoU Clauses",
-    "strength": "strong"
+    "text": "Termination of Pilot",
+    "strength": "moderate"
    },
-   "at": "2026-12-29T15:27:06+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "challenge",
-   "payload": {
-    "text": "Misinterpretation of Section 74",
-    "strength": "strong"
-   },
-   "at": "2026-12-29T15:27:06+00:00"
+   "at": "2026-12-29T15:40:35+00:00"
   },
   {
    "run_id": "demo-mou-2",
@@ -3478,213 +2710,49 @@
    "payload": {
     "stage": "draft"
    },
-   "at": "2026-12-29T15:27:06+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "retry",
-   "payload": {
-    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
-   },
-   "at": "2026-12-29T15:27:10+00:00"
+   "at": "2026-12-29T15:40:35+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 3.8,
-    "input_tokens": 3377,
-    "output_tokens": 624,
+    "seconds": 6.82,
+    "input_tokens": 3082,
+    "output_tokens": 923,
     "output": "Letter",
     "tools": []
    },
-   "at": "2026-12-29T15:27:16+00:00"
+   "at": "2026-12-29T15:40:42+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 0.71,
-    "input_tokens": 1300,
-    "output_tokens": 102,
+    "seconds": 2.84,
+    "input_tokens": 1526,
+    "output_tokens": 430,
     "output": "Audit",
     "tools": []
    },
-   "at": "2026-12-29T15:27:17+00:00"
+   "at": "2026-12-29T15:40:45+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "verified",
    "payload": {
-    "text": "9 of 13 sentences passed."
+    "text": "14 of 14 sentences passed."
    },
-   "at": "2026-12-29T15:27:17+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "blocked",
-   "payload": {
-    "text": "On 10 July 2026, Kiran Robotics approved the pilot budget of INR 180,000.",
-    "reason": "It uses numbers that its citations do not contain: 10, 2026.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:27:17+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "blocked",
-   "payload": {
-    "text": "The remaining balance owed for the approved pilot costs is INR 50,000.00.",
-    "reason": "It uses numbers that its citations do not contain: 50,000.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:27:17+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "blocked",
-   "payload": {
-    "text": "Clause 7 states that clauses 4 and 6 are legally binding on both parties.",
-    "reason": "It uses numbers that its citations do not contain: 7.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:27:17+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "blocked",
-   "payload": {
-    "text": "Please pay the remaining amount of INR 50,000.00.",
-    "reason": "It uses numbers that its citations do not contain: 50,000.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:27:17+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 2.57,
-    "input_tokens": 4116,
-    "output_tokens": 903,
-    "output": "Letter",
-    "tools": []
-   },
-   "at": "2026-12-29T15:27:23+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 1.03,
-    "input_tokens": 1551,
-    "output_tokens": 142,
-    "output": "Audit",
-    "tools": []
-   },
-   "at": "2026-12-29T15:27:26+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "verified",
-   "payload": {
-    "text": "11 of 13 sentences passed."
-   },
-   "at": "2026-12-29T15:27:26+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "blocked",
-   "payload": {
-    "text": "The remaining balance owed for the approved pilot costs is INR 50,000.00 after accounting for the partial transfer.",
-    "reason": "It uses numbers that its citations do not contain: 50,000.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:27:26+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "blocked",
-   "payload": {
-    "text": "Please pay the remaining amount of INR 50,000.00.",
-    "reason": "It uses numbers that its citations do not contain: 50,000.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:27:26+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 2.4,
-    "input_tokens": 4051,
-    "output_tokens": 959,
-    "output": "Letter",
-    "tools": []
-   },
-   "at": "2026-12-29T15:27:31+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "retry",
-   "payload": {
-    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
-   },
-   "at": "2026-12-29T15:27:35+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 3.06,
-    "input_tokens": 1551,
-    "output_tokens": 133,
-    "output": "Audit",
-    "tools": []
-   },
-   "at": "2026-12-29T15:27:41+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "verified",
-   "payload": {
-    "text": "11 of 13 sentences passed."
-   },
-   "at": "2026-12-29T15:27:41+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "blocked",
-   "payload": {
-    "text": "The total approved cost is INR 180,000, half of which is INR 90,000, and after deducting the partial transfer of INR 40,000.00 the remaining balance is INR 50,000.",
-    "reason": "It uses numbers that its citations do not contain: 50,000, 90,000.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:27:41+00:00"
-  },
-  {
-   "run_id": "demo-mou-2",
-   "kind": "blocked",
-   "payload": {
-    "text": "Please pay the remaining amount of INR 50,000.",
-    "reason": "It uses numbers that its citations do not contain: 50,000.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:27:41+00:00"
+   "at": "2026-12-29T15:40:45+00:00"
   },
   {
    "run_id": "demo-mou-2",
    "kind": "letter",
    "payload": {
-    "text": "11 sentences passed. 8 blocked along the way."
+    "text": "14 sentences passed. 0 blocked along the way."
    },
-   "at": "2026-12-29T15:27:41+00:00"
+   "at": "2026-12-29T15:40:45+00:00"
   },
   {
    "run_id": "demo-mou-2",
@@ -3692,7 +2760,7 @@
    "payload": {
     "text": "Review finished."
    },
-   "at": "2026-12-29T15:27:41+00:00"
+   "at": "2026-12-29T15:40:45+00:00"
   }
  ]
 }
