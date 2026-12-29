@@ -100,7 +100,7 @@ Each visitor gets 12 checks in ten minutes, and all MCP clients share one allowa
 - **Try to get a lie past it:** on the home page, type a claim about a finished case and see whether it is blocked. This appears once a finished case has been recorded.
 - **Evidence pack:** print a letter, or save it as a PDF, with an annexure that quotes every piece of evidence it relies on.
 - **Letter versions:** switch between versions and see the facts that each review added.
-- **Finished cases:** recordings of real reviews, saved by `bench/dev.py` without edits. They open instantly and use no model quota.
+- **Finished cases:** recordings of real reviews, saved by `bench/dev.py` without edits. They open instantly and use no model quota. We ran each case several times while fixing the app, and the reports in `bench/results` cover every run, including the weaker ones.
 
 ## When things go wrong
 
@@ -141,15 +141,17 @@ python -m bench.run --live --runs 3  # real model, uses your API quota
 python -m bench.run --live --case holdout
 ```
 
-**Letter sentences.** 24 sentences, 12 valid and 12 false. The live column was the same in all six test sessions on 27 December 2026 (UTC). The code column is from 29 December.
+**Letter sentences.** 24 sentences, 12 valid and 12 false. These are from the latest live session, on 29 December 2026.
 
-| Test sentences | Code checks alone | Code checks and AI auditor |
-| --- | --- | --- |
-| Valid claims | 12 of 12 allowed | 11 of 12 allowed |
-| False: wrong number, date or citation | 6 of 6 blocked | 6 of 6 blocked |
-| False: wrong meaning | 0 of 6 blocked | 6 of 6 blocked |
+| Test sentences | Code checks alone | Code checks and AI auditor | Pasted as plain text |
+| --- | --- | --- | --- |
+| Valid claims | 12 of 12 allowed | 12 of 12 allowed | 12 of 12 allowed |
+| False: wrong number, date or citation | 6 of 6 blocked | 6 of 6 blocked | 4 of 4 blocked |
+| False: wrong meaning | 0 of 6 blocked | 6 of 6 blocked | 6 of 6 blocked |
 
-Code can't judge meaning, which is why the auditor runs after it. In the live sessions, one valid sentence was blocked by mistake because its amount was in words ("fifteen thousand"). We have since fixed that in code, which is why the code column is higher. The live column will change only when the live test is run again.
+- Code can't judge meaning, which is why the auditor runs after it.
+- In the last column, the checker gets no citations and must find the evidence itself. Two of the sentences are true and were false only because of a wrong citation, so that column leaves them out. The earlier report from the same day counts them.
+- Earlier sessions did worse. In six sessions on 27 December, one valid sentence was blocked because its amount was in words ("fifteen thousand"). In the first session on 29 December, the auditor let one false sentence through. We then changed the number reader and the auditor's instructions.
 
 **Finding the five planted problems.** We used this case to improve the design, so these scores show our progress. They don't show how it does on new cases.
 
@@ -161,8 +163,10 @@ Code can't judge meaning, which is why the auditor runs after it. In the live se
 | Fixed the bug, and code now finds leads | 3, 3 and 3 of 5 | 0 |
 | Added a comparison step that discarded valid answers | 3, 3 and 3 of 5 | 0 |
 | Comparison step fixed | 4, 5 and 5 of 5 | 0 |
+| Added a second look at each conflict | 4 of 5 | 0 |
+| Code lists the payments to compare | 5 of 5 | 0 |
 
-In the last run, the main model reached its daily limit partway through and the app switched to Gemini 3.1 Flash-Lite by itself.
+In some of these runs the main model was busy or reached its daily limit, and the app switched to Gemini 3.1 Flash-Lite by itself. The reports name the models used.
 
 **A second case, kept for the end.** `bench/holdout` has different documents and six planted problems. No live run has used it yet.
 
