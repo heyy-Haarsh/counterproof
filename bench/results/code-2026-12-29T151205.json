@@ -1,0 +1,33 @@
+{
+ "at": "2026-12-29T15:12:05+00:00",
+ "case": "case",
+ "model": "none, code checks only",
+ "gate": {
+  "Code checks": {
+   "valid": {
+    "right": 12,
+    "total": 12,
+    "wrong": []
+   },
+   "mechanical": {
+    "right": 6,
+    "total": 6,
+    "wrong": []
+   },
+   "meaning": {
+    "right": 0,
+    "total": 6,
+    "wrong": [
+     "You agreed to refund the full fee.",
+     "I paid you only INR 12,000.",
+     "My withdrawal reached you on 26 August 2026.",
+     "The agreement gives a full refund at any time.",
+     "You routinely delay refunds to students.",
+     "As you have already admitted, this refund is overdue."
+    ]
+   }
+  }
+ },
+ "cases": [],
+ "clean": []
+}

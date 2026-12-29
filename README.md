@@ -140,15 +140,15 @@ python -m bench.run --live --runs 3  # real model, uses your API quota
 python -m bench.run --live --case holdout
 ```
 
-**Letter sentences.** 24 sentences, 12 valid and 12 false. The live column was the same in all six test sessions on 27 December 2026 (UTC).
+**Letter sentences.** 24 sentences, 12 valid and 12 false. The live column was the same in all six test sessions on 27 December 2026 (UTC). The code column is from 29 December.
 
 | Test sentences | Code checks alone | Code checks and AI auditor |
 | --- | --- | --- |
-| Valid claims | 11 of 12 allowed | 11 of 12 allowed |
+| Valid claims | 12 of 12 allowed | 11 of 12 allowed |
 | False: wrong number, date or citation | 6 of 6 blocked | 6 of 6 blocked |
 | False: wrong meaning | 0 of 6 blocked | 6 of 6 blocked |
 
-Code can't judge meaning, which is why the auditor runs after it. The one valid sentence blocked by mistake wrote its amount in words ("fifteen thousand").
+Code can't judge meaning, which is why the auditor runs after it. In the live sessions, one valid sentence was blocked by mistake because its amount was in words ("fifteen thousand"). We have since fixed that in code, which is why the code column is higher. The live column will change only when the live test is run again.
 
 **Finding the five planted problems.** We used this case to improve the design, so these scores show our progress. They don't show how it does on new cases.
 
