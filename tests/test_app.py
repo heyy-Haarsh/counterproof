@@ -100,6 +100,15 @@ def test_leads_come_from_code_and_clear_when_handled():
     assert led.record_fact("Paint was billed at INR 300.", "D2", "Paint: INR 300", None, None, 300)["id"] == "F2"
 
 
+@pytest.mark.parametrize("text,values", [
+    ("35k", [35000]), ("35 thousand rupees", [35000]), ("thirty-five thousand", [35000]), ("Rs. 1.5 lakh", [150000]),
+    ("two crore", [20000000]), ("two hundred and fifty", [250]), ("one lakh twenty thousand five hundred", [120500]),
+    ("5 lakhs and 3 days", [500000, 3]), ("ten or twenty", [10, 20]), ("thirty days", [30]), ("twenty-one", [21]),
+    ("one of the two sets", [2]), ("no one paid", []), ("1,50,000 on 3 May", [150000, 3]), ("five, six", [5, 6])])
+def test_amounts_are_read_however_they_are_written(text, values):
+    assert numbers(text) == {Decimal(v) for v in values}
+
+
 def test_labels_and_contradiction_numbers():
     led = Ledger(empty_state(), [{"label": "D1", "name": "x", "text": "Invoice 0731\nTotal: INR 17,500\nPaid: INR 15,000"}])
     led.record_fact("Invoice 0731 totals INR 17,500.", "D1", "Total: INR 17,500", None, None, 17500)
@@ -453,6 +462,15 @@ def test_removing_an_exhibit_shows_what_falls(web):
     assert falls["D2"] == [] and not case["without"]["D2"]["weaker"]  # nothing in the letter cites the chat
 
 
+def test_a_request_may_set_its_own_deadline():
+    led = Ledger(empty_state(), [{"label": "D1", "name": "x", "text": "Balance: INR 500"}])
+    led.record_fact("The balance is INR 500.", "D1", "Balance: INR 500")
+    check = lambda role, text: led.check_sentence({"role": role, "text": text, "cites": ["F1"]})
+    assert check("request", "Please pay INR 500 within 7 days.") is None
+    assert "600" in check("request", "Please pay INR 600 within seven days.")
+    assert "7" in check("claim", "You promised to pay within 7 days.")
+
+
 def test_losing_part_of_the_proof_only_weakens_a_sentence():
     docs = [{"label": f"D{n}", "name": "x", "text": t} for n, t in enumerate(("Paid INR 500.", "Got INR 500, thanks."), 1)]
     led = Ledger(empty_state(), docs)
@@ -518,6 +536,14 @@ def test_other_agents_can_use_the_checker_over_mcp(web):
     web.fake.script = [says({"matches": [{"sentence": 1, "role": "claim", "cites": ["C1"]}]})]
     out = call("check_draft_against_evidence", case_id=cid, text="You owe me INR 35,000.")["structuredContent"]
     assert out["blocked"] == 1 and out["sentences"][0]["evidence"][0]["id"] == "C1"
+
+
+def test_unstorable_characters_are_removed(web):
+    cid = web.post("/api/cases", json={"title": "A\x00B", "goal": "Get my money back"}).json()["id"]
+    body = '{"name": "n\\u0000ote", "text": "Paid \\ud800INR 500\\u0000"}'
+    assert web.post(f"/api/cases/{cid}/documents", content=body, headers={"Content-Type": "application/json"}).status_code == 201
+    case = web.get(f"/api/cases/{cid}").json()
+    assert (case["title"], case["documents"][0]["name"], case["documents"][0]["text"]) == ("AB", "note", "Paid INR 500")
 
 
 def test_input_limits_and_deletion(web):

@@ -7,11 +7,11 @@ import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, BeforeValidator, Field
 from pypdf import PdfReader
 from starlette.routing import Route
 
@@ -94,18 +94,26 @@ async def security_headers(request, call_next):
     return response
 
 
+def clean(text: str) -> str:
+    """Drop characters that a database cannot store."""
+    return text.replace("\x00", "").encode("utf-8", "ignore").decode()
+
+
+Text = Annotated[str, BeforeValidator(lambda v: clean(v) if isinstance(v, str) else v)]
+
+
 class NewCase(BaseModel):
-    title: str = Field(min_length=1, max_length=120)
-    goal: str = Field(min_length=5, max_length=600)
+    title: Text = Field(min_length=1, max_length=120)
+    goal: Text = Field(min_length=5, max_length=600)
 
 
 class NewDoc(BaseModel):
-    name: str = Field(min_length=1, max_length=120)
-    text: str = Field(min_length=1)
+    name: Text = Field(min_length=1, max_length=120)
+    text: Text = Field(min_length=1)
 
 
 class Draft(BaseModel):
-    text: str = Field(min_length=1, max_length=MAX_CHARS)
+    text: Text = Field(min_length=1, max_length=MAX_CHARS)
 
 
 def need_case(cid):
@@ -131,7 +139,7 @@ def add_document(cid, name, text):
     editable(cid)
     if busy(cid):
         raise HTTPException(409, "Wait for the current review to finish before adding documents.")
-    text = text.replace("\r\n", "\n").replace("\x00", "").strip()
+    name, text = clean(name), clean(text).replace("\r\n", "\n").strip()
     docs = store.docs(cid)
     if not text:
         raise HTTPException(422, "No text was found. Scanned PDFs are not supported, so paste the text instead.")

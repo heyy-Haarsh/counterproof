@@ -4,6 +4,7 @@ Every write goes through a method that checks it. A model can propose a fact,
 but only a fact whose quote exists in the documents is stored. Arithmetic is
 done here in code, never by the model.
 """
+import re
 from copy import deepcopy
 from datetime import date
 from decimal import Decimal
@@ -339,6 +340,8 @@ class Ledger:
             return "It states a fact without citing evidence."
         if sentence["role"] == "request":
             allowed |= numbers(self.goal)
+            for deadline in re.findall(r"\bwithin (?:the next )?([\w-]+ (?:working |business )?(?:days?|weeks?))\b", sentence["text"], re.I):
+                allowed |= numbers(deadline)  # The writer sets this deadline. It says nothing about the past.
         extra = numbers(sentence["text"]) - allowed
         text = " ".join(f"{self.get(i)['statement']} {self.get(i).get('quote', '')}" for i in cites).lower()
         unsourced = [m for m in law_mentions(sentence["text"]) if m.lower() not in " ".join(text.split())]

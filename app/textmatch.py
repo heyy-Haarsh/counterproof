@@ -45,31 +45,48 @@ def closest_line(text: str, quote: str) -> str | None:
 _UNITS = dict(zip("two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
                   "sixteen seventeen eighteen nineteen".split(), range(2, 20)))
 _TENS = dict(zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10)))
-_NUM = re.compile(r"(\d[\d,]*(?:\.\d+)?)(?:\s?(k|lakhs?|crores?)\b)?", re.I)
+_SCALES = {"k": 1_000, "hundred": 100, "thousand": 1_000, "lakh": 100_000, "million": 1_000_000, "crore": 10_000_000}
+_NUM = re.compile(r"(\d[\d,]*(?:\.\d+)?)(?:\s?(k|hundred|thousand|lakh|million|crore)s?\b)?", re.I)
 # Codes such as D6, F12 or DA-07 are names, not quantities. Currency codes stay, as in INR500.
 _CODE = re.compile(r"\b(?!(?:INR|RS|USD|EUR|GBP)\d)[A-Z]{1,4}-?\d{1,4}\b(?![,.]\d)")
-_WORD = re.compile(r"\b(?:(%s)(?:[- ](one|%s))?|(%s))\b" % (
-    "|".join(_TENS), "|".join(list(_UNITS)[:8]), "|".join(_UNITS)), re.I)
-_SCALE = {"k": 1_000, "l": 100_000, "c": 10_000_000}
+_SMALL = {"one": 1, **_UNITS, **_TENS}
+_ANY = "|".join([*_SMALL, *list(_SCALES)[1:]])
+_WORDS = re.compile(rf"\b(?:{_ANY})(?:(?:[- ]|,? and )(?:{_ANY}))*\b", re.I)
+
+
+def _spoken(phrase: str):
+    """Values of number words: "two hundred and fifty" is 250, and "ten, twenty" stays two numbers."""
+    total = current = 0
+    room = 0  # What may still be added: "thirty" leaves room for one to nine, "thousand" for up to 999.
+    for word in re.findall(r"[a-z]+", phrase.lower()):
+        if word in _SMALL:
+            if (total or current) and _SMALL[word] >= room:
+                yield total + current
+                total = current = 0
+            current += _SMALL[word]
+            room = 10 if word in _TENS else 0
+        elif word == "hundred":
+            current, room = max(current, 1) * 100, 100
+        elif word in _SCALES:
+            total, current, room = total + max(current, 1) * _SCALES[word], 0, _SCALES[word]
+    yield total + current
 
 
 def numbers(text: str) -> set[Decimal]:
-    """Every number a sentence states, as digits or as common English words.
+    """Every number a sentence states, as digits or as English words, with Indian and Western scales.
 
     A bare "one" is skipped because it is usually a pronoun.
     """
     found, text = set(), _CODE.sub(" ", text)
-    for raw, scale in _NUM.findall(text):
-        value = Decimal(raw.replace(",", ""))
-        if scale:
-            value *= _SCALE[scale[0].lower()]
-        found.add(value.normalize())
-    for tens, unit, small in _WORD.findall(text):
-        if tens:
-            extra = 1 if unit.lower() == "one" else _UNITS.get(unit.lower(), 0)
-            found.add(Decimal(_TENS[tens.lower()] + extra).normalize())
-        else:
-            found.add(Decimal(_UNITS[small.lower()]).normalize())
+
+    def digits(m):
+        value = Decimal(m[1].replace(",", ""))
+        found.add((value * _SCALES[m[2].lower()] if m[2] else value).normalize())
+        return " , "
+
+    for m in _WORDS.finditer(_NUM.sub(digits, text)):
+        if m[0].lower() != "one":
+            found.update(Decimal(v).normalize() for v in _spoken(m[0]))
     return found
 
 
