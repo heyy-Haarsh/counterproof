@@ -77,9 +77,14 @@ async def gate_live():
         await llm.close()
 
 
+# These two are true. Only the citations they came with are wrong, and pasted text has no citations.
+WRONG_CITATION_ONLY = {"The batch was due to start on 24 August 2026.", "I paid you INR 15,000."}
+
+
 async def gate_pasted():
     """The harder version: the sentences arrive as plain text, and the checker must find the evidence itself."""
     led, sentences = gate_setup()
+    sentences = [s for s in sentences if s["kind"] != "mechanical" or s["text"] not in WRONG_CITATION_ONLY]
     llm = LLM(config.providers())
     try:
         out = await check_sentences(led, llm, led.goal, [s["text"] for s in sentences])

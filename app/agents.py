@@ -140,8 +140,10 @@ to the user, not the size of an error in the other side's sums.
 
 AUDITOR = f"""You audit a letter against its evidence. For each numbered sentence, decide whether the evidence listed \
 under it supports everything the sentence says. Mark supported as false if the sentence overstates, drops an important \
-qualifier, turns one party's claim into established fact, or if a sentence labelled courtesy actually states a fact. \
-Judge only whether the content is \
+qualifier, or if a sentence labelled courtesy actually states a fact. \
+If the evidence only says that a party claims, says or \
+states something about what happened, the sentence must also present it as that party's claim. Stating it as a fact is \
+not supported. Judge only whether the content is \
 true to the evidence, not how the sentence is labelled. If words quoted from a clause are missing, that does not show \
 that the clause is missing. A section of law supports only what its words say, not a conclusion about who is right. \
 Reasonable paraphrase is fine. A request is not a claim: it needs evidence only for \
@@ -478,7 +480,10 @@ class Pipeline:
                 raise ValueError("\n".join(problems))
 
         try:
-            await self.llm.structured(COMPARER, json.dumps(facts, ensure_ascii=False), Comparison, check)
+            pairs = led.payments_to_compare()
+            await self.llm.structured(COMPARER, json.dumps(facts, ensure_ascii=False) + (
+                "\n\nCode found payments of different amounts in different documents. Check whether any pair describes the "
+                f"same payment: {'; '.join(pairs)}." if pairs else ""), Comparison, check)
         except LLMError:
             if not latest:
                 raise

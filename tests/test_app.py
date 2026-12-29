@@ -433,6 +433,17 @@ def test_an_objection_that_helps_the_user_is_sent_back(web):
     assert "not your client" in str(web.fake.requests) and len(web.get(f"/api/cases/{cid}").json()["state"]["challenges"]) == 1
 
 
+def test_code_lists_payments_worth_comparing():
+    led = Ledger(empty_state(), [{"label": "D1", "name": "x", "text": "Paid INR 900 by card"},
+                                 {"label": "D2", "name": "y", "text": "We received INR 700\nTuition: INR 800"}])
+    led.record_fact("INR 900 was paid.", "D1", "Paid INR 900", amount=900)
+    led.record_fact("The seller says it received INR 700.", "D2", "We received INR 700", amount=700)
+    led.record_fact("Tuition is INR 800.", "D2", "Tuition: INR 800", amount=800)
+    assert led.payments_to_compare() == ["F1 and F2"]
+    led.flag_contradiction(["F1", "F2"], "The amounts differ.")
+    assert led.payments_to_compare() == []
+
+
 def test_a_second_look_removes_false_conflicts(web):
     cid = web.post("/api/cases/sample").json()["id"]
     review(web, f"/api/cases/{cid}/runs", FIRST_REVIEW)

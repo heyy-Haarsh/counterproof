@@ -126,6 +126,15 @@ class Ledger:
                 "contradictions_flagged": [c["facts"] for c in self.state["contradictions"] if c["status"] == "active"],
                 "open_gaps": [g["missing"] for g in self.state["gaps"] if g["status"] == "open"]}
 
+    def payments_to_compare(self) -> list[str]:
+        """Payments of different amounts in different documents. Many are fine, so an agent judges them."""
+        paid = [f for f in self.active() if f["kind"] == "quote" and f["amount"]
+                and re.search(r"\b(?:paid|pays?|payments?|transfer\w*|receiv\w*|refund\w*|sent)\b", f["statement"], re.I)]
+        known = [set(c["facts"]) for c in self.state["contradictions"] if c["status"] == "active"]
+        return [f"{a['id']} and {b['id']}" for i, a in enumerate(paid) for b in paid[i + 1:]
+                if a["doc"] != b["doc"] and a["amount"] != b["amount"]
+                and not any({a["id"], b["id"]} <= k for k in known)][:12]
+
     def disputed_ids(self) -> set[str]:
         return {i for c in self.state["contradictions"] if c["status"] == "active" for i in c["facts"]}
 
