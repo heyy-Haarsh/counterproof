@@ -29,7 +29,31 @@
      "id": "F2",
      "kind": "quote",
      "status": "active",
-     "statement": "The rental agreement requires the licensor to refund the deposit within 30 days of returning keys, less itemised deductions supported by a bill.",
+     "statement": "The rental agreement term is from 1 October 2025 to 30 September 2026.",
+     "doc": "D1",
+     "quote": "Term: 1 October 2025 to 30 September 2026.",
+     "span": {
+      "start": 138,
+      "end": 180,
+      "line_start": 4,
+      "line_end": 4
+     },
+     "date": "2025-09-30",
+     "date_quote": "1 October 2025 to 30 September 2026",
+     "date_span": {
+      "start": 144,
+      "end": 179,
+      "line_start": 4,
+      "line_end": 4
+     },
+     "amount": null,
+     "currency": null
+    },
+    {
+     "id": "F3",
+     "kind": "quote",
+     "status": "active",
+     "statement": "The rental agreement requires the licensor to refund the deposit within 30 days of key return, less itemised deductions for damage supported by a bill.",
      "doc": "D1",
      "quote": "Clause 9. The Licensor shall refund the deposit within 30 days of the Licensee returning the keys, less any deductions for damage. Every deduction must be itemised in writing and supported by a bill.",
      "span": {
@@ -45,7 +69,7 @@
      "currency": null
     },
     {
-     "id": "F3",
+     "id": "F4",
      "kind": "quote",
      "status": "active",
      "statement": "The rental agreement states that ordinary wear and tear, including small nail holes and faded paint, is not damage.",
@@ -64,7 +88,7 @@
      "currency": null
     },
     {
-     "id": "F4",
+     "id": "F5",
      "kind": "quote",
      "status": "active",
      "statement": "The rental agreement requires the licensee to leave the flat reasonably clean.",
@@ -83,10 +107,10 @@
      "currency": null
     },
     {
-     "id": "F5",
+     "id": "F6",
      "kind": "quote",
      "status": "active",
-     "statement": "A. Kulkarni stated that they vacated the flat and gave both sets of keys to Suresh the caretaker at 5 pm on 30 September 2026.",
+     "statement": "A. Kulkarni stated via chat that they vacated the flat and gave both sets of keys to Suresh the caretaker at 5 pm on 30 September 2026.",
      "doc": "D2",
      "quote": "[30/09/2026, 17:12] A. Kulkarni: Hi sir, I have vacated the flat. Both sets of keys given to Suresh (caretaker) at 5 pm today.",
      "span": {
@@ -107,10 +131,10 @@
      "currency": null
     },
     {
-     "id": "F6",
+     "id": "F7",
      "kind": "quote",
      "status": "active",
-     "statement": "R. Deshmukh acknowledged the key handover and stated he would check the flat and send the deposit.",
+     "statement": "R. Deshmukh acknowledged the key handover and stated they would check the flat and send the deposit.",
      "doc": "D2",
      "quote": "[30/09/2026, 18:40] R. Deshmukh: Ok noted. Will check the flat and send deposit.",
      "span": {
@@ -131,10 +155,34 @@
      "currency": null
     },
     {
-     "id": "F7",
+     "id": "F8",
      "kind": "quote",
      "status": "active",
-     "statement": "R. Deshmukh stated that painting is needed in the bedroom and he will deduct some amount.",
+     "statement": "A. Kulkarni asked for an update on the deposit.",
+     "doc": "D2",
+     "quote": "[14/10/2026, 10:05] A. Kulkarni: Sir any update on the deposit?",
+     "span": {
+      "start": 234,
+      "end": 297,
+      "line_start": 4,
+      "line_end": 4
+     },
+     "date": "2026-10-14",
+     "date_quote": "14/10/2026",
+     "date_span": {
+      "start": 235,
+      "end": 245,
+      "line_start": 4,
+      "line_end": 4
+     },
+     "amount": null,
+     "currency": null
+    },
+    {
+     "id": "F9",
+     "kind": "quote",
+     "status": "active",
+     "statement": "R. Deshmukh stated that painting is needed in the bedroom and they will deduct some amount.",
      "doc": "D2",
      "quote": "[14/10/2026, 13:31] R. Deshmukh: Painting is needed in bedroom. Will deduct some amount.",
      "span": {
@@ -155,7 +203,7 @@
      "currency": null
     },
     {
-     "id": "F8",
+     "id": "F10",
      "kind": "quote",
      "status": "active",
      "statement": "A. Kulkarni requested the bill and stated that only small nail holes were there.",
@@ -179,10 +227,10 @@
      "currency": null
     },
     {
-     "id": "F9",
+     "id": "F11",
      "kind": "quote",
      "status": "active",
-     "statement": "R. Deshmukh stated he sent 30,000 and the rest went towards painting.",
+     "statement": "R. Deshmukh stated they sent INR 30,000 and the rest went towards painting.",
      "doc": "D2",
      "quote": "[02/11/2026, 09:20] R. Deshmukh: Sent 30,000. Rest is gone in painting.",
      "span": {
@@ -203,10 +251,10 @@
      "currency": "INR"
     },
     {
-     "id": "F10",
+     "id": "F12",
      "kind": "quote",
      "status": "active",
-     "statement": "A. Kulkarni stated they received no bill and requested the remaining deposit.",
+     "statement": "A. Kulkarni stated they have not received any bill and requested the remaining deposit.",
      "doc": "D2",
      "quote": "[02/11/2026, 09:26] A. Kulkarni: I have not received any bill. Please send the remaining deposit.",
      "span": {
@@ -227,10 +275,10 @@
      "currency": null
     },
     {
-     "id": "F11",
+     "id": "F13",
      "kind": "quote",
      "status": "active",
-     "statement": "The move-out checklist is dated 30 September 2026 for Flat 12, Maple Court.",
+     "statement": "The move-out checklist for Flat 12, Maple Court is dated 30 September 2026.",
      "doc": "D3",
      "quote": "Move-out checklist, Flat 12, Maple Court\nDate: 30/09/2026",
      "span": {
@@ -251,7 +299,7 @@
      "currency": null
     },
     {
-     "id": "F12",
+     "id": "F14",
      "kind": "quote",
      "status": "active",
      "statement": "The move-out checklist records that 2 sets of keys were received.",
@@ -270,10 +318,10 @@
      "currency": null
     },
     {
-     "id": "F13",
+     "id": "F15",
      "kind": "quote",
      "status": "active",
-     "statement": "The move-out checklist notes living room walls are good.",
+     "statement": "The move-out checklist records living room walls as good.",
      "doc": "D3",
      "quote": "Living room walls: good",
      "span": {
@@ -289,10 +337,10 @@
      "currency": null
     },
     {
-     "id": "F14",
+     "id": "F16",
      "kind": "quote",
      "status": "active",
-     "statement": "The move-out checklist notes bedroom walls have small nail holes and no other marks.",
+     "statement": "The move-out checklist records bedroom walls as having small nail holes and no other marks.",
      "doc": "D3",
      "quote": "Bedroom walls: small nail holes, no other marks",
      "span": {
@@ -308,10 +356,10 @@
      "currency": null
     },
     {
-     "id": "F15",
+     "id": "F17",
      "kind": "quote",
      "status": "active",
-     "statement": "The move-out checklist notes the kitchen is clean.",
+     "statement": "The move-out checklist records the kitchen as clean.",
      "doc": "D3",
      "quote": "Kitchen: clean",
      "span": {
@@ -327,10 +375,10 @@
      "currency": null
     },
     {
-     "id": "F16",
+     "id": "F18",
      "kind": "quote",
      "status": "active",
-     "statement": "The move-out checklist notes the bathroom is clean with a worn tap washer.",
+     "statement": "The move-out checklist records the bathroom as clean with a worn tap washer.",
      "doc": "D3",
      "quote": "Bathroom: clean, tap washer worn",
      "span": {
@@ -346,7 +394,7 @@
      "currency": null
     },
     {
-     "id": "F17",
+     "id": "F19",
      "kind": "quote",
      "status": "active",
      "statement": "The move-out checklist was checked by Suresh P., caretaker.",
@@ -365,10 +413,10 @@
      "currency": null
     },
     {
-     "id": "F18",
+     "id": "F20",
      "kind": "quote",
      "status": "active",
-     "statement": "A. Kulkarni transferred INR 60,000.00 to R. Deshmukh on 1 October 2025 as security deposit for Flat 12.",
+     "statement": "A. Kulkarni transferred INR 60,000 to R. Deshmukh on 1 October 2025 as security deposit for Flat 12.",
      "doc": "D4",
      "quote": "01/10/2025  Transfer to R DESHMUKH  ref SECURITY DEPOSIT FLAT 12  Debit INR 60,000.00",
      "span": {
@@ -389,10 +437,10 @@
      "currency": "INR"
     },
     {
-     "id": "F19",
+     "id": "F21",
      "kind": "quote",
      "status": "active",
-     "statement": "A. Kulkarni received a transfer of INR 30,000.00 from R. Deshmukh on 2 November 2026 referencing deposit.",
+     "statement": "A. Kulkarni received a transfer of INR 30,000 from R. Deshmukh on 2 November 2026 referenced as deposit.",
      "doc": "D4",
      "quote": "02/11/2026  Transfer from R DESHMUKH  ref DEPOSIT  Credit INR 30,000.00",
      "span": {
@@ -413,10 +461,10 @@
      "currency": "INR"
     },
     {
-     "id": "F20",
+     "id": "F22",
      "kind": "quote",
      "status": "active",
-     "statement": "The document is an extract of the leave and licence agreement for Flat 12, Maple Court, Pune.",
+     "statement": "The rental agreement extract is for Flat 12, Maple Court, Pune.",
      "doc": "D1",
      "quote": "Leave and licence agreement, Flat 12, Maple Court, Pune (extract)",
      "span": {
@@ -432,10 +480,10 @@
      "currency": null
     },
     {
-     "id": "F21",
+     "id": "F23",
      "kind": "quote",
      "status": "active",
-     "statement": "The licensor is R. Deshmukh and the licensee is A. Kulkarni.",
+     "statement": "The parties to the rental agreement are R. Deshmukh as licensor and A. Kulkarni as licensee.",
      "doc": "D1",
      "quote": "Licensor: R. Deshmukh. Licensee: A. Kulkarni.",
      "span": {
@@ -451,34 +499,10 @@
      "currency": null
     },
     {
-     "id": "F22",
+     "id": "F24",
      "kind": "quote",
      "status": "active",
-     "statement": "The term of the rental agreement is from 1 October 2025 to 30 September 2026.",
-     "doc": "D1",
-     "quote": "Term: 1 October 2025 to 30 September 2026.",
-     "span": {
-      "start": 138,
-      "end": 180,
-      "line_start": 4,
-      "line_end": 4
-     },
-     "date": "2025-10-01",
-     "date_quote": "1 October 2025",
-     "date_span": {
-      "start": 144,
-      "end": 158,
-      "line_start": 4,
-      "line_end": 4
-     },
-     "amount": null,
-     "currency": null
-    },
-    {
-     "id": "F23",
-     "kind": "quote",
-     "status": "active",
-     "statement": "The bank entries document is for the account of A. Kulkarni.",
+     "statement": "The bank statement is for the account of A. Kulkarni.",
      "doc": "D4",
      "quote": "Account of A. Kulkarni, selected entries",
      "span": {
@@ -497,26 +521,11 @@
      "id": "C1",
      "kind": "calculation",
      "status": "active",
-     "statement": "33 days from 2026-09-30 to 2026-11-02",
-     "operation": "days_between",
-     "inputs": [
-      "F5",
-      "F19"
-     ],
-     "date": null,
-     "currency": null,
-     "amount": null,
-     "value": "33"
-    },
-    {
-     "id": "C2",
-     "kind": "calculation",
-     "status": "active",
      "statement": "60,000 - 30,000 = 30,000 INR",
      "operation": "difference",
      "inputs": [
-      "F18",
-      "F19"
+      "F20",
+      "F21"
      ],
      "date": null,
      "currency": "INR",
@@ -524,10 +533,25 @@
      "value": "30000"
     },
     {
-     "id": "F24",
+     "id": "C2",
+     "kind": "calculation",
+     "status": "active",
+     "statement": "33 days from 2026-09-30 to 2026-11-02",
+     "operation": "days_between",
+     "inputs": [
+      "F6",
+      "F21"
+     ],
+     "date": null,
+     "currency": null,
+     "amount": null,
+     "value": "33"
+    },
+    {
+     "id": "F25",
      "kind": "quote",
      "status": "active",
-     "statement": "R. Deshmukh sent an email to A. Kulkarni on 12 November 2026 with subject Re: deposit.",
+     "statement": "R. Deshmukh sent an email to A. Kulkarni on 12 November 2026 with the subject 'Re: deposit'.",
      "doc": "D5",
      "quote": "From: R. Deshmukh",
      "span": {
@@ -537,36 +561,12 @@
       "line_end": 2
      },
      "date": "2026-11-12",
-     "date_quote": "Date: 12 November 2026",
+     "date_quote": "12 November 2026",
      "date_span": {
-      "start": 60,
+      "start": 66,
       "end": 82,
       "line_start": 4,
       "line_end": 4
-     },
-     "amount": null,
-     "currency": null
-    },
-    {
-     "id": "F25",
-     "kind": "quote",
-     "status": "active",
-     "statement": "R. Deshmukh claimed in the email that the keys were returned only on 9 October 2026, making the deposit refund timely.",
-     "doc": "D5",
-     "quote": "You returned the keys only on 9 October 2026, so I was well within the 30 days.",
-     "span": {
-      "start": 105,
-      "end": 184,
-      "line_start": 7,
-      "line_end": 7
-     },
-     "date": "2026-10-09",
-     "date_quote": "9 October 2026",
-     "date_span": {
-      "start": 135,
-      "end": 149,
-      "line_start": 7,
-      "line_end": 7
      },
      "amount": null,
      "currency": null
@@ -575,7 +575,26 @@
      "id": "F26",
      "kind": "quote",
      "status": "active",
-     "statement": "R. Deshmukh quoted Clause 9 in the email as stating the deposit shall be adjusted against repainting at the end of the term.",
+     "statement": "R. Deshmukh claimed in an email that the keys were returned only on 9 October 2026.",
+     "doc": "D5",
+     "quote": "You returned the keys only on 9 October 2026, so I was well within the 30 days.",
+     "span": {
+      "start": 105,
+      "end": 184,
+      "line_start": 7,
+      "line_end": 7
+     },
+     "date": null,
+     "date_quote": null,
+     "date_span": null,
+     "amount": null,
+     "currency": null
+    },
+    {
+     "id": "F27",
+     "kind": "quote",
+     "status": "active",
+     "statement": "R. Deshmukh quoted a clause in an email stating that the deposit shall be adjusted against repainting at the end of the term.",
      "doc": "D5",
      "quote": "Clause 9 also says \"the deposit shall be adjusted against repainting at the end of the term\".",
      "span": {
@@ -584,22 +603,17 @@
       "line_start": 8,
       "line_end": 8
      },
-     "date": "2026-11-12",
-     "date_quote": "Date: 12 November 2026",
-     "date_span": {
-      "start": 60,
-      "end": 82,
-      "line_start": 4,
-      "line_end": 4
-     },
+     "date": null,
+     "date_quote": null,
+     "date_span": null,
      "amount": null,
      "currency": null
     },
     {
-     "id": "F27",
+     "id": "F28",
      "kind": "quote",
      "status": "active",
-     "statement": "R. Deshmukh stated in the email that bedroom walls were badly damaged and the full flat had to be repainted.",
+     "statement": "R. Deshmukh stated in an email that the bedroom walls were badly damaged and the full flat had to be repainted.",
      "doc": "D5",
      "quote": "The bedroom walls were badly damaged and the full flat had to be repainted.",
      "span": {
@@ -608,22 +622,17 @@
       "line_start": 9,
       "line_end": 9
      },
-     "date": "2026-11-12",
-     "date_quote": "Date: 12 November 2026",
-     "date_span": {
-      "start": 60,
-      "end": 82,
-      "line_start": 4,
-      "line_end": 4
-     },
+     "date": null,
+     "date_quote": null,
+     "date_span": null,
      "amount": null,
      "currency": null
     },
     {
-     "id": "F28",
+     "id": "F29",
      "kind": "quote",
      "status": "active",
-     "statement": "R. Deshmukh stated in the email there is a painting bill from Shree Painters dated 26 September 2026 for INR 18,500.",
+     "statement": "R. Deshmukh stated in an email that there was a painting bill from Shree Painters dated 26 September 2026 for INR 18,500.",
      "doc": "D5",
      "quote": "Painting bill from Shree Painters dated 26 September 2026: INR 18,500.",
      "span": {
@@ -644,10 +653,10 @@
      "currency": "INR"
     },
     {
-     "id": "F29",
+     "id": "F30",
      "kind": "quote",
      "status": "active",
-     "statement": "R. Deshmukh stated in the email that deep cleaning cost INR 6,500, paid in cash with no bill.",
+     "statement": "R. Deshmukh stated in an email that deep cleaning was paid in cash with no bill for INR 6,500.",
      "doc": "D5",
      "quote": "Deep cleaning, paid in cash, no bill: INR 6,500.",
      "span": {
@@ -656,61 +665,17 @@
       "line_start": 11,
       "line_end": 11
      },
-     "date": "2026-11-12",
-     "date_quote": "Date: 12 November 2026",
-     "date_span": {
-      "start": 60,
-      "end": 82,
-      "line_start": 4,
-      "line_end": 4
-     },
+     "date": null,
+     "date_quote": null,
+     "date_span": null,
      "amount": "6.5E+3",
      "currency": "INR"
-    },
-    {
-     "id": "F30",
-     "kind": "quote",
-     "status": "active",
-     "statement": "R. Deshmukh stated in the email that INR 30,000 was deducted and nothing more is payable.",
-     "doc": "D5",
-     "quote": "That is why I deducted INR 30,000. Nothing more is payable.",
-     "span": {
-      "start": 475,
-      "end": 534,
-      "line_start": 12,
-      "line_end": 12
-     },
-     "date": "2026-11-12",
-     "date_quote": "Date: 12 November 2026",
-     "date_span": {
-      "start": 60,
-      "end": 82,
-      "line_start": 4,
-      "line_end": 4
-     },
-     "amount": "3E+4",
-     "currency": "INR"
-    },
-    {
-     "id": "C3",
-     "kind": "calculation",
-     "status": "active",
-     "statement": "18,500 + 6,500 = 25,000 INR",
-     "operation": "sum",
-     "inputs": [
-      "F28",
-      "F29"
-     ],
-     "date": null,
-     "currency": "INR",
-     "amount": "25000",
-     "value": "25000"
     },
     {
      "id": "F31",
      "kind": "quote",
      "status": "active",
-     "statement": "R. Deshmukh stated in the email that he deducted INR 30,000 based on the painting and cleaning costs.",
+     "statement": "R. Deshmukh stated in an email that INR 30,000 was deducted and nothing more is payable.",
      "doc": "D5",
      "quote": "That is why I deducted INR 30,000. Nothing more is payable.",
      "span": {
@@ -722,8 +687,23 @@
      "date": null,
      "date_quote": null,
      "date_span": null,
-     "amount": null,
+     "amount": "3E+4",
      "currency": "INR"
+    },
+    {
+     "id": "C3",
+     "kind": "calculation",
+     "status": "active",
+     "statement": "18,500 + 6,500 = 25,000 INR",
+     "operation": "sum",
+     "inputs": [
+      "F29",
+      "F30"
+     ],
+     "date": null,
+     "currency": "INR",
+     "amount": "25000",
+     "value": "25000"
     },
     {
      "id": "Q1",
@@ -731,7 +711,7 @@
      "status": "active",
      "statement": "Landlord's reply email quotes the words \"the deposit shall be adjusted against repainting at the end of the term\". They do not appear in the copy of Rental agreement extract in this case.",
      "inputs": [
-      "F26"
+      "F27"
      ],
      "checked_doc": "D1",
      "found": false,
@@ -744,118 +724,101 @@
     {
      "id": "X1",
      "facts": [
-      "F28",
-      "F29",
-      "F30",
-      "C3"
+      "F27",
+      "Q1"
      ],
-     "explanation": "R. Deshmukh deducted INR 30,000 (F30), but the itemised painting bill of INR 18,500 (F28) and cleaning of INR 6,500 (F29) only sum to INR 25,000 (C3).",
+     "explanation": "D5 quotes \\\"the deposit shall be adjusted against repainting at the end of the term\\\" as coming from Clause 9, but check_quotation (Q1) proves that these words do not appear in D1.",
      "status": "active"
     },
     {
      "id": "X2",
      "facts": [
-      "F26",
-      "F25"
+      "F6",
+      "F29"
      ],
-     "explanation": "D5 quotes Clause 9 as stating \\\"the deposit shall be adjusted against repainting at the end of the term\\\" (F26), but D1 Clause 9 actually states: \\\"The Licensor shall refund the deposit within 30 days of the Licensee returning the keys, less any deductions for damage. Every deduction must be itemised in writing and supported by a bill\\\" (F2), and contains no such text regarding automatic adjustment for repainting.",
+     "explanation": "R. Deshmukh claims in D5 that the painting bill is dated 26 September 2026 (F29), which is before the lease term ended and before the tenant vacated the flat on 30 September 2026 (F6).",
      "status": "active"
     },
     {
      "id": "X3",
      "facts": [
-      "F5",
-      "F22",
-      "F28"
+      "F29",
+      "F30",
+      "F31",
+      "C3"
      ],
-     "explanation": "R. Deshmukh claims in D5 that the painting bill from Shree Painters is dated 26 September 2026 for INR 18,500 (F28), which is four days before the lease term ended and before the tenant vacated the flat on 30 September 2026 (F5, F22).",
+     "explanation": "The claimed total deduction of INR 30,000 (F31) does not match the sum of the itemised amounts of INR 25,000 (C3: INR 18,500 + INR 6,500) from F29 and F30.",
      "status": "active"
     },
     {
      "id": "X4",
      "facts": [
-      "F5",
-      "F25"
+      "F6",
+      "F26"
      ],
-     "explanation": "A. Kulkarni stated keys were returned on 30 September 2026, whereas R. Deshmukh claimed they were returned on 9 October 2026.",
+     "explanation": "A. Kulkarni stated keys were returned on 30 September 2026 while R. Deshmukh claimed they were returned on 9 October 2026.",
      "status": "active"
     },
     {
      "id": "X5",
      "facts": [
-      "F14",
-      "F27"
+      "F16",
+      "F28"
      ],
-     "explanation": "The move-out checklist notes bedroom walls had small nail holes and no other marks, whereas R. Deshmukh stated they were badly damaged.",
-     "status": "active"
-    },
-    {
-     "id": "X6",
-     "facts": [
-      "F9",
-      "F30"
-     ],
-     "explanation": "R. Deshmukh stated in the chat he sent 30,000 and the rest went towards painting, whereas in the email he stated he deducted INR 30,000.",
+     "explanation": "The move-out checklist records small nail holes on bedroom walls, whereas R. Deshmukh stated the bedroom walls were badly damaged.",
      "status": "active"
     }
    ],
    "gaps": [
     {
      "id": "G1",
-     "missing": "Bill for painting expenses",
-     "why": "Clause 9 requires every deduction to be supported by a bill, and Landlord claimed INR 30,000 went towards painting.",
+     "missing": "Painting bill or invoice supporting the deduction from the security deposit",
+     "why": "Clause 9 of the rental agreement requires every deduction to be supported by a bill, and R. Deshmukh deducted INR 30,000 without providing one.",
      "status": "open"
     }
    ],
    "challenges": [
     {
-     "title": "Disputed Key Handover Date",
-     "objection": "The landlord claims the keys were only returned on 9 October 2026, meaning the timeline for deductions and refund is evaluated differently than the tenant asserts.",
-     "helps": "the other side",
+     "title": "Timely Key Return and Refund Period",
+     "objection": "We maintain that the keys were returned on 9 October 2026, meaning our partial refund was issued well within the 30-day window following key handover.",
+     "helps": "my client",
      "strength": "moderate",
      "targets": [
-      "F25"
+      "F6",
+      "F26"
      ],
-     "answer_with": "Written acknowledgment from Suresh the caretaker confirming receipt of both sets of keys on 30 September 2026."
+     "answer_with": "The chat message confirming the handover of both sets of keys to the caretaker on 30 September 2026."
     },
     {
-     "title": "Condition of Bedroom Walls",
-     "objection": "The landlord maintains that the bedroom walls were badly damaged and required full flat repainting, contradicting the move-out checklist.",
-     "helps": "the other side",
-     "strength": "moderate",
-     "targets": [
-      "F27"
-     ],
-     "answer_with": "The move-out checklist signed by the caretaker noting only small nail holes and no other marks."
-    },
-    {
-     "title": "Alleged Cleaning Expenses",
-     "objection": "A portion of the deposit was retained to cover deep cleaning costs incurred during the turnover of the flat.",
-     "helps": "the other side",
+     "title": "Condition of Bedroom Walls and Painting Requirement",
+     "objection": "Our position is that the bedroom walls suffered significant damage requiring full flat repainting and justification for our deductions.",
+     "helps": "my client",
      "strength": "weak",
      "targets": [
-      "F29"
+      "F16",
+      "F28"
      ],
-     "answer_with": "An itemised tax invoice or bill supporting the deep cleaning expense, as required by Clause 9."
+     "answer_with": "The move-out checklist explicitly recording only small nail holes and no other marks on the bedroom walls."
     },
     {
-     "title": "Disputed Lease Terminology",
-     "objection": "The landlord asserts that the agreement allows for deposits to be directly adjusted against repainting at the end of the term.",
-     "helps": "the other side",
-     "strength": "strong",
+     "title": "Deductions for Repainting and Cleaning Expenses",
+     "objection": "We incurred legitimate expenses for repainting and deep cleaning of the flat, which fully justify the amounts withheld from the security deposit.",
+     "helps": "my client",
+     "strength": "moderate",
      "targets": [
-      "F26",
-      "Q1"
+      "F29",
+      "F30",
+      "F31"
      ],
-     "answer_with": "The actual text of Clause 9 in the lease agreement which contains no such provision."
+     "answer_with": "A fully itemized and valid set of bills covering the exact total deduction claimed."
     }
    ],
    "letter": {
     "version": 2,
-    "subject": "Remaining Security Deposit Refund for Flat 12, Maple Court",
+    "subject": "Return of remaining security deposit",
     "sentences": [
      {
-      "text": "Dear [Recipient],",
+      "text": "Dear R. Deshmukh,",
       "role": "courtesy",
       "cites": [],
       "paragraph": 1,
@@ -863,106 +826,104 @@
       "basis": "none"
      },
      {
-      "text": "I am writing concerning the remaining balance of INR 30,000 from the security deposit of INR 60,000 paid for Flat 12, Maple Court.",
+      "text": "I transferred the security deposit of INR 60,000 on 1 October 2025 for Flat 12 at Maple Court.",
       "role": "claim",
       "cites": [
-       "F1",
-       "F18",
-       "F19",
-       "C2"
+       "F20",
+       "F22"
       ],
       "paragraph": 2,
+      "disputed": false,
+      "basis": "quote"
+     },
+     {
+      "text": "I vacated the flat and handed both sets of keys to the caretaker Suresh at 5 pm on 30 September 2026.",
+      "role": "claim",
+      "cites": [
+       "F6"
+      ],
+      "paragraph": 2,
+      "disputed": true,
+      "basis": "quote"
+     },
+     {
+      "text": "You acknowledged the key handover on 30 September 2026.",
+      "role": "claim",
+      "cites": [
+       "F7"
+      ],
+      "paragraph": 2,
+      "disputed": false,
+      "basis": "quote"
+     },
+     {
+      "text": "You transferred INR 30,000 on 2 November 2026, leaving a balance of INR 30,000 still owed from the security deposit.",
+      "role": "claim",
+      "cites": [
+       "F21",
+       "C1"
+      ],
+      "paragraph": 3,
       "disputed": false,
       "basis": "code"
      },
      {
-      "text": "Both sets of keys were handed over to Suresh the caretaker on 30 September 2026 at 5 pm, as confirmed by the written acknowledgment on the move-out checklist.",
+      "text": "The rental agreement requires every deduction to be supported by a bill.",
       "role": "claim",
       "cites": [
-       "F5",
-       "F11",
-       "F12",
-       "F17"
-      ],
-      "paragraph": 2,
-      "disputed": true,
-      "basis": "quote"
-     },
-     {
-      "text": "Regarding your claim about the key handover date, the move-out checklist and chat records establish that the keys were returned on 30 September 2026.",
-      "role": "claim",
-      "cites": [
-       "F5",
-       "F11",
-       "F25"
-      ],
-      "paragraph": 2,
-      "disputed": true,
-      "basis": "quote"
-     },
-     {
-      "text": "Clause 9 of our rental agreement requires that every deduction must be itemised in writing and supported by a bill.",
-      "role": "claim",
-      "cites": [
-       "F2"
+       "F3"
       ],
       "paragraph": 3,
       "disputed": false,
       "basis": "quote"
      },
      {
-      "text": "Furthermore, the quoted words that the deposit shall be adjusted against repainting at the end of the term do not appear in the document.",
+      "text": "I have not received any bills for the withheld amount.",
+      "role": "claim",
+      "cites": [
+       "F12"
+      ],
+      "paragraph": 3,
+      "disputed": false,
+      "basis": "quote"
+     },
+     {
+      "text": "The move-out checklist records that the bedroom walls had only small nail holes and no other marks.",
+      "role": "claim",
+      "cites": [
+       "F16"
+      ],
+      "paragraph": 4,
+      "disputed": true,
+      "basis": "quote"
+     },
+     {
+      "text": "The rental agreement states that small nail holes and faded paint are ordinary wear and tear and not damage.",
+      "role": "claim",
+      "cites": [
+       "F4"
+      ],
+      "paragraph": 4,
+      "disputed": false,
+      "basis": "quote"
+     },
+     {
+      "text": "The quotation check confirms that the words quoted in your email regarding repainting do not appear in the rental agreement extract.",
       "role": "claim",
       "cites": [
        "Q1"
       ],
-      "paragraph": 3,
-      "disputed": false,
-      "basis": "code"
-     },
-     {
-      "text": "The move-out checklist notes that the bedroom walls had small nail holes and no other marks, which constitutes ordinary wear and tear rather than damage under Clause 11.",
-      "role": "claim",
-      "cites": [
-       "F3",
-       "F14",
-       "F27"
-      ],
-      "paragraph": 3,
-      "disputed": true,
-      "basis": "quote"
-     },
-     {
-      "text": "The painting bill provided is dated 26 September 2026, which is before the lease term ended.",
-      "role": "claim",
-      "cites": [
-       "F22",
-       "F28"
-      ],
-      "paragraph": 3,
-      "disputed": true,
-      "basis": "quote"
-     },
-     {
-      "text": "Additionally, the stated painting and cleaning expenses only sum to INR 25,000, which does not reconcile with the INR 30,000 deduction made.",
-      "role": "claim",
-      "cites": [
-       "F28",
-       "F29",
-       "F30",
-       "C3"
-      ],
-      "paragraph": 3,
+      "paragraph": 4,
       "disputed": true,
       "basis": "code"
      },
      {
-      "text": "Please transfer the remaining deposit amount of INR 30,000 to my account.",
+      "text": "Please pay the remaining deposit of INR 30,000.",
       "role": "request",
       "cites": [
-       "C2"
+       "C1"
       ],
-      "paragraph": 4,
+      "paragraph": 5,
       "disputed": false,
       "basis": "code"
      },
@@ -970,31 +931,24 @@
       "text": "Sincerely,",
       "role": "courtesy",
       "cites": [],
-      "paragraph": 5,
+      "paragraph": 6,
       "disputed": false,
       "basis": "none"
      },
      {
-      "text": "[Your name]",
+      "text": "A. Kulkarni",
       "role": "courtesy",
       "cites": [],
-      "paragraph": 6,
+      "paragraph": 7,
       "disputed": false,
       "basis": "none"
      }
     ],
-    "blocked": [
-     {
-      "text": "The painting bill provided is dated 26 September 2026, which is before the lease term ended and before the flat was vacated.",
-      "reason": "Bad citation. There is no fact X3.",
-      "by": "code",
-      "round": 1
-     }
-    ],
+    "blocked": [],
     "trace": [
      [
       {
-       "text": "Dear [Recipient],",
+       "text": "Dear R. Deshmukh,",
        "cites": [],
        "passed": true,
        "greeting": true,
@@ -1002,12 +956,10 @@
        "by": null
       },
       {
-       "text": "I am writing concerning the remaining balance of INR 30,000 from the security deposit of INR 60,000 paid for Flat 12, Maple Court.",
+       "text": "I transferred the security deposit of INR 60,000 on 1 October 2025 for Flat 12 at Maple Court.",
        "cites": [
-        "F1",
-        "F18",
-        "F19",
-        "C2"
+        "F20",
+        "F22"
        ],
        "passed": true,
        "greeting": false,
@@ -1015,12 +967,9 @@
        "by": null
       },
       {
-       "text": "Both sets of keys were handed over to Suresh the caretaker on 30 September 2026 at 5 pm, as confirmed by the written acknowledgment on the move-out checklist.",
+       "text": "I vacated the flat and handed both sets of keys to the caretaker Suresh at 5 pm on 30 September 2026.",
        "cites": [
-        "F5",
-        "F11",
-        "F12",
-        "F17"
+        "F6"
        ],
        "passed": true,
        "greeting": false,
@@ -1028,11 +977,9 @@
        "by": null
       },
       {
-       "text": "Regarding your claim about the key handover date, the move-out checklist and chat records establish that the keys were returned on 30 September 2026.",
+       "text": "You acknowledged the key handover on 30 September 2026.",
        "cites": [
-        "F5",
-        "F11",
-        "F25"
+        "F7"
        ],
        "passed": true,
        "greeting": false,
@@ -1040,9 +987,10 @@
        "by": null
       },
       {
-       "text": "Clause 9 of our rental agreement requires that every deduction must be itemised in writing and supported by a bill.",
+       "text": "You transferred INR 30,000 on 2 November 2026, leaving a balance of INR 30,000 still owed from the security deposit.",
        "cites": [
-        "F2"
+        "F21",
+        "C1"
        ],
        "passed": true,
        "greeting": false,
@@ -1050,7 +998,47 @@
        "by": null
       },
       {
-       "text": "Furthermore, the quoted words that the deposit shall be adjusted against repainting at the end of the term do not appear in the document.",
+       "text": "The rental agreement requires every deduction to be supported by a bill.",
+       "cites": [
+        "F3"
+       ],
+       "passed": true,
+       "greeting": false,
+       "reason": null,
+       "by": null
+      },
+      {
+       "text": "I have not received any bills for the withheld amount.",
+       "cites": [
+        "F12"
+       ],
+       "passed": true,
+       "greeting": false,
+       "reason": null,
+       "by": null
+      },
+      {
+       "text": "The move-out checklist records that the bedroom walls had only small nail holes and no other marks.",
+       "cites": [
+        "F16"
+       ],
+       "passed": true,
+       "greeting": false,
+       "reason": null,
+       "by": null
+      },
+      {
+       "text": "The rental agreement states that small nail holes and faded paint are ordinary wear and tear and not damage.",
+       "cites": [
+        "F4"
+       ],
+       "passed": true,
+       "greeting": false,
+       "reason": null,
+       "by": null
+      },
+      {
+       "text": "The quotation check confirms that the words quoted in your email regarding repainting do not appear in the rental agreement extract.",
        "cites": [
         "Q1"
        ],
@@ -1060,46 +1048,9 @@
        "by": null
       },
       {
-       "text": "The move-out checklist notes that the bedroom walls had small nail holes and no other marks, which constitutes ordinary wear and tear rather than damage under Clause 11.",
+       "text": "Please pay the remaining deposit of INR 30,000.",
        "cites": [
-        "F3",
-        "F14",
-        "F27"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "The painting bill provided is dated 26 September 2026, which is before the lease term ended and before the flat was vacated.",
-       "cites": [
-        "F22",
-        "F28",
-        "X3"
-       ],
-       "passed": false,
-       "greeting": false,
-       "reason": "Bad citation. There is no fact X3.",
-       "by": "code"
-      },
-      {
-       "text": "Additionally, the stated painting and cleaning expenses only sum to INR 25,000, which does not reconcile with the INR 30,000 deduction made.",
-       "cites": [
-        "F28",
-        "F29",
-        "F30",
-        "C3"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Please transfer the remaining deposit amount of INR 30,000 to my account.",
-       "cites": [
-        "C2"
+        "C1"
        ],
        "passed": true,
        "greeting": false,
@@ -1115,137 +1066,7 @@
        "by": null
       },
       {
-       "text": "[Your name]",
-       "cites": [],
-       "passed": true,
-       "greeting": true,
-       "reason": null,
-       "by": null
-      }
-     ],
-     [
-      {
-       "text": "Dear [Recipient],",
-       "cites": [],
-       "passed": true,
-       "greeting": true,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "I am writing concerning the remaining balance of INR 30,000 from the security deposit of INR 60,000 paid for Flat 12, Maple Court.",
-       "cites": [
-        "F1",
-        "F18",
-        "F19",
-        "C2"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Both sets of keys were handed over to Suresh the caretaker on 30 September 2026 at 5 pm, as confirmed by the written acknowledgment on the move-out checklist.",
-       "cites": [
-        "F5",
-        "F11",
-        "F12",
-        "F17"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Regarding your claim about the key handover date, the move-out checklist and chat records establish that the keys were returned on 30 September 2026.",
-       "cites": [
-        "F5",
-        "F11",
-        "F25"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Clause 9 of our rental agreement requires that every deduction must be itemised in writing and supported by a bill.",
-       "cites": [
-        "F2"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Furthermore, the quoted words that the deposit shall be adjusted against repainting at the end of the term do not appear in the document.",
-       "cites": [
-        "Q1"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "The move-out checklist notes that the bedroom walls had small nail holes and no other marks, which constitutes ordinary wear and tear rather than damage under Clause 11.",
-       "cites": [
-        "F3",
-        "F14",
-        "F27"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "The painting bill provided is dated 26 September 2026, which is before the lease term ended.",
-       "cites": [
-        "F22",
-        "F28"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Additionally, the stated painting and cleaning expenses only sum to INR 25,000, which does not reconcile with the INR 30,000 deduction made.",
-       "cites": [
-        "F28",
-        "F29",
-        "F30",
-        "C3"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Please transfer the remaining deposit amount of INR 30,000 to my account.",
-       "cites": [
-        "C2"
-       ],
-       "passed": true,
-       "greeting": false,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "Sincerely,",
-       "cites": [],
-       "passed": true,
-       "greeting": true,
-       "reason": null,
-       "by": null
-      },
-      {
-       "text": "[Your name]",
+       "text": "A. Kulkarni",
        "cites": [],
        "passed": true,
        "greeting": true,
@@ -1260,24 +1081,21 @@
    "letters": [
     {
      "version": 1,
-     "subject": "Remaining Security Deposit for Flat 12, Maple Court",
+     "subject": "Remaining Security Deposit Return",
      "sentences": [
       {
        "text": "Dear R. Deshmukh,",
        "role": "courtesy",
-       "cites": [
-        "F21"
-       ],
+       "cites": [],
        "paragraph": 1,
        "disputed": false,
-       "basis": "quote"
+       "basis": "none"
       },
       {
-       "text": "I transferred INR 60,000.00 as an interest-free security deposit on 1 October 2025 under the rental agreement for Flat 12, Maple Court.",
+       "text": "I transferred an interest-free security deposit of INR 60,000 for Flat 12 on 1 October 2025.",
        "role": "claim",
        "cites": [
         "F1",
-        "F18",
         "F20",
         "F22"
        ],
@@ -1286,55 +1104,40 @@
        "basis": "quote"
       },
       {
-       "text": "I vacated the flat and handed both sets of keys to the caretaker Suresh at 5 pm on 30 September 2026.",
+       "text": "I vacated the flat and handed both sets of keys to Suresh the caretaker at 5 pm on 30 September 2026.",
        "role": "claim",
        "cites": [
-        "F5",
-        "F11",
-        "F12",
-        "F17",
-        "F22"
+        "F6",
+        "F14",
+        "F19"
        ],
        "paragraph": 2,
        "disputed": false,
        "basis": "quote"
       },
       {
-       "text": "The rental agreement requires you to refund the deposit within 30 days of returning keys, less any deductions for damage that are itemised in writing and supported by a bill.",
+       "text": "The move-out checklist recorded that the bedroom walls had only small nail holes with no other marks.",
        "role": "claim",
        "cites": [
-        "F2"
+        "F16",
+        "F19"
        ],
        "paragraph": 2,
        "disputed": false,
        "basis": "quote"
       },
       {
-       "text": "You transferred INR 30,000.00 on 2 November 2026, leaving a balance of INR 30,000.00 still owed.",
+       "text": "The rental agreement states that ordinary wear and tear, including small nail holes and faded paint, is not damage.",
        "role": "claim",
        "cites": [
-        "F9",
-        "F19",
-        "C2"
+        "F4"
        ],
-       "paragraph": 3,
-       "disputed": false,
-       "basis": "code"
-      },
-      {
-       "text": "Although you stated that the remaining amount went towards painting, the move-out checklist recorded only small nail holes in the bedroom walls.",
-       "role": "claim",
-       "cites": [
-        "F7",
-        "F9",
-        "F14"
-       ],
-       "paragraph": 3,
+       "paragraph": 2,
        "disputed": false,
        "basis": "quote"
       },
       {
-       "text": "The agreement states that ordinary wear and tear, including small nail holes and faded paint, is not damage.",
+       "text": "The agreement requires every deduction from the deposit to be itemised in writing and supported by a bill.",
        "role": "claim",
        "cites": [
         "F3"
@@ -1344,22 +1147,51 @@
        "basis": "quote"
       },
       {
-       "text": "Furthermore, you have not provided any bill to support the deduction.",
+       "text": "You stated that painting was needed in the bedroom and later mentioned that INR 30,000 went towards painting.",
        "role": "claim",
        "cites": [
-        "F2",
-        "F10"
+        "F9",
+        "F11"
        ],
        "paragraph": 3,
        "disputed": false,
        "basis": "quote"
       },
       {
-       "text": "Please transfer the remaining balance of INR 30,000.00 to my account.",
+       "text": "I have not received any bill or invoice to support this deduction.",
+       "role": "claim",
+       "cites": [
+        "F12"
+       ],
+       "paragraph": 3,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "I acknowledge that I received a transfer of INR 30,000 from you on 2 November 2026.",
+       "role": "claim",
+       "cites": [
+        "F21"
+       ],
+       "paragraph": 3,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "After accounting for that payment, the remaining balance of the security deposit is INR 30,000.",
+       "role": "claim",
+       "cites": [
+        "C1"
+       ],
+       "paragraph": 3,
+       "disputed": false,
+       "basis": "code"
+      },
+      {
+       "text": "Please transfer the remaining balance of INR 30,000 to my bank account.",
        "role": "request",
        "cites": [
-        "C2",
-        "F19"
+        "C1"
        ],
        "paragraph": 4,
        "disputed": false,
@@ -1376,39 +1208,27 @@
       {
        "text": "A. Kulkarni",
        "role": "courtesy",
-       "cites": [
-        "F21"
-       ],
+       "cites": [],
        "paragraph": 6,
        "disputed": false,
-       "basis": "quote"
+       "basis": "none"
       }
      ],
-     "blocked": [
-      {
-       "text": "Furthermore, you have not provided any bill to support the painting deduction.",
-       "reason": "Bad citation. There is no fact G1.",
-       "by": "code",
-       "round": 1
-      }
-     ],
+     "blocked": [],
      "trace": [
       [
        {
         "text": "Dear R. Deshmukh,",
-        "cites": [
-         "F21"
-        ],
+        "cites": [],
         "passed": true,
-        "greeting": false,
+        "greeting": true,
         "reason": null,
         "by": null
        },
        {
-        "text": "I transferred INR 60,000.00 as an interest-free security deposit on 1 October 2025 under the rental agreement for Flat 12, Maple Court.",
+        "text": "I transferred an interest-free security deposit of INR 60,000 for Flat 12 on 1 October 2025.",
         "cites": [
          "F1",
-         "F18",
          "F20",
          "F22"
         ],
@@ -1418,13 +1238,11 @@
         "by": null
        },
        {
-        "text": "I vacated the flat and handed both sets of keys to the caretaker Suresh at 5 pm on 30 September 2026.",
+        "text": "I vacated the flat and handed both sets of keys to Suresh the caretaker at 5 pm on 30 September 2026.",
         "cites": [
-         "F5",
-         "F11",
-         "F12",
-         "F17",
-         "F22"
+         "F6",
+         "F14",
+         "F19"
         ],
         "passed": true,
         "greeting": false,
@@ -1432,9 +1250,10 @@
         "by": null
        },
        {
-        "text": "The rental agreement requires you to refund the deposit within 30 days of returning keys, less any deductions for damage that are itemised in writing and supported by a bill.",
+        "text": "The move-out checklist recorded that the bedroom walls had only small nail holes with no other marks.",
         "cites": [
-         "F2"
+         "F16",
+         "F19"
         ],
         "passed": true,
         "greeting": false,
@@ -1442,11 +1261,9 @@
         "by": null
        },
        {
-        "text": "You transferred INR 30,000.00 on 2 November 2026, leaving a balance of INR 30,000.00 still owed.",
+        "text": "The rental agreement states that ordinary wear and tear, including small nail holes and faded paint, is not damage.",
         "cites": [
-         "F9",
-         "F19",
-         "C2"
+         "F4"
         ],
         "passed": true,
         "greeting": false,
@@ -1454,19 +1271,7 @@
         "by": null
        },
        {
-        "text": "Although you stated that the remaining amount went towards painting, the move-out checklist recorded only small nail holes in the bedroom walls.",
-        "cites": [
-         "F7",
-         "F9",
-         "F14"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "The agreement states that ordinary wear and tear, including small nail holes and faded paint, is not damage.",
+        "text": "The agreement requires every deduction from the deposit to be itemised in writing and supported by a bill.",
         "cites": [
          "F3"
         ],
@@ -1476,21 +1281,50 @@
         "by": null
        },
        {
-        "text": "Furthermore, you have not provided any bill to support the painting deduction.",
+        "text": "You stated that painting was needed in the bedroom and later mentioned that INR 30,000 went towards painting.",
         "cites": [
-         "F10",
-         "G1"
+         "F9",
+         "F11"
         ],
-        "passed": false,
+        "passed": true,
         "greeting": false,
-        "reason": "Bad citation. There is no fact G1.",
-        "by": "code"
+        "reason": null,
+        "by": null
        },
        {
-        "text": "Please transfer the remaining balance of INR 30,000.00 to my account.",
+        "text": "I have not received any bill or invoice to support this deduction.",
         "cites": [
-         "C2",
-         "F19"
+         "F12"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "I acknowledge that I received a transfer of INR 30,000 from you on 2 November 2026.",
+        "cites": [
+         "F21"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "After accounting for that payment, the remaining balance of the security deposit is INR 30,000.",
+        "cites": [
+         "C1"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Please transfer the remaining balance of INR 30,000 to my bank account.",
+        "cites": [
+         "C1"
         ],
         "passed": true,
         "greeting": false,
@@ -1507,134 +1341,9 @@
        },
        {
         "text": "A. Kulkarni",
-        "cites": [
-         "F21"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       }
-      ],
-      [
-       {
-        "text": "Dear R. Deshmukh,",
-        "cites": [
-         "F21"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "I transferred INR 60,000.00 as an interest-free security deposit on 1 October 2025 under the rental agreement for Flat 12, Maple Court.",
-        "cites": [
-         "F1",
-         "F18",
-         "F20",
-         "F22"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "I vacated the flat and handed both sets of keys to the caretaker Suresh at 5 pm on 30 September 2026.",
-        "cites": [
-         "F5",
-         "F11",
-         "F12",
-         "F17",
-         "F22"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "The rental agreement requires you to refund the deposit within 30 days of returning keys, less any deductions for damage that are itemised in writing and supported by a bill.",
-        "cites": [
-         "F2"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "You transferred INR 30,000.00 on 2 November 2026, leaving a balance of INR 30,000.00 still owed.",
-        "cites": [
-         "F9",
-         "F19",
-         "C2"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Although you stated that the remaining amount went towards painting, the move-out checklist recorded only small nail holes in the bedroom walls.",
-        "cites": [
-         "F7",
-         "F9",
-         "F14"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "The agreement states that ordinary wear and tear, including small nail holes and faded paint, is not damage.",
-        "cites": [
-         "F3"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Furthermore, you have not provided any bill to support the deduction.",
-        "cites": [
-         "F2",
-         "F10"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Please transfer the remaining balance of INR 30,000.00 to my account.",
-        "cites": [
-         "C2",
-         "F19"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Sincerely,",
         "cites": [],
         "passed": true,
         "greeting": true,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "A. Kulkarni",
-        "cites": [
-         "F21"
-        ],
-        "passed": true,
-        "greeting": false,
         "reason": null,
         "by": null
        }
@@ -1645,10 +1354,10 @@
     },
     {
      "version": 2,
-     "subject": "Remaining Security Deposit Refund for Flat 12, Maple Court",
+     "subject": "Return of remaining security deposit",
      "sentences": [
       {
-       "text": "Dear [Recipient],",
+       "text": "Dear R. Deshmukh,",
        "role": "courtesy",
        "cites": [],
        "paragraph": 1,
@@ -1656,106 +1365,104 @@
        "basis": "none"
       },
       {
-       "text": "I am writing concerning the remaining balance of INR 30,000 from the security deposit of INR 60,000 paid for Flat 12, Maple Court.",
+       "text": "I transferred the security deposit of INR 60,000 on 1 October 2025 for Flat 12 at Maple Court.",
        "role": "claim",
        "cites": [
-        "F1",
-        "F18",
-        "F19",
-        "C2"
+        "F20",
+        "F22"
        ],
        "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "I vacated the flat and handed both sets of keys to the caretaker Suresh at 5 pm on 30 September 2026.",
+       "role": "claim",
+       "cites": [
+        "F6"
+       ],
+       "paragraph": 2,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "You acknowledged the key handover on 30 September 2026.",
+       "role": "claim",
+       "cites": [
+        "F7"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "You transferred INR 30,000 on 2 November 2026, leaving a balance of INR 30,000 still owed from the security deposit.",
+       "role": "claim",
+       "cites": [
+        "F21",
+        "C1"
+       ],
+       "paragraph": 3,
        "disputed": false,
        "basis": "code"
       },
       {
-       "text": "Both sets of keys were handed over to Suresh the caretaker on 30 September 2026 at 5 pm, as confirmed by the written acknowledgment on the move-out checklist.",
+       "text": "The rental agreement requires every deduction to be supported by a bill.",
        "role": "claim",
        "cites": [
-        "F5",
-        "F11",
-        "F12",
-        "F17"
-       ],
-       "paragraph": 2,
-       "disputed": true,
-       "basis": "quote"
-      },
-      {
-       "text": "Regarding your claim about the key handover date, the move-out checklist and chat records establish that the keys were returned on 30 September 2026.",
-       "role": "claim",
-       "cites": [
-        "F5",
-        "F11",
-        "F25"
-       ],
-       "paragraph": 2,
-       "disputed": true,
-       "basis": "quote"
-      },
-      {
-       "text": "Clause 9 of our rental agreement requires that every deduction must be itemised in writing and supported by a bill.",
-       "role": "claim",
-       "cites": [
-        "F2"
+        "F3"
        ],
        "paragraph": 3,
        "disputed": false,
        "basis": "quote"
       },
       {
-       "text": "Furthermore, the quoted words that the deposit shall be adjusted against repainting at the end of the term do not appear in the document.",
+       "text": "I have not received any bills for the withheld amount.",
+       "role": "claim",
+       "cites": [
+        "F12"
+       ],
+       "paragraph": 3,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "The move-out checklist records that the bedroom walls had only small nail holes and no other marks.",
+       "role": "claim",
+       "cites": [
+        "F16"
+       ],
+       "paragraph": 4,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "The rental agreement states that small nail holes and faded paint are ordinary wear and tear and not damage.",
+       "role": "claim",
+       "cites": [
+        "F4"
+       ],
+       "paragraph": 4,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "The quotation check confirms that the words quoted in your email regarding repainting do not appear in the rental agreement extract.",
        "role": "claim",
        "cites": [
         "Q1"
        ],
-       "paragraph": 3,
-       "disputed": false,
-       "basis": "code"
-      },
-      {
-       "text": "The move-out checklist notes that the bedroom walls had small nail holes and no other marks, which constitutes ordinary wear and tear rather than damage under Clause 11.",
-       "role": "claim",
-       "cites": [
-        "F3",
-        "F14",
-        "F27"
-       ],
-       "paragraph": 3,
-       "disputed": true,
-       "basis": "quote"
-      },
-      {
-       "text": "The painting bill provided is dated 26 September 2026, which is before the lease term ended.",
-       "role": "claim",
-       "cites": [
-        "F22",
-        "F28"
-       ],
-       "paragraph": 3,
-       "disputed": true,
-       "basis": "quote"
-      },
-      {
-       "text": "Additionally, the stated painting and cleaning expenses only sum to INR 25,000, which does not reconcile with the INR 30,000 deduction made.",
-       "role": "claim",
-       "cites": [
-        "F28",
-        "F29",
-        "F30",
-        "C3"
-       ],
-       "paragraph": 3,
+       "paragraph": 4,
        "disputed": true,
        "basis": "code"
       },
       {
-       "text": "Please transfer the remaining deposit amount of INR 30,000 to my account.",
+       "text": "Please pay the remaining deposit of INR 30,000.",
        "role": "request",
        "cites": [
-        "C2"
+        "C1"
        ],
-       "paragraph": 4,
+       "paragraph": 5,
        "disputed": false,
        "basis": "code"
       },
@@ -1763,31 +1470,24 @@
        "text": "Sincerely,",
        "role": "courtesy",
        "cites": [],
-       "paragraph": 5,
+       "paragraph": 6,
        "disputed": false,
        "basis": "none"
       },
       {
-       "text": "[Your name]",
+       "text": "A. Kulkarni",
        "role": "courtesy",
        "cites": [],
-       "paragraph": 6,
+       "paragraph": 7,
        "disputed": false,
        "basis": "none"
       }
      ],
-     "blocked": [
-      {
-       "text": "The painting bill provided is dated 26 September 2026, which is before the lease term ended and before the flat was vacated.",
-       "reason": "Bad citation. There is no fact X3.",
-       "by": "code",
-       "round": 1
-      }
-     ],
+     "blocked": [],
      "trace": [
       [
        {
-        "text": "Dear [Recipient],",
+        "text": "Dear R. Deshmukh,",
         "cites": [],
         "passed": true,
         "greeting": true,
@@ -1795,12 +1495,10 @@
         "by": null
        },
        {
-        "text": "I am writing concerning the remaining balance of INR 30,000 from the security deposit of INR 60,000 paid for Flat 12, Maple Court.",
+        "text": "I transferred the security deposit of INR 60,000 on 1 October 2025 for Flat 12 at Maple Court.",
         "cites": [
-         "F1",
-         "F18",
-         "F19",
-         "C2"
+         "F20",
+         "F22"
         ],
         "passed": true,
         "greeting": false,
@@ -1808,12 +1506,9 @@
         "by": null
        },
        {
-        "text": "Both sets of keys were handed over to Suresh the caretaker on 30 September 2026 at 5 pm, as confirmed by the written acknowledgment on the move-out checklist.",
+        "text": "I vacated the flat and handed both sets of keys to the caretaker Suresh at 5 pm on 30 September 2026.",
         "cites": [
-         "F5",
-         "F11",
-         "F12",
-         "F17"
+         "F6"
         ],
         "passed": true,
         "greeting": false,
@@ -1821,11 +1516,9 @@
         "by": null
        },
        {
-        "text": "Regarding your claim about the key handover date, the move-out checklist and chat records establish that the keys were returned on 30 September 2026.",
+        "text": "You acknowledged the key handover on 30 September 2026.",
         "cites": [
-         "F5",
-         "F11",
-         "F25"
+         "F7"
         ],
         "passed": true,
         "greeting": false,
@@ -1833,9 +1526,10 @@
         "by": null
        },
        {
-        "text": "Clause 9 of our rental agreement requires that every deduction must be itemised in writing and supported by a bill.",
+        "text": "You transferred INR 30,000 on 2 November 2026, leaving a balance of INR 30,000 still owed from the security deposit.",
         "cites": [
-         "F2"
+         "F21",
+         "C1"
         ],
         "passed": true,
         "greeting": false,
@@ -1843,7 +1537,47 @@
         "by": null
        },
        {
-        "text": "Furthermore, the quoted words that the deposit shall be adjusted against repainting at the end of the term do not appear in the document.",
+        "text": "The rental agreement requires every deduction to be supported by a bill.",
+        "cites": [
+         "F3"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "I have not received any bills for the withheld amount.",
+        "cites": [
+         "F12"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "The move-out checklist records that the bedroom walls had only small nail holes and no other marks.",
+        "cites": [
+         "F16"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "The rental agreement states that small nail holes and faded paint are ordinary wear and tear and not damage.",
+        "cites": [
+         "F4"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "The quotation check confirms that the words quoted in your email regarding repainting do not appear in the rental agreement extract.",
         "cites": [
          "Q1"
         ],
@@ -1853,46 +1587,9 @@
         "by": null
        },
        {
-        "text": "The move-out checklist notes that the bedroom walls had small nail holes and no other marks, which constitutes ordinary wear and tear rather than damage under Clause 11.",
+        "text": "Please pay the remaining deposit of INR 30,000.",
         "cites": [
-         "F3",
-         "F14",
-         "F27"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "The painting bill provided is dated 26 September 2026, which is before the lease term ended and before the flat was vacated.",
-        "cites": [
-         "F22",
-         "F28",
-         "X3"
-        ],
-        "passed": false,
-        "greeting": false,
-        "reason": "Bad citation. There is no fact X3.",
-        "by": "code"
-       },
-       {
-        "text": "Additionally, the stated painting and cleaning expenses only sum to INR 25,000, which does not reconcile with the INR 30,000 deduction made.",
-        "cites": [
-         "F28",
-         "F29",
-         "F30",
-         "C3"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Please transfer the remaining deposit amount of INR 30,000 to my account.",
-        "cites": [
-         "C2"
+         "C1"
         ],
         "passed": true,
         "greeting": false,
@@ -1908,137 +1605,7 @@
         "by": null
        },
        {
-        "text": "[Your name]",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       }
-      ],
-      [
-       {
-        "text": "Dear [Recipient],",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "I am writing concerning the remaining balance of INR 30,000 from the security deposit of INR 60,000 paid for Flat 12, Maple Court.",
-        "cites": [
-         "F1",
-         "F18",
-         "F19",
-         "C2"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Both sets of keys were handed over to Suresh the caretaker on 30 September 2026 at 5 pm, as confirmed by the written acknowledgment on the move-out checklist.",
-        "cites": [
-         "F5",
-         "F11",
-         "F12",
-         "F17"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Regarding your claim about the key handover date, the move-out checklist and chat records establish that the keys were returned on 30 September 2026.",
-        "cites": [
-         "F5",
-         "F11",
-         "F25"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Clause 9 of our rental agreement requires that every deduction must be itemised in writing and supported by a bill.",
-        "cites": [
-         "F2"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Furthermore, the quoted words that the deposit shall be adjusted against repainting at the end of the term do not appear in the document.",
-        "cites": [
-         "Q1"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "The move-out checklist notes that the bedroom walls had small nail holes and no other marks, which constitutes ordinary wear and tear rather than damage under Clause 11.",
-        "cites": [
-         "F3",
-         "F14",
-         "F27"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "The painting bill provided is dated 26 September 2026, which is before the lease term ended.",
-        "cites": [
-         "F22",
-         "F28"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Additionally, the stated painting and cleaning expenses only sum to INR 25,000, which does not reconcile with the INR 30,000 deduction made.",
-        "cites": [
-         "F28",
-         "F29",
-         "F30",
-         "C3"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Please transfer the remaining deposit amount of INR 30,000 to my account.",
-        "cites": [
-         "C2"
-        ],
-        "passed": true,
-        "greeting": false,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "Sincerely,",
-        "cites": [],
-        "passed": true,
-        "greeting": true,
-        "reason": null,
-        "by": null
-       },
-       {
-        "text": "[Your name]",
+        "text": "A. Kulkarni",
         "cites": [],
         "passed": true,
         "greeting": true,
@@ -2092,7 +1659,8 @@
       "F20",
       "F21",
       "F22",
-      "F23"
+      "F23",
+      "F24"
      ],
      "facts_retired": [],
      "contradictions_added": [],
@@ -2105,7 +1673,6 @@
      ],
      "facts_added": [
       "C3",
-      "F24",
       "F25",
       "F26",
       "F27",
@@ -2121,8 +1688,7 @@
       "X2",
       "X3",
       "X4",
-      "X5",
-      "X6"
+      "X5"
      ],
      "gaps_closed": []
     }
@@ -2135,14 +1701,18 @@
     "D4",
     "D5"
    ],
+   "parties": {
+    "user": "A. Kulkarni",
+    "opponent": "R. Deshmukh"
+   },
    "recorded": {
-    "at": "2026-12-29T15:35:16+00:00",
+    "at": "2026-12-29T15:52:49+00:00",
     "models": [
      "gemini-3.5-flash-lite"
     ]
    }
   },
-  "created_at": "2026-12-29T15:31:25+00:00"
+  "created_at": "2026-12-29T15:49:10+00:00"
  },
  "documents": [
   {
@@ -2150,35 +1720,35 @@
    "label": "D1",
    "name": "Rental agreement extract",
    "text": "FICTIONAL SAMPLE DOCUMENT\nLeave and licence agreement, Flat 12, Maple Court, Pune (extract)\nLicensor: R. Deshmukh. Licensee: A. Kulkarni.\nTerm: 1 October 2025 to 30 September 2026.\nClause 4. The Licensee shall pay an interest-free security deposit of INR 60,000.\nClause 9. The Licensor shall refund the deposit within 30 days of the Licensee returning the keys, less any deductions for damage. Every deduction must be itemised in writing and supported by a bill.\nClause 11. Ordinary wear and tear is not damage. This includes small nail holes and faded paint.\nClause 14. The Licensee shall leave the flat reasonably clean.",
-   "created_at": "2026-12-29T15:31:25+00:00"
+   "created_at": "2026-12-29T15:49:10+00:00"
   },
   {
    "case_id": "demo-deposit",
    "label": "D2",
    "name": "Chat with landlord",
    "text": "FICTIONAL SAMPLE DOCUMENT\n[30/09/2026, 17:12] A. Kulkarni: Hi sir, I have vacated the flat. Both sets of keys given to Suresh (caretaker) at 5 pm today.\n[30/09/2026, 18:40] R. Deshmukh: Ok noted. Will check the flat and send deposit.\n[14/10/2026, 10:05] A. Kulkarni: Sir any update on the deposit?\n[14/10/2026, 13:31] R. Deshmukh: Painting is needed in bedroom. Will deduct some amount.\n[14/10/2026, 13:35] A. Kulkarni: Please share the bill sir. Only small nail holes were there.\n[02/11/2026, 09:20] R. Deshmukh: Sent 30,000. Rest is gone in painting.\n[02/11/2026, 09:26] A. Kulkarni: I have not received any bill. Please send the remaining deposit.",
-   "created_at": "2026-12-29T15:31:25+00:00"
+   "created_at": "2026-12-29T15:49:10+00:00"
   },
   {
    "case_id": "demo-deposit",
    "label": "D3",
    "name": "Move-out checklist",
    "text": "FICTIONAL SAMPLE DOCUMENT\nMove-out checklist, Flat 12, Maple Court\nDate: 30/09/2026\nKeys: 2 sets received\nLiving room walls: good\nBedroom walls: small nail holes, no other marks\nKitchen: clean\nBathroom: clean, tap washer worn\nChecked by: Suresh P., caretaker",
-   "created_at": "2026-12-29T15:31:25+00:00"
+   "created_at": "2026-12-29T15:49:10+00:00"
   },
   {
    "case_id": "demo-deposit",
    "label": "D4",
    "name": "Bank entries",
    "text": "FICTIONAL SAMPLE DOCUMENT\nAccount of A. Kulkarni, selected entries\n01/10/2025  Transfer to R DESHMUKH  ref SECURITY DEPOSIT FLAT 12  Debit INR 60,000.00\n02/11/2026  Transfer from R DESHMUKH  ref DEPOSIT  Credit INR 30,000.00",
-   "created_at": "2026-12-29T15:31:25+00:00"
+   "created_at": "2026-12-29T15:49:10+00:00"
   },
   {
    "case_id": "demo-deposit",
    "label": "D5",
    "name": "Landlord's reply email",
    "text": "FICTIONAL SAMPLE DOCUMENT\nFrom: R. Deshmukh\nTo: A. Kulkarni\nDate: 12 November 2026\nSubject: Re: deposit\n\nYou returned the keys only on 9 October 2026, so I was well within the 30 days.\nClause 9 also says \"the deposit shall be adjusted against repainting at the end of the term\".\nThe bedroom walls were badly damaged and the full flat had to be repainted.\nPainting bill from Shree Painters dated 26 September 2026: INR 18,500.\nDeep cleaning, paid in cash, no bill: INR 6,500.\nThat is why I deducted INR 30,000. Nothing more is payable.",
-   "created_at": "2026-12-29T15:33:04+00:00"
+   "created_at": "2026-12-29T15:50:51+00:00"
   }
  ],
  "runs": [
@@ -2196,13 +1766,13 @@
    },
    "usage": {
     "calls": 15,
-    "input_tokens": 50274,
-    "output_tokens": 5464,
+    "input_tokens": 52035,
+    "output_tokens": 4362,
     "models": [
      "gemini-3.5-flash-lite"
     ]
    },
-   "created_at": "2026-12-29T15:31:25+00:00"
+   "created_at": "2026-12-29T15:49:10+00:00"
   },
   {
    "id": "demo-deposit-2",
@@ -2241,6 +1811,7 @@
      "F21",
      "F22",
      "F23",
+     "F24",
      "C1",
      "C2"
     ],
@@ -2248,14 +1819,14 @@
     "gaps_closed": []
    },
    "usage": {
-    "calls": 24,
-    "input_tokens": 126761,
-    "output_tokens": 7085,
+    "calls": 17,
+    "input_tokens": 79474,
+    "output_tokens": 4090,
     "models": [
      "gemini-3.5-flash-lite"
     ]
    },
-   "created_at": "2026-12-29T15:33:04+00:00"
+   "created_at": "2026-12-29T15:50:51+00:00"
   }
  ],
  "events": [
@@ -2265,16 +1836,16 @@
    "payload": {
     "stage": "investigate"
    },
-   "at": "2026-12-29T15:31:25+00:00"
+   "at": "2026-12-29T15:49:11+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 3.25,
+    "seconds": 1.37,
     "input_tokens": 952,
-    "output_tokens": 93,
+    "output_tokens": 92,
     "output": null,
     "tools": [
      "read_document",
@@ -2283,7 +1854,7 @@
      "read_document"
     ]
    },
-   "at": "2026-12-29T15:31:29+00:00"
+   "at": "2026-12-29T15:49:12+00:00"
   },
   {
    "run_id": "demo-deposit-1",
@@ -2292,7 +1863,7 @@
     "id": "D1",
     "text": "Rental agreement extract"
    },
-   "at": "2026-12-29T15:31:29+00:00"
+   "at": "2026-12-29T15:49:12+00:00"
   },
   {
    "run_id": "demo-deposit-1",
@@ -2301,7 +1872,7 @@
     "id": "D2",
     "text": "Chat with landlord"
    },
-   "at": "2026-12-29T15:31:29+00:00"
+   "at": "2026-12-29T15:49:12+00:00"
   },
   {
    "run_id": "demo-deposit-1",
@@ -2310,7 +1881,7 @@
     "id": "D3",
     "text": "Move-out checklist"
    },
-   "at": "2026-12-29T15:31:29+00:00"
+   "at": "2026-12-29T15:49:12+00:00"
   },
   {
    "run_id": "demo-deposit-1",
@@ -2319,18 +1890,20 @@
     "id": "D4",
     "text": "Bank entries"
    },
-   "at": "2026-12-29T15:31:29+00:00"
+   "at": "2026-12-29T15:49:12+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 10.8,
+    "seconds": 6.36,
     "input_tokens": 1856,
-    "output_tokens": 1746,
+    "output_tokens": 1965,
     "output": null,
     "tools": [
+     "record_fact",
+     "record_fact",
      "record_fact",
      "record_fact",
      "record_fact",
@@ -2352,7 +1925,7 @@
      "record_fact"
     ]
    },
-   "at": "2026-12-29T15:31:40+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
@@ -2361,489 +1934,254 @@
     "id": "F1",
     "text": "The rental agreement specifies an interest-free security deposit of INR 60,000."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F2",
-    "text": "The rental agreement requires the licensor to refund the deposit within 30 days of returning keys, less itemised deductions supported by a bill."
+    "text": "The rental agreement term is from 1 October 2025 to 30 September 2026."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F3",
-    "text": "The rental agreement states that ordinary wear and tear, including small nail holes and faded paint, is not damage."
+    "text": "The rental agreement requires the licensor to refund the deposit within 30 days of key return, less itemised deductions for damage supported by a bill."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F4",
-    "text": "The rental agreement requires the licensee to leave the flat reasonably clean."
+    "text": "The rental agreement states that ordinary wear and tear, including small nail holes and faded paint, is not damage."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F5",
-    "text": "A. Kulkarni stated that they vacated the flat and gave both sets of keys to Suresh the caretaker at 5 pm on 30 September 2026."
+    "text": "The rental agreement requires the licensee to leave the flat reasonably clean."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F6",
-    "text": "R. Deshmukh acknowledged the key handover and stated he would check the flat and send the deposit."
+    "text": "A. Kulkarni stated via chat that they vacated the flat and gave both sets of keys to Suresh the caretaker at 5 pm on 30 September 2026."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F7",
-    "text": "R. Deshmukh stated that painting is needed in the bedroom and he will deduct some amount."
+    "text": "R. Deshmukh acknowledged the key handover and stated they would check the flat and send the deposit."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F8",
-    "text": "A. Kulkarni requested the bill and stated that only small nail holes were there."
+    "text": "A. Kulkarni asked for an update on the deposit."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F9",
-    "text": "R. Deshmukh stated he sent 30,000 and the rest went towards painting."
+    "text": "R. Deshmukh stated that painting is needed in the bedroom and they will deduct some amount."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F10",
-    "text": "A. Kulkarni stated they received no bill and requested the remaining deposit."
+    "text": "A. Kulkarni requested the bill and stated that only small nail holes were there."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F11",
-    "text": "The move-out checklist is dated 30 September 2026 for Flat 12, Maple Court."
+    "text": "R. Deshmukh stated they sent INR 30,000 and the rest went towards painting."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F12",
-    "text": "The move-out checklist records that 2 sets of keys were received."
+    "text": "A. Kulkarni stated they have not received any bill and requested the remaining deposit."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F13",
-    "text": "The move-out checklist notes living room walls are good."
+    "text": "The move-out checklist for Flat 12, Maple Court is dated 30 September 2026."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F14",
-    "text": "The move-out checklist notes bedroom walls have small nail holes and no other marks."
+    "text": "The move-out checklist records that 2 sets of keys were received."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F15",
-    "text": "The move-out checklist notes the kitchen is clean."
+    "text": "The move-out checklist records living room walls as good."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F16",
-    "text": "The move-out checklist notes the bathroom is clean with a worn tap washer."
+    "text": "The move-out checklist records bedroom walls as having small nail holes and no other marks."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F17",
-    "text": "The move-out checklist was checked by Suresh P., caretaker."
+    "text": "The move-out checklist records the kitchen as clean."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F18",
-    "text": "A. Kulkarni transferred INR 60,000.00 to R. Deshmukh on 1 October 2025 as security deposit for Flat 12."
+    "text": "The move-out checklist records the bathroom as clean with a worn tap washer."
    },
-   "at": "2026-12-29T15:31:41+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F19",
-    "text": "A. Kulkarni received a transfer of INR 30,000.00 from R. Deshmukh on 2 November 2026 referencing deposit."
+    "text": "The move-out checklist was checked by Suresh P., caretaker."
    },
-   "at": "2026-12-29T15:31:41+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 9.44,
-    "input_tokens": 4569,
-    "output_tokens": 85,
-    "output": null,
-    "tools": [
-     "finish"
-    ]
-   },
-   "at": "2026-12-29T15:31:50+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "cross_check",
-   "payload": {
-    "text": "4 lines are not used by any fact yet. The agent was sent back to check."
-   },
-   "at": "2026-12-29T15:31:50+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 2.09,
-    "input_tokens": 4802,
-    "output_tokens": 286,
-    "output": null,
-    "tools": [
-     "record_fact",
-     "record_fact",
-     "record_fact",
-     "record_fact"
-    ]
-   },
-   "at": "2026-12-29T15:31:52+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F20",
-    "text": "The document is an extract of the leave and licence agreement for Flat 12, Maple Court, Pune."
+    "text": "A. Kulkarni transferred INR 60,000 to R. Deshmukh on 1 October 2025 as security deposit for Flat 12."
    },
-   "at": "2026-12-29T15:31:52+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F21",
-    "text": "The licensor is R. Deshmukh and the licensee is A. Kulkarni."
+    "text": "A. Kulkarni received a transfer of INR 30,000 from R. Deshmukh on 2 November 2026 referenced as deposit."
    },
-   "at": "2026-12-29T15:31:52+00:00"
+   "at": "2026-12-29T15:49:21+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 2.74,
+    "input_tokens": 4889,
+    "output_tokens": 44,
+    "output": null,
+    "tools": [
+     "finish"
+    ]
+   },
+   "at": "2026-12-29T15:49:24+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "cross_check",
+   "payload": {
+    "text": "3 lines are not used by any fact yet. The agent was sent back to check."
+   },
+   "at": "2026-12-29T15:49:24+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 4.6,
+    "input_tokens": 5054,
+    "output_tokens": 180,
+    "output": null,
+    "tools": [
+     "record_fact",
+     "record_fact",
+     "record_fact"
+    ]
+   },
+   "at": "2026-12-29T15:49:30+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F22",
-    "text": "The term of the rental agreement is from 1 October 2025 to 30 September 2026."
+    "text": "The rental agreement extract is for Flat 12, Maple Court, Pune."
    },
-   "at": "2026-12-29T15:31:52+00:00"
+   "at": "2026-12-29T15:49:30+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "record_fact",
    "payload": {
     "id": "F23",
-    "text": "The bank entries document is for the account of A. Kulkarni."
+    "text": "The parties to the rental agreement are R. Deshmukh as licensor and A. Kulkarni as licensee."
    },
-   "at": "2026-12-29T15:31:52+00:00"
+   "at": "2026-12-29T15:49:30+00:00"
   },
   {
    "run_id": "demo-deposit-1",
-   "kind": "call",
+   "kind": "record_fact",
    "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 12.35,
-    "input_tokens": 5292,
-    "output_tokens": 60,
-    "output": null,
-    "tools": [
-     "finish"
-    ]
+    "id": "F24",
+    "text": "The bank statement is for the account of A. Kulkarni."
    },
-   "at": "2026-12-29T15:32:07+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "finish",
-   "payload": {
-    "text": "All documents and lines have been fully covered and recorded into the ledger. The case involves a security deposit dispute where the landlord withheld INR 30,000 for painting without providing a bill, contrary to the rental agreement terms."
-   },
-   "at": "2026-12-29T15:32:07+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "stage",
-   "payload": {
-    "stage": "examine"
-   },
-   "at": "2026-12-29T15:32:07+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 1.08,
-    "input_tokens": 4483,
-    "output_tokens": 29,
-    "output": null,
-    "tools": [
-     "calculate"
-    ]
-   },
-   "at": "2026-12-29T15:32:08+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "calculate",
-   "payload": {
-    "id": "C1",
-    "text": "33 days from 2026-09-30 to 2026-11-02"
-   },
-   "at": "2026-12-29T15:32:08+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 1.28,
-    "input_tokens": 4568,
-    "output_tokens": 28,
-    "output": null,
-    "tools": [
-     "calculate"
-    ]
-   },
-   "at": "2026-12-29T15:32:13+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "calculate",
-   "payload": {
-    "id": "C2",
-    "text": "60,000 - 30,000 = 30,000 INR"
-   },
-   "at": "2026-12-29T15:32:13+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 0.68,
-    "input_tokens": 4648,
-    "output_tokens": 58,
-    "output": null,
-    "tools": [
-     "flag_gap"
-    ]
-   },
-   "at": "2026-12-29T15:32:16+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "flag_gap",
-   "payload": {
-    "id": "G1",
-    "text": "Bill for painting expenses"
-   },
-   "at": "2026-12-29T15:32:16+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 1.94,
-    "input_tokens": 4732,
-    "output_tokens": 206,
-    "output": null,
-    "tools": [
-     "finish"
-    ]
-   },
-   "at": "2026-12-29T15:32:22+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "finish",
-   "payload": {
-    "text": "The landlord withheld INR 30,000 of the security deposit for painting without providing the required supporting bill and missed the 30-day refund deadline. The tenant is owed the remaining INR 30,000."
-   },
-   "at": "2026-12-29T15:32:22+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 0.83,
-    "input_tokens": 1537,
-    "output_tokens": 7,
-    "output": "Comparison",
-    "tools": []
-   },
-   "at": "2026-12-29T15:32:25+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "stage",
-   "payload": {
-    "stage": "challenge"
-   },
-   "at": "2026-12-29T15:32:25+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 1.44,
-    "input_tokens": 2431,
-    "output_tokens": 295,
-    "output": "Challenges",
-    "tools": []
-   },
-   "at": "2026-12-29T15:32:30+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "challenge",
-   "payload": {
-    "text": "Partial Refund Already Made",
-    "strength": "strong"
-   },
-   "at": "2026-12-29T15:32:30+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "challenge",
-   "payload": {
-    "text": "Landlord Claimed Painting Deduction",
-    "strength": "moderate"
-   },
-   "at": "2026-12-29T15:32:30+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "stage",
-   "payload": {
-    "stage": "draft"
-   },
-   "at": "2026-12-29T15:32:30+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 5.88,
-    "input_tokens": 2834,
-    "output_tokens": 833,
-    "output": "Letter",
-    "tools": []
-   },
-   "at": "2026-12-29T15:32:39+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 9.0,
-    "input_tokens": 1991,
-    "output_tokens": 449,
-    "output": "Audit",
-    "tools": []
-   },
-   "at": "2026-12-29T15:32:48+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "verified",
-   "payload": {
-    "text": "10 of 11 sentences passed."
-   },
-   "at": "2026-12-29T15:32:48+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "blocked",
-   "payload": {
-    "text": "Furthermore, you have not provided any bill to support the painting deduction.",
-    "reason": "Bad citation. There is no fact G1.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:32:48+00:00"
-  },
-  {
-   "run_id": "demo-deposit-1",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 6.19,
-    "input_tokens": 3407,
-    "output_tokens": 832,
-    "output": "Letter",
-    "tools": []
-   },
-   "at": "2026-12-29T15:32:54+00:00"
+   "at": "2026-12-29T15:49:30+00:00"
   },
   {
    "run_id": "demo-deposit-1",
@@ -2851,36 +2189,303 @@
    "payload": {
     "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
    },
-   "at": "2026-12-29T15:32:55+00:00"
+   "at": "2026-12-29T15:49:31+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 4.16,
-    "input_tokens": 2172,
-    "output_tokens": 457,
+    "seconds": 10.08,
+    "input_tokens": 5379,
+    "output_tokens": 47,
+    "output": null,
+    "tools": [
+     "finish"
+    ]
+   },
+   "at": "2026-12-29T15:49:45+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "finish",
+   "payload": {
+    "text": "Built complete ledger of all 4 documents, covering rental agreement parties and property, chat history, move-out checklist, and bank entries regarding the security deposit dispute."
+   },
+   "at": "2026-12-29T15:49:45+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "stage",
+   "payload": {
+    "stage": "examine"
+   },
+   "at": "2026-12-29T15:49:45+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 0.61,
+    "input_tokens": 4587,
+    "output_tokens": 28,
+    "output": null,
+    "tools": [
+     "calculate"
+    ]
+   },
+   "at": "2026-12-29T15:49:45+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "calculate",
+   "payload": {
+    "id": "C1",
+    "text": "60,000 - 30,000 = 30,000 INR"
+   },
+   "at": "2026-12-29T15:49:45+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 0.82,
+    "input_tokens": 4667,
+    "output_tokens": 29,
+    "output": null,
+    "tools": [
+     "calculate"
+    ]
+   },
+   "at": "2026-12-29T15:49:50+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "calculate",
+   "payload": {
+    "id": "C2",
+    "text": "33 days from 2026-09-30 to 2026-11-02"
+   },
+   "at": "2026-12-29T15:49:50+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 0.91,
+    "input_tokens": 4752,
+    "output_tokens": 72,
+    "output": null,
+    "tools": [
+     "flag_gap"
+    ]
+   },
+   "at": "2026-12-29T15:49:54+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "flag_gap",
+   "payload": {
+    "id": "G1",
+    "text": "Painting bill or invoice supporting the deduction from the security deposit"
+   },
+   "at": "2026-12-29T15:49:54+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 0.73,
+    "input_tokens": 4850,
+    "output_tokens": 20,
+    "output": null,
+    "tools": [
+     "search_law"
+    ]
+   },
+   "at": "2026-12-29T15:49:58+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "search_law",
+   "payload": {
+    "text": "“security deposit refund deduction bill”: Section 218, Indian Contract Act, 1872, Section 130, Indian Contract Act, 1872, Section 128, Indian Contract Act, 1872, Section 141, Indian Contract Act, 1872"
+   },
+   "at": "2026-12-29T15:49:58+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 1.24,
+    "input_tokens": 5593,
+    "output_tokens": 242,
+    "output": null,
+    "tools": [
+     "finish"
+    ]
+   },
+   "at": "2026-12-29T15:50:03+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "finish",
+   "payload": {
+    "text": "The former landlord retained INR 30,000 of the INR 60,000 security deposit for painting without providing a supporting bill, violating the rental agreement terms. Furthermore, the partial refund was made 33 days after key return, exceeding the 30-day refund window."
+   },
+   "at": "2026-12-29T15:50:03+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 0.8,
+    "input_tokens": 1602,
+    "output_tokens": 7,
+    "output": "Comparison",
+    "tools": []
+   },
+   "at": "2026-12-29T15:50:07+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "stage",
+   "payload": {
+    "stage": "challenge"
+   },
+   "at": "2026-12-29T15:50:07+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 4.59,
+    "input_tokens": 756,
+    "output_tokens": 20,
+    "output": "Parties",
+    "tools": []
+   },
+   "at": "2026-12-29T15:50:15+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "parties",
+   "payload": {
+    "text": "R. Deshmukh is the other side."
+   },
+   "at": "2026-12-29T15:50:15+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "retry",
+   "payload": {
+    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
+   },
+   "at": "2026-12-29T15:50:20+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "retry",
+   "payload": {
+    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
+   },
+   "at": "2026-12-29T15:50:23+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 1.33,
+    "input_tokens": 2600,
+    "output_tokens": 225,
+    "output": "Challenges",
+    "tools": []
+   },
+   "at": "2026-12-29T15:50:28+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "challenge",
+   "payload": {
+    "text": "Partial Refund Already Paid",
+    "strength": "strong"
+   },
+   "at": "2026-12-29T15:50:28+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "challenge",
+   "payload": {
+    "text": "Deduction for Painting",
+    "strength": "moderate"
+   },
+   "at": "2026-12-29T15:50:28+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "stage",
+   "payload": {
+    "stage": "draft"
+   },
+   "at": "2026-12-29T15:50:28+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 6.71,
+    "input_tokens": 2881,
+    "output_tokens": 849,
+    "output": "Letter",
+    "tools": []
+   },
+   "at": "2026-12-29T15:50:38+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "retry",
+   "payload": {
+    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
+   },
+   "at": "2026-12-29T15:50:39+00:00"
+  },
+  {
+   "run_id": "demo-deposit-1",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 8.32,
+    "input_tokens": 1617,
+    "output_tokens": 542,
     "output": "Audit",
     "tools": []
    },
-   "at": "2026-12-29T15:33:02+00:00"
+   "at": "2026-12-29T15:50:51+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "verified",
    "payload": {
-    "text": "11 of 11 sentences passed."
+    "text": "13 of 13 sentences passed."
    },
-   "at": "2026-12-29T15:33:02+00:00"
+   "at": "2026-12-29T15:50:51+00:00"
   },
   {
    "run_id": "demo-deposit-1",
    "kind": "letter",
    "payload": {
-    "text": "11 sentences passed. 1 blocked along the way."
+    "text": "13 sentences passed. 0 blocked along the way."
    },
-   "at": "2026-12-29T15:33:02+00:00"
+   "at": "2026-12-29T15:50:51+00:00"
   },
   {
    "run_id": "demo-deposit-1",
@@ -2888,7 +2493,7 @@
    "payload": {
     "text": "Review finished."
    },
-   "at": "2026-12-29T15:33:02+00:00"
+   "at": "2026-12-29T15:50:51+00:00"
   },
   {
    "run_id": "demo-deposit-2",
@@ -2896,22 +2501,22 @@
    "payload": {
     "stage": "investigate"
    },
-   "at": "2026-12-29T15:33:04+00:00"
+   "at": "2026-12-29T15:50:51+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 1.24,
-    "input_tokens": 2908,
+    "seconds": 2.25,
+    "input_tokens": 3003,
     "output_tokens": 23,
     "output": null,
     "tools": [
      "read_document"
     ]
    },
-   "at": "2026-12-29T15:33:05+00:00"
+   "at": "2026-12-29T15:50:53+00:00"
   },
   {
    "run_id": "demo-deposit-2",
@@ -2920,16 +2525,32 @@
     "id": "D5",
     "text": "Landlord's reply email"
    },
-   "at": "2026-12-29T15:33:05+00:00"
+   "at": "2026-12-29T15:50:53+00:00"
+  },
+  {
+   "run_id": "demo-deposit-2",
+   "kind": "retry",
+   "payload": {
+    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
+   },
+   "at": "2026-12-29T15:50:57+00:00"
+  },
+  {
+   "run_id": "demo-deposit-2",
+   "kind": "retry",
+   "payload": {
+    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
+   },
+   "at": "2026-12-29T15:51:02+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 10.12,
-    "input_tokens": 3169,
-    "output_tokens": 817,
+    "seconds": 2.27,
+    "input_tokens": 3264,
+    "output_tokens": 686,
     "output": null,
     "tools": [
      "record_fact",
@@ -2942,185 +2563,78 @@
      "finish"
     ]
    },
-   "at": "2026-12-29T15:33:18+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "record_fact",
-    "text": "2026-11-12 is not shown in the quote. Pass date_quote with the words that give the date."
-   },
-   "at": "2026-12-29T15:33:18+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "record_fact",
-    "text": "2026-11-12 is not shown in the quote. Pass date_quote with the words that give the date."
-   },
-   "at": "2026-12-29T15:33:18+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "record_fact",
-    "text": "2026-11-12 is not shown in the quote. Pass date_quote with the words that give the date."
-   },
-   "at": "2026-12-29T15:33:18+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "record_fact",
-    "text": "2026-11-12 is not shown in the quote. Pass date_quote with the words that give the date."
-   },
-   "at": "2026-12-29T15:33:18+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "record_fact",
-    "text": "date_quote is not in D5. Copy it exactly."
-   },
-   "at": "2026-12-29T15:33:18+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "record_fact",
-    "text": "date_quote is not in D5. Copy it exactly."
-   },
-   "at": "2026-12-29T15:33:18+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "record_fact",
-    "text": "date_quote is not in D5. Copy it exactly."
-   },
-   "at": "2026-12-29T15:33:18+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "cross_check",
-   "payload": {
-    "text": "7 lines are not used by any fact yet. The agent was sent back to check."
-   },
-   "at": "2026-12-29T15:33:18+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 1.97,
-    "input_tokens": 4505,
-    "output_tokens": 794,
-    "output": null,
-    "tools": [
-     "record_fact",
-     "record_fact",
-     "record_fact",
-     "record_fact",
-     "record_fact",
-     "record_fact",
-     "record_fact"
-    ]
-   },
-   "at": "2026-12-29T15:33:20+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "record_fact",
-   "payload": {
-    "id": "F24",
-    "text": "R. Deshmukh sent an email to A. Kulkarni on 12 November 2026 with subject Re: deposit."
-   },
-   "at": "2026-12-29T15:33:20+00:00"
+   "at": "2026-12-29T15:51:08+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "record_fact",
    "payload": {
     "id": "F25",
-    "text": "R. Deshmukh claimed in the email that the keys were returned only on 9 October 2026, making the deposit refund timely."
+    "text": "R. Deshmukh sent an email to A. Kulkarni on 12 November 2026 with the subject 'Re: deposit'."
    },
-   "at": "2026-12-29T15:33:20+00:00"
+   "at": "2026-12-29T15:51:08+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "record_fact",
    "payload": {
     "id": "F26",
-    "text": "R. Deshmukh quoted Clause 9 in the email as stating the deposit shall be adjusted against repainting at the end of the term."
+    "text": "R. Deshmukh claimed in an email that the keys were returned only on 9 October 2026."
    },
-   "at": "2026-12-29T15:33:20+00:00"
+   "at": "2026-12-29T15:51:08+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "record_fact",
    "payload": {
     "id": "F27",
-    "text": "R. Deshmukh stated in the email that bedroom walls were badly damaged and the full flat had to be repainted."
+    "text": "R. Deshmukh quoted a clause in an email stating that the deposit shall be adjusted against repainting at the end of the term."
    },
-   "at": "2026-12-29T15:33:20+00:00"
+   "at": "2026-12-29T15:51:08+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "record_fact",
    "payload": {
     "id": "F28",
-    "text": "R. Deshmukh stated in the email there is a painting bill from Shree Painters dated 26 September 2026 for INR 18,500."
+    "text": "R. Deshmukh stated in an email that the bedroom walls were badly damaged and the full flat had to be repainted."
    },
-   "at": "2026-12-29T15:33:20+00:00"
+   "at": "2026-12-29T15:51:08+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "record_fact",
    "payload": {
     "id": "F29",
-    "text": "R. Deshmukh stated in the email that deep cleaning cost INR 6,500, paid in cash with no bill."
+    "text": "R. Deshmukh stated in an email that there was a painting bill from Shree Painters dated 26 September 2026 for INR 18,500."
    },
-   "at": "2026-12-29T15:33:20+00:00"
+   "at": "2026-12-29T15:51:08+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "record_fact",
    "payload": {
     "id": "F30",
-    "text": "R. Deshmukh stated in the email that INR 30,000 was deducted and nothing more is payable."
+    "text": "R. Deshmukh stated in an email that deep cleaning was paid in cash with no bill for INR 6,500."
    },
-   "at": "2026-12-29T15:33:20+00:00"
+   "at": "2026-12-29T15:51:08+00:00"
   },
   {
    "run_id": "demo-deposit-2",
-   "kind": "call",
+   "kind": "record_fact",
    "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 0.74,
-    "input_tokens": 5717,
-    "output_tokens": 46,
-    "output": null,
-    "tools": [
-     "finish"
-    ]
+    "id": "F31",
+    "text": "R. Deshmukh stated in an email that INR 30,000 was deducted and nothing more is payable."
    },
-   "at": "2026-12-29T15:33:23+00:00"
+   "at": "2026-12-29T15:51:08+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "finish",
    "payload": {
-    "text": "All documents, including the landlord's reply email, have been fully read and recorded into the ledger, capturing all dates, amounts, claims, and contractual citations."
+    "text": "Read all five documents, including the landlord's reply email, and recorded all facts regarding the security deposit dispute, key return dates, move-out checklist, bank entries, and landlord's itemised deductions and claims."
    },
-   "at": "2026-12-29T15:33:23+00:00"
+   "at": "2026-12-29T15:51:08+00:00"
   },
   {
    "run_id": "demo-deposit-2",
@@ -3128,22 +2642,22 @@
    "payload": {
     "stage": "examine"
    },
-   "at": "2026-12-29T15:33:23+00:00"
+   "at": "2026-12-29T15:51:08+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 3.0,
-    "input_tokens": 5700,
+    "seconds": 8.26,
+    "input_tokens": 5524,
     "output_tokens": 28,
     "output": null,
     "tools": [
      "calculate"
     ]
    },
-   "at": "2026-12-29T15:33:30+00:00"
+   "at": "2026-12-29T15:51:18+00:00"
   },
   {
    "run_id": "demo-deposit-2",
@@ -3152,22 +2666,22 @@
     "id": "C3",
     "text": "18,500 + 6,500 = 25,000 INR"
    },
-   "at": "2026-12-29T15:33:30+00:00"
+   "at": "2026-12-29T15:51:18+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 3.94,
-    "input_tokens": 5779,
-    "output_tokens": 118,
+    "seconds": 2.24,
+    "input_tokens": 5603,
+    "output_tokens": 114,
     "output": null,
     "tools": [
      "flag_contradiction"
     ]
    },
-   "at": "2026-12-29T15:33:35+00:00"
+   "at": "2026-12-29T15:51:20+00:00"
   },
   {
    "run_id": "demo-deposit-2",
@@ -3176,55 +2690,7 @@
     "tool": "flag_contradiction",
     "text": "The explanation mentions 5,000, which the cited facts do not contain. No fact has them yet. Record one first, then call this again."
    },
-   "at": "2026-12-29T15:33:35+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 3.22,
-    "input_tokens": 5949,
-    "output_tokens": 164,
-    "output": null,
-    "tools": [
-     "record_fact"
-    ]
-   },
-   "at": "2026-12-29T15:33:38+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "record_fact",
-    "text": "That quote is not in D5. Copy one continuous passage exactly. The closest line is: Painting bill from Shree Painters dated 26 September 2026: INR 18,500."
-   },
-   "at": "2026-12-29T15:33:38+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 2.69,
-    "input_tokens": 6175,
-    "output_tokens": 23,
-    "output": null,
-    "tools": [
-     "read_document"
-    ]
-   },
-   "at": "2026-12-29T15:33:42+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "read_document",
-   "payload": {
-    "id": "D5",
-    "text": "Landlord's reply email"
-   },
-   "at": "2026-12-29T15:33:42+00:00"
+   "at": "2026-12-29T15:51:20+00:00"
   },
   {
    "run_id": "demo-deposit-2",
@@ -3232,22 +2698,22 @@
    "payload": {
     "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
    },
-   "at": "2026-12-29T15:33:44+00:00"
+   "at": "2026-12-29T15:51:24+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 5.69,
-    "input_tokens": 6436,
-    "output_tokens": 109,
+    "seconds": 5.02,
+    "input_tokens": 5769,
+    "output_tokens": 119,
     "output": null,
     "tools": [
      "record_fact"
     ]
    },
-   "at": "2026-12-29T15:33:54+00:00"
+   "at": "2026-12-29T15:51:32+00:00"
   },
   {
    "run_id": "demo-deposit-2",
@@ -3256,118 +2722,46 @@
     "tool": "record_fact",
     "text": "The amount 5,000 is not in the quote."
    },
-   "at": "2026-12-29T15:33:54+00:00"
+   "at": "2026-12-29T15:51:32+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 3.61,
-    "input_tokens": 6577,
-    "output_tokens": 84,
+    "seconds": 5.07,
+    "input_tokens": 5920,
+    "output_tokens": 81,
     "output": null,
     "tools": [
      "record_fact"
     ]
    },
-   "at": "2026-12-29T15:33:57+00:00"
+   "at": "2026-12-29T15:51:37+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "record_fact",
    "payload": {
     "id": "F31",
-    "text": "R. Deshmukh stated in the email that he deducted INR 30,000 based on the painting and cleaning costs."
+    "text": "R. Deshmukh stated in an email that INR 30,000 was deducted and nothing more is payable."
    },
-   "at": "2026-12-29T15:33:57+00:00"
+   "at": "2026-12-29T15:51:37+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 3.68,
-    "input_tokens": 6720,
-    "output_tokens": 123,
-    "output": null,
-    "tools": [
-     "flag_contradiction"
-    ]
-   },
-   "at": "2026-12-29T15:34:02+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "flag_contradiction",
-    "text": "The explanation mentions 5,000, which the cited facts do not contain. No fact has them yet. Record one first, then call this again."
-   },
-   "at": "2026-12-29T15:34:02+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 2.2,
-    "input_tokens": 6895,
-    "output_tokens": 100,
-    "output": null,
-    "tools": [
-     "record_fact"
-    ]
-   },
-   "at": "2026-12-29T15:34:05+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "rejected",
-   "payload": {
-    "tool": "record_fact",
-    "text": "The amount 5,000 is not in the quote."
-   },
-   "at": "2026-12-29T15:34:05+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 5.72,
-    "input_tokens": 7027,
-    "output_tokens": 110,
-    "output": null,
-    "tools": [
-     "flag_contradiction"
-    ]
-   },
-   "at": "2026-12-29T15:34:12+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "flag_contradiction",
-   "payload": {
-    "id": "X1",
-    "text": "R. Deshmukh deducted INR 30,000 (F30), but the itemised painting bill of INR 18,500 (F28) and cleaning of INR 6,500 (F29) only sum to INR 25,000 (C3)."
-   },
-   "at": "2026-12-29T15:34:12+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 2.9,
-    "input_tokens": 7164,
+    "seconds": 5.13,
+    "input_tokens": 6058,
     "output_tokens": 46,
     "output": null,
     "tools": [
      "check_quotation"
     ]
    },
-   "at": "2026-12-29T15:34:15+00:00"
+   "at": "2026-12-29T15:51:42+00:00"
   },
   {
    "run_id": "demo-deposit-2",
@@ -3376,118 +2770,178 @@
     "id": "Q1",
     "text": "Landlord's reply email quotes the words \"the deposit shall be adjusted against repainting at the end of the term\". They do not appear in the copy of Rental agreement extract in this case."
    },
-   "at": "2026-12-29T15:34:15+00:00"
+   "at": "2026-12-29T15:51:42+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 8.38,
-    "input_tokens": 7287,
-    "output_tokens": 127,
+    "seconds": 4.36,
+    "input_tokens": 6181,
+    "output_tokens": 76,
     "output": null,
     "tools": [
      "flag_contradiction"
     ]
    },
-   "at": "2026-12-29T15:34:25+00:00"
+   "at": "2026-12-29T15:51:46+00:00"
+  },
+  {
+   "run_id": "demo-deposit-2",
+   "kind": "flag_contradiction",
+   "payload": {
+    "id": "X1",
+    "text": "D5 quotes \\\"the deposit shall be adjusted against repainting at the end of the term\\\" as coming from Clause 9, but check_quotation (Q1) proves that these words do not appear in D1."
+   },
+   "at": "2026-12-29T15:51:46+00:00"
+  },
+  {
+   "run_id": "demo-deposit-2",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 14.34,
+    "input_tokens": 6284,
+    "output_tokens": 86,
+    "output": null,
+    "tools": [
+     "flag_contradiction"
+    ]
+   },
+   "at": "2026-12-29T15:52:01+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "flag_contradiction",
    "payload": {
     "id": "X2",
-    "text": "D5 quotes Clause 9 as stating \\\"the deposit shall be adjusted against repainting at the end of the term\\\" (F26), but D1 Clause 9 actually states: \\\"The Licensor shall refund the deposit within 30 days of the Licensee returning the keys, less any deductions for damage. Every deduction must be itemised in writing and supported by a bill\\\" (F2), and contains no such text regarding automatic adjustment for repainting."
+    "text": "R. Deshmukh claims in D5 that the painting bill is dated 26 September 2026 (F29), which is before the lease term ended and before the tenant vacated the flat on 30 September 2026 (F6)."
    },
-   "at": "2026-12-29T15:34:25+00:00"
+   "at": "2026-12-29T15:52:01+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 5.98,
-    "input_tokens": 7441,
-    "output_tokens": 110,
+    "seconds": 4.89,
+    "input_tokens": 6397,
+    "output_tokens": 300,
+    "output": null,
+    "tools": [
+     "finish"
+    ]
+   },
+   "at": "2026-12-29T15:52:06+00:00"
+  },
+  {
+   "run_id": "demo-deposit-2",
+   "kind": "cross_check",
+   "payload": {
+    "text": "1 leads found by code are not dealt with yet. The agent was sent back to check."
+   },
+   "at": "2026-12-29T15:52:06+00:00"
+  },
+  {
+   "run_id": "demo-deposit-2",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 4.23,
+    "input_tokens": 6825,
+    "output_tokens": 108,
     "output": null,
     "tools": [
      "flag_contradiction"
     ]
    },
-   "at": "2026-12-29T15:34:31+00:00"
+   "at": "2026-12-29T15:52:10+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "flag_contradiction",
    "payload": {
     "id": "X3",
-    "text": "R. Deshmukh claims in D5 that the painting bill from Shree Painters is dated 26 September 2026 for INR 18,500 (F28), which is four days before the lease term ended and before the tenant vacated the flat on 30 September 2026 (F5, F22)."
+    "text": "The claimed total deduction of INR 30,000 (F31) does not match the sum of the itemised amounts of INR 25,000 (C3: INR 18,500 + INR 6,500) from F29 and F30."
    },
-   "at": "2026-12-29T15:34:31+00:00"
+   "at": "2026-12-29T15:52:10+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 4.56,
-    "input_tokens": 7578,
-    "output_tokens": 281,
+    "seconds": 2.9,
+    "input_tokens": 6960,
+    "output_tokens": 300,
     "output": null,
     "tools": [
      "finish"
     ]
    },
-   "at": "2026-12-29T15:34:36+00:00"
+   "at": "2026-12-29T15:52:13+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "finish",
    "payload": {
-    "text": "The landlord improperly withheld INR 30,000 from the security deposit based on unsubstantiated and pre-dated painting and cleaning costs, and misquoted the rental agreement. The tenant has strong grounds to recover the remaining balance."
+    "text": "The landlord improperly withheld INR 30,000 based on fabricated/unsupported clauses and discrepancies in itemised deductions. The tenant vacated on 30 September 2026, and the 30-day refund window has expired."
    },
-   "at": "2026-12-29T15:34:36+00:00"
+   "at": "2026-12-29T15:52:13+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 1.35,
-    "input_tokens": 2093,
-    "output_tokens": 303,
+    "seconds": 7.24,
+    "input_tokens": 2030,
+    "output_tokens": 281,
     "output": "Comparison",
     "tools": []
    },
-   "at": "2026-12-29T15:34:37+00:00"
+   "at": "2026-12-29T15:52:21+00:00"
+  },
+  {
+   "run_id": "demo-deposit-2",
+   "kind": "call",
+   "payload": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 3.68,
+    "input_tokens": 472,
+    "output_tokens": 139,
+    "output": "Doubts",
+    "tools": []
+   },
+   "at": "2026-12-29T15:52:25+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "flag_contradiction",
    "payload": {
     "id": "X4",
-    "text": "A. Kulkarni stated keys were returned on 30 September 2026, whereas R. Deshmukh claimed they were returned on 9 October 2026."
+    "text": "A. Kulkarni stated keys were returned on 30 September 2026 while R. Deshmukh claimed they were returned on 9 October 2026."
    },
-   "at": "2026-12-29T15:34:37+00:00"
+   "at": "2026-12-29T15:52:25+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "flag_contradiction",
    "payload": {
     "id": "X5",
-    "text": "The move-out checklist notes bedroom walls had small nail holes and no other marks, whereas R. Deshmukh stated they were badly damaged."
+    "text": "The move-out checklist records small nail holes on bedroom walls, whereas R. Deshmukh stated the bedroom walls were badly damaged."
    },
-   "at": "2026-12-29T15:34:37+00:00"
+   "at": "2026-12-29T15:52:25+00:00"
   },
   {
    "run_id": "demo-deposit-2",
-   "kind": "flag_contradiction",
+   "kind": "rejected",
    "payload": {
-    "id": "X6",
-    "text": "R. Deshmukh stated in the chat he sent 30,000 and the rest went towards painting, whereas in the email he stated he deducted INR 30,000."
+    "tool": "flag_contradiction",
+    "text": "Both can be true, so this is not a conflict: The rental agreement states faded paint is not damage, while R. Deshmukh quoted a clause stating the deposit shall be adjusted against repainting."
    },
-   "at": "2026-12-29T15:34:37+00:00"
+   "at": "2026-12-29T15:52:25+00:00"
   },
   {
    "run_id": "demo-deposit-2",
@@ -3495,78 +2949,55 @@
    "payload": {
     "stage": "challenge"
    },
-   "at": "2026-12-29T15:34:37+00:00"
+   "at": "2026-12-29T15:52:25+00:00"
+  },
+  {
+   "run_id": "demo-deposit-2",
+   "kind": "retry",
+   "payload": {
+    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
+   },
+   "at": "2026-12-29T15:52:28+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 4.46,
-    "input_tokens": 3801,
-    "output_tokens": 485,
+    "seconds": 6.28,
+    "input_tokens": 3670,
+    "output_tokens": 391,
     "output": "Challenges",
     "tools": []
    },
-   "at": "2026-12-29T15:34:44+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "repair",
-   "payload": {
-    "text": "The Challenges reply was invalid. Asking for a correction.",
-    "reason": "targets contains unknown fact IDs: ['X2', 'X4', 'X5']"
-   },
-   "at": "2026-12-29T15:34:44+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 3.09,
-    "input_tokens": 4317,
-    "output_tokens": 361,
-    "output": "Challenges",
-    "tools": []
-   },
-   "at": "2026-12-29T15:34:47+00:00"
+   "at": "2026-12-29T15:52:37+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "challenge",
    "payload": {
-    "text": "Disputed Key Handover Date",
+    "text": "Timely Key Return and Refund Period",
     "strength": "moderate"
    },
-   "at": "2026-12-29T15:34:47+00:00"
+   "at": "2026-12-29T15:52:37+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "challenge",
    "payload": {
-    "text": "Condition of Bedroom Walls",
-    "strength": "moderate"
-   },
-   "at": "2026-12-29T15:34:47+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "challenge",
-   "payload": {
-    "text": "Alleged Cleaning Expenses",
+    "text": "Condition of Bedroom Walls and Painting Requirement",
     "strength": "weak"
    },
-   "at": "2026-12-29T15:34:47+00:00"
+   "at": "2026-12-29T15:52:37+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "challenge",
    "payload": {
-    "text": "Disputed Lease Terminology",
-    "strength": "strong"
+    "text": "Deductions for Repainting and Cleaning Expenses",
+    "strength": "moderate"
    },
-   "at": "2026-12-29T15:34:47+00:00"
+   "at": "2026-12-29T15:52:37+00:00"
   },
   {
    "run_id": "demo-deposit-2",
@@ -3574,109 +3005,49 @@
    "payload": {
     "stage": "draft"
    },
-   "at": "2026-12-29T15:34:47+00:00"
+   "at": "2026-12-29T15:52:37+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 4.32,
-    "input_tokens": 4332,
-    "output_tokens": 920,
+    "seconds": 2.18,
+    "input_tokens": 4089,
+    "output_tokens": 810,
     "output": "Letter",
     "tools": []
    },
-   "at": "2026-12-29T15:34:53+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "retry",
-   "payload": {
-    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
-   },
-   "at": "2026-12-29T15:34:56+00:00"
+   "at": "2026-12-29T15:52:39+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "call",
    "payload": {
     "model": "gemini-3.5-flash-lite",
-    "seconds": 1.33,
-    "input_tokens": 2004,
-    "output_tokens": 494,
+    "seconds": 7.51,
+    "input_tokens": 1425,
+    "output_tokens": 502,
     "output": "Audit",
     "tools": []
    },
-   "at": "2026-12-29T15:34:59+00:00"
+   "at": "2026-12-29T15:52:49+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "verified",
    "payload": {
-    "text": "11 of 12 sentences passed."
+    "text": "13 of 13 sentences passed."
    },
-   "at": "2026-12-29T15:34:59+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "blocked",
-   "payload": {
-    "text": "The painting bill provided is dated 26 September 2026, which is before the lease term ended and before the flat was vacated.",
-    "reason": "Bad citation. There is no fact X3.",
-    "by": "code"
-   },
-   "at": "2026-12-29T15:34:59+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 2.23,
-    "input_tokens": 4992,
-    "output_tokens": 908,
-    "output": "Letter",
-    "tools": []
-   },
-   "at": "2026-12-29T15:35:04+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "retry",
-   "payload": {
-    "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
-   },
-   "at": "2026-12-29T15:35:08+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "call",
-   "payload": {
-    "model": "gemini-3.5-flash-lite",
-    "seconds": 3.59,
-    "input_tokens": 2195,
-    "output_tokens": 511,
-    "output": "Audit",
-    "tools": []
-   },
-   "at": "2026-12-29T15:35:14+00:00"
-  },
-  {
-   "run_id": "demo-deposit-2",
-   "kind": "verified",
-   "payload": {
-    "text": "12 of 12 sentences passed."
-   },
-   "at": "2026-12-29T15:35:14+00:00"
+   "at": "2026-12-29T15:52:49+00:00"
   },
   {
    "run_id": "demo-deposit-2",
    "kind": "letter",
    "payload": {
-    "text": "12 sentences passed. 1 blocked along the way."
+    "text": "13 sentences passed. 0 blocked along the way."
    },
-   "at": "2026-12-29T15:35:14+00:00"
+   "at": "2026-12-29T15:52:49+00:00"
   },
   {
    "run_id": "demo-deposit-2",
@@ -3684,7 +3055,7 @@
    "payload": {
     "text": "Review finished."
    },
-   "at": "2026-12-29T15:35:14+00:00"
+   "at": "2026-12-29T15:52:49+00:00"
   }
  ]
 }
