@@ -2,6 +2,7 @@
 import difflib
 import re
 from decimal import Decimal
+from fractions import Fraction
 
 _SWAP = {"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-", "\u00a0": " "}
 
@@ -10,6 +11,8 @@ def _normalise(text: str) -> tuple[str, list[int]]:
     """Lowercase, straighten quotes and collapse whitespace, keeping original offsets."""
     out, index = [], []
     for i, ch in enumerate(text):
+        if ch == "\\" and text[i + 1:i + 2] in ("\"", "'"):
+            continue  # Models sometimes escape the quotation marks inside a quote.
         ch = _SWAP.get(ch, ch)
         if ch.isspace():
             if not out or out[-1] == " ":
@@ -102,13 +105,40 @@ def wrong_totals(text: str) -> list[dict]:
             items = []
             continue
         value = Decimal(money[0].replace(",", ""))
-        if re.search(r"\btotal\b", line, re.I):
+        if re.search(r"\b(?:total|deducted|deductions?)\b", line, re.I):
             if len(items) >= 2 and sum(items) != value:
                 found.append({"line": line.strip(), "total": value, "items": len(items), "sum": sum(items)})
             items = []
         else:
             items.append(value)
     return found
+
+
+_PARTS = {"half": Fraction(1, 2), "third": Fraction(1, 3), "quarter": Fraction(1, 4), "two thirds": Fraction(2, 3),
+          "three quarters": Fraction(3, 4)}
+_SHARE = re.compile(r"\b(two[- ]thirds|three[- ]quarters|half|third|quarter)\b|\b(\d+(?:\.\d+)?)\s?(?:%|per ?cent\b)", re.I)
+
+
+def shares(text: str) -> dict[str, Fraction]:
+    """Shares a passage states, such as "half" or "30%", as exact fractions."""
+    return {(word.lower() if word else f"{number}%"): _PARTS[re.sub(r"[- ]", " ", word.lower())] if word
+            else Fraction(number) / 100 for word, number in _SHARE.findall(text)}
+
+
+def deadlines(text: str) -> bool:
+    return bool(re.search(r"\bwithin (?:\w+[- ]?\w* )?(?:\(\d+\) )?(?:working |business |calendar )?(?:days?|weeks?|months?)\b", text, re.I))
+
+
+def early_bills(text: str) -> list[str]:
+    """Lines about a bill or receipt whose stated date is before the document's own date."""
+    day = r"(\d{1,2}) ([A-Z][a-z]+) (\d{4})"
+
+    def value(m):
+        return int(m[3]), _MONTHS.index(m[2][:3].lower()) if m[2][:3].lower() in _MONTHS else 0, int(m[1])
+
+    own = re.search(rf"^Date: {day}", text, re.M)
+    return [line.strip() for line in text.split("\n") if own and _PROOF.search(line)
+            and (m := re.search(rf"\bdated {day}", line)) and value(m) < value(own)]
 
 
 def quoted_words(text: str) -> list[str]:

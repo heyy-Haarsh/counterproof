@@ -20,7 +20,8 @@ For each numbered sentence give:
 - role: "claim" if it states anything about what happened, was agreed, was said, is owed or what a law says. "request" \
 if it only asks for something. "courtesy" only for a greeting, sign-off or connecting line that states no fact.
 - cites: IDs of up to 5 ledger facts about the same event, amount, term or promise, including facts that contradict \
-the sentence. For a total or balance, cite the calculation (C) if there is one. Leave it empty if no fact is about it. \
+the sentence. For a total or balance, cite the calculation (C) if there is one. For a request, cite the facts \
+about the amount or thing it asks for. Leave it empty if no fact is about it. \
 Never stretch an unrelated fact to fit.
 Return every sentence once.
 

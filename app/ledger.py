@@ -10,8 +10,8 @@ from datetime import date
 from decimal import Decimal
 
 from .law import LIBRARY, Library
-from .textmatch import (closest_line, date_in_text, date_numbers, find_quote, guard, law_mentions, missing_proof,
-                        numbers, quoted_words, reference_numbers, wrong_totals)
+from .textmatch import (closest_line, date_in_text, date_numbers, deadlines, early_bills, find_quote, guard, law_mentions, missing_proof,
+                        numbers, quoted_words, reference_numbers, shares, wrong_totals)
 
 
 class Rejected(Exception):
@@ -22,13 +22,16 @@ def _plain(value: Decimal) -> str:
     return f"{value:,.2f}".removesuffix(".00")
 
 
+SAMPLE_LABEL = "FICTIONAL SAMPLE DOCUMENT"  # Our own label on the samples. It is not evidence.
+
+
 class Ledger:
     def __init__(self, state: dict, docs: list[dict], goal: str = "", today: date | None = None,
                  law: Library | None = None):
         self.state, self.goal = state, goal
         self.docs, self.warnings = {}, []
         for d in docs:  # Agents never see sentences that try to give them orders.
-            text, orders = guard(d["text"])
+            text, orders = guard(d["text"].replace(SAMPLE_LABEL, " " * len(SAMPLE_LABEL)))
             self.docs[d["label"]] = {**d, "text": text}
             self.warnings += [{"doc": d["label"], **o} for o in orders]
         self.today = today or date.today()
@@ -95,6 +98,21 @@ class Ledger:
             if not self.state["gaps"]:
                 out += [f"{label} may mention missing proof: \"{p}\". If it matters to the case, use flag_gap."
                         for p in missing_proof(d["text"])]
+            for line in early_bills(d["text"]):
+                if not any(f["kind"] == "quote" and f["doc"] == label and find_quote(line, f["quote"]) for f in flagged):
+                    out.append(f"{label}: \"{line}\" Compare that date with when the damage, work or purchase could have "
+                               "happened. If the order is impossible, use flag_contradiction citing both facts.")
+        quotes = [f for f in self.active() if f["kind"] == "quote"]
+        done = {f["operation"] for f in self.active() if f["kind"] == "calculation"}
+        parts = [f["id"] for f in quotes if shares(f["quote"])]
+        if parts and "share" not in done:
+            out.append(f"{', '.join(parts[:4])} state a share of an amount. If the user's money depends on it, use calculate "
+                       "with share: first the amount, then the fact that states the share. Then use difference to take "
+                       "off what was already paid.")
+        limits = [f["id"] for f in quotes if deadlines(f["quote"])]
+        if limits and not done & {"days_between", "days_since"}:
+            out.append(f"{', '.join(limits[:4])} set a deadline. If two dated facts show whether it was met, use calculate "
+                       "with days_between on them.")
         return out
 
     def cross_check(self) -> dict:
@@ -206,6 +224,16 @@ class Ledger:
             if result < 0:
                 text = f"{end.isoformat()} is {abs(result)} days before {days[0].isoformat()}"
             value, currency = Decimal(abs(result)), None
+        elif operation == "share":
+            if len(items) != 2 or items[0].get("amount") is None:
+                raise Rejected("share needs two facts: first one with an amount, then the one that states the share.")
+            stated = shares(items[1].get("quote") or "")
+            if len(stated) != 1:
+                raise Rejected(f"The quote of {facts[1]} does not state exactly one share, such as half or 30%.")
+            (word, part), = stated.items()
+            whole, currency = Decimal(items[0]["amount"]), items[0].get("currency")
+            value = (whole * part.numerator / part.denominator).quantize(Decimal("0.01")).normalize()
+            text = f"{word[0].upper() + word[1:]} of {_plain(whole)} = {_plain(value)}" + (f" {currency}" if currency else "")
         else:
             if len(items) < 2:
                 raise Rejected(f"{operation} needs at least two facts with amounts.")
@@ -226,7 +254,7 @@ class Ledger:
                 return f
         fact = {"id": self._next("facts", "C"), "kind": "calculation", "status": "active", "statement": text,
                 "operation": operation, "inputs": facts, "date": None, "currency": currency,
-                "amount": str(value) if operation in ("sum", "difference") else None, "value": str(value)}
+                "amount": str(value) if operation in ("sum", "difference", "share") else None, "value": str(value)}
         self.state["facts"].append(fact)
         return fact
 

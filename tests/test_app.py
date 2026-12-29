@@ -2,6 +2,7 @@ import copy
 import time
 from datetime import date
 from decimal import Decimal
+from fractions import Fraction
 
 import httpx
 import pytest
@@ -14,7 +15,7 @@ from app.ledger import Ledger, Rejected
 from app.law import Library, parse_act
 from app.llm import LLM, LLMError, _asked_to_wait
 from app.store import empty_state
-from app.textmatch import date_in_text, find_quote, guard, numbers
+from app.textmatch import date_in_text, early_bills, find_quote, guard, numbers, shares
 from bench import run as bench
 from tests.fake_model import FIRST_REVIEW, SECOND_REVIEW, FakeModel, approve_all, says
 
@@ -107,6 +108,42 @@ def test_leads_come_from_code_and_clear_when_handled():
     ("one of the two sets", [2]), ("no one paid", []), ("1,50,000 on 3 May", [150000, 3]), ("five, six", [5, 6])])
 def test_amounts_are_read_however_they_are_written(text, values):
     assert numbers(text) == {Decimal(v) for v in values}
+
+
+def test_a_share_must_be_stated_in_the_evidence():
+    led = Ledger(empty_state(), [{"label": "D1", "name": "x", "text": "Budget: INR 180,000\nEach party shall pay half of the costs "
+                                  "within 15 days.\nPaid: INR 40,000\nTax is 18%, or half of that."}])
+    led.record_fact("The budget is INR 180,000.", "D1", "Budget: INR 180,000", amount=180000, currency="INR")
+    led.record_fact("Each party pays half.", "D1", "Each party shall pay half of the costs within 15 days.")
+    led.record_fact("INR 40,000 was paid.", "D1", "Paid: INR 40,000", amount=40000, currency="INR")
+    led.record_fact("Tax applies.", "D1", "Tax is 18%, or half of that.")
+    assert any("with share" in lead for lead in led.leads()) and any("deadline" in lead for lead in led.leads())
+    assert led.calculate("share", ["F1", "F2"])["statement"] == "Half of 180,000 = 90,000 INR"
+    assert led.calculate("difference", ["C1", "F3"])["amount"] == "50000"
+    assert not any("with share" in lead for lead in led.leads())
+    assert led.check_sentence({"role": "request", "text": "Please pay INR 50,000.", "cites": ["C2"]}) is None
+    for bad in (["F1", "F3"], ["F1", "F4"], ["F2", "F1"], ["F1"]):  # no share, two shares, wrong order, one fact
+        with pytest.raises(Rejected):
+            led.calculate("share", bad)
+
+
+def test_shares_and_dated_bills_are_read_by_code():
+    assert [list(shares(t).values()) for t in ("a third of it", "30% off", "two-thirds", "12.5 per cent", "5 cartons")] == [
+        [Fraction(1, 3)], [Fraction(3, 10)], [Fraction(2, 3)], [Fraction(1, 8)], []]
+    letter = "Date: 12 November 2026\nPainting bill dated {}: INR 500"
+    assert early_bills(letter.format("26 September 2026")) and not early_bills(letter.format("12 November 2026"))
+
+
+def test_the_sample_label_is_not_evidence():
+    led = Ledger(empty_state(), [{"label": "D1", "name": "x", "text": "FICTIONAL SAMPLE DOCUMENT\nPaid: INR 500 today"}])
+    assert led.uncovered_lines() == ["D1 line 2: Paid: INR 500 today"]
+    with pytest.raises(Rejected):
+        led.record_fact("This is a sample.", "D1", "FICTIONAL SAMPLE DOCUMENT")
+    assert led.record_fact("INR 500 was paid.", "D1", "Paid: INR 500")["span"]["line_start"] == 2
+
+
+def test_an_escaped_quote_still_matches():
+    assert find_quote('It says "no refund" twice', 'says \\"no refund\\"')["start"] == 3
 
 
 def test_labels_and_contradiction_numbers():
@@ -338,8 +375,8 @@ def test_full_case_then_new_evidence(web):
     assert any("Read D5 before finishing" in e.get("text", "") for e in run["events"])
     state = web.get(f"/api/cases/{cid}").json()["state"]
     change = state["history"][-1]
-    assert change["facts_added"] == ["C3", "F7", "F8", "F9", "F10", "Q1"]
-    assert change["contradictions_added"] == ["X1", "X2", "X3"] and change["gaps_closed"] == ["G1"]
+    assert change["facts_added"] == ["C3", "F7", "F8", "F9", "F10", "F11", "Q1"]
+    assert change["contradictions_added"] == ["X1", "X2", "X3", "X4"] and change["gaps_closed"] == ["G1"]
     assert state["letter"]["sentences"][1]["disputed"]
     assert [s["basis"] for s in state["letter"]["sentences"]] == ["code", "quote", "code", "code"]
     assert [v["version"] for v in state["letters"]] == [1, 2]
@@ -385,6 +422,31 @@ def test_every_sample_loads(web):
         assert web.get(f"/api/cases/{cid}").json()["reply"] == sample["prompt"]
         assert web.post(f"/api/cases/{cid}/sample-reply").status_code == 201
         assert web.get(f"/api/cases/{cid}").json()["reply"] is None
+
+
+def test_an_objection_that_helps_the_user_is_sent_back(web):
+    cid = web.post("/api/cases/sample").json()["id"]
+    script = copy.deepcopy(list(FIRST_REVIEW))
+    i = next(n for n, r in enumerate(script) if "challenges" in str(r))
+    wrong = {"title": "The tenant is right", "objection": "x", "helps": "the user", "strength": "weak", "targets": [], "answer_with": "x"}
+    review(web, f"/api/cases/{cid}/runs", [*script[:i], says({"challenges": [wrong]}), *script[i:]])
+    assert "your opponent" in str(web.fake.requests) and len(web.get(f"/api/cases/{cid}").json()["state"]["challenges"]) == 1
+
+
+def test_the_letter_must_ask_for_something(web):
+    cid = web.post("/api/cases/sample").json()["id"]
+    script = copy.deepcopy(list(FIRST_REVIEW))
+    letter = {"subject": "Deposit", "sentences": [
+        {"text": "Dear [Recipient],", "role": "courtesy", "cites": [], "paragraph": 1},
+        {"text": "The deposit is INR 60,000.", "role": "claim", "cites": ["F1"], "paragraph": 2},
+        {"text": "Please pay INR 77,000.", "role": "request", "cites": ["C1"], "paragraph": 3}]}
+    plain = copy.deepcopy(letter)
+    plain["sentences"][2]["text"] = "Please pay the remaining deposit."
+    i = next(n for n, r in enumerate(script) if "sentences" in str(r))
+    review(web, f"/api/cases/{cid}/runs", [*script[:i], *[says(letter), approve_all] * 3, says(plain), approve_all])
+    kept = [s["text"] for s in web.get(f"/api/cases/{cid}").json()["state"]["letter"]["sentences"]]
+    assert kept[-1] == "Please pay the remaining deposit."
+    assert "must still ask for what the user wants" in str(web.fake.requests)
 
 
 def test_failed_run_resumes_at_the_failed_stage(web):

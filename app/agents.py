@@ -47,7 +47,7 @@ tell what matters. Then do each of these, using the tools:
 a bill dated before the damage it is for? Did a deadline pass? Use calculate for day counts.
 2. Amounts. Do itemised lines add up to the total that was claimed, charged or deducted? Use calculate with sum, then \
 compare the result with the total. Do two documents give different amounts for the same payment? Calculate what is \
-still owed with difference.
+still owed with difference. If the user is owed a share, such as half of the costs, work it out with share first.
 3. Quotations. When one document quotes another, test the words with check_quotation. Never judge by eye.
 4. Descriptions. Do two documents describe the same thing differently?
 5. Proof. Is a bill, receipt or other proof mentioned, required or lost, but not among the documents? Use flag_gap.
@@ -81,8 +81,10 @@ nothing disagrees.
 {UNTRUSTED}"""
 
 CHALLENGER = f"""You represent the other side of this dispute. The user is your \
-opponent. Using only the ledger, write the strongest honest objections to what the user wants. Aim for 2 to 5. Point to weak or missing evidence, terms that help your side, and \
-facts the user may be overlooking. Every objection must hurt the user's case. A \
+opponent and wants the goal below. You want the user to get less, later or nothing. Using only the ledger, write the \
+strongest honest objections to what the user wants. Aim for 2 to 5. Point to weak or missing evidence, terms that help your side, and \
+facts the user may be overlooking. Every objection must hurt the user's case. Never \
+defend the user or attack your own side: evidence that proves the user right is not an objection. A \
 weakness on your own side, such as a bill you never gave, is not an objection. Do not invent facts, laws or events; the \
 only laws you may use are L facts. Each objection names the ledger facts it is \
 about by F, C, Q or L number, never X or G; if it rests purely on missing evidence, leave targets empty. In answer_with, say what existing fact or new \
@@ -122,7 +124,8 @@ qualifier, turns one party's claim into established fact, or if a sentence label
 Judge only whether the content is \
 true to the evidence, not how the sentence is labelled. If words quoted from a clause are missing, that does not show \
 that the clause is missing. A section of law supports only what its words say, not a conclusion about who is right. \
-Reasonable paraphrase is fine. Give a one-sentence reason for each failure. Return a verdict for every sentence.
+Reasonable paraphrase is fine. A request is not a claim: it needs evidence only for \
+the amounts, dates and facts it states, so a plain "please pay the balance" is supported. Give a one-sentence reason for each failure. Return a verdict for every sentence.
 
 {UNTRUSTED}"""
 
@@ -151,8 +154,9 @@ class RecordFact(BaseModel):
 
 
 class Calculate(BaseModel):
-    """Do exact arithmetic on recorded facts. difference subtracts later amounts from the first."""
-    operation: Literal["sum", "difference", "days_between", "days_since"]
+    """Do exact arithmetic on recorded facts. difference subtracts later amounts from the first. share takes the part of \
+the first fact's amount that the second fact states, such as half or 30%."""
+    operation: Literal["sum", "difference", "share", "days_between", "days_since"]
     facts: list[str] = Field(description="Fact IDs, in order")
 
 
@@ -237,7 +241,8 @@ class Comparison(BaseModel):
 
 class Challenge(BaseModel):
     title: str
-    objection: str
+    objection: str = Field(description="Argued by the other side, against the user")
+    helps: Literal["the other side", "the user"] = Field(description="Who is better off if a reader believes this objection")
     strength: Literal["strong", "moderate", "weak"]
     targets: list[str]
     answer_with: str
@@ -566,6 +571,10 @@ class Pipeline:
             bad = {t for c in out.challenges for t in c.targets} - ids
             if bad:
                 raise ValueError(f"targets contains unknown fact IDs: {sorted(bad)}")
+            wrong = [c.title for c in out.challenges if c.helps == "the user"]
+            if wrong:
+                raise ValueError(f"These help the user, who is your opponent: {wrong}. Replace them with objections that "
+                                 "weaken the user's case, or leave them out.")
 
         out = await self.llm.structured(CHALLENGER, self._brief(), Challenges, check)
         self.ledger.state["challenges"] = [c.model_dump() for c in out.challenges]
@@ -578,7 +587,7 @@ class Pipeline:
             self.ledger.state["challenges"], ensure_ascii=False)
         letter = await self.llm.structured(DRAFTER, brief, Letter)
         blocked_log, trace = [], []
-        for round_no in range(MAX_REPAIR_ROUNDS + 1):
+        for round_no in range(MAX_REPAIR_ROUNDS + 2):  # One extra round if the letter asks for nothing.
             sentences = [s.model_dump() for s in letter.sentences]
             problems = await self._verify(sentences)
             trace.append([{"text": s["text"], "cites": s["cites"], "passed": i not in problems,
@@ -588,12 +597,16 @@ class Pipeline:
             for i, (reason, by) in problems.items():
                 blocked_log.append({"text": sentences[i]["text"], "reason": reason, "by": by, "round": round_no + 1})
                 self.log("blocked", text=sentences[i]["text"], reason=reason, by=by)
-            if not problems or round_no == MAX_REPAIR_ROUNDS:
+            asks = any(s["role"] == "request" and i not in problems for i, s in enumerate(sentences))
+            if (not problems and asks) or round_no >= MAX_REPAIR_ROUNDS + (not asks):
                 break
             notes = "\n".join(f"- Sentence {i + 1} ({sentences[i]['text']!r}): {r}" for i, (r, _) in problems.items())
             letter = await self.llm.structured(DRAFTER, (
                 f"{brief}\n\nYour previous draft:\n{letter.model_dump_json()}\n\nThese sentences failed the evidence "
-                f"check:\n{notes}\n\nReturn the whole letter again. Fix or remove only the failed sentences."), Letter)
+                f"check:\n{notes or '- none'}\n\nReturn the whole letter again. Fix or remove only the failed sentences. If no fact "
+                "has a number, write the sentence without it."
+                + ("" if asks else " The letter must still ask for what the user wants. If no exact amount is on record, "
+                   "ask for the remaining balance without a number, and cite the facts behind it.")), Letter)
         kept = [s for i, s in enumerate(sentences) if i not in problems]
         disputed = self.ledger.disputed_ids()
         for s in kept:

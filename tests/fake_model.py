@@ -78,7 +78,7 @@ FIRST_REVIEW = [
                why_it_matters="Clause 9 requires a bill for every deduction.")),
     tools(call("finish", summary="INR 30,000 is still withheld without a bill.", dates="x", amounts="x", descriptions="none", proof="x")),
     says({"disagreements": []}),
-    says({"challenges": [{"title": "Painting was needed", "objection": "The checklist itself records nail holes.",
+    says({"challenges": [{"title": "Painting was needed", "helps": "the other side", "objection": "The checklist itself records nail holes.",
                           "strength": "weak", "targets": ["F6"], "answer_with": "The wear and tear clause."}]}),
     says({"subject": "Balance of security deposit", "sentences": [
         {"text": "Dear [Recipient],", "role": "courtesy", "cites": [], "paragraph": 1},
@@ -108,11 +108,14 @@ SECOND_REVIEW = [
           call("record_fact", statement="The landlord claims INR 6,500 for cleaning and has no bill.", doc="D5",
                quote="Deep cleaning, paid in cash, no bill: INR 6,500", amount=6500, currency="INR"),
           call("record_fact", statement="The landlord says clause 9 lets the deposit be adjusted against repainting.",
-               doc="D5", quote='Clause 9 also says "the deposit shall be adjusted against repainting at the end of the term"')),
+               doc="D5", quote='Clause 9 also says "the deposit shall be adjusted against repainting at the end of the term"'),
+          call("record_fact", statement="The landlord says he deducted INR 30,000 and owes nothing more.", doc="D5",
+               quote="That is why I deducted INR 30,000. Nothing more is payable.", amount=30000, currency="INR")),
     tools(call("finish", summary="Recorded.")),
     tools(call("finish", summary="Recorded.")),
     tools(call("calculate", operation="sum", facts=["F8", "F9"]),
           call("flag_contradiction", facts=["F4", "F7"], explanation="The key return dates differ."),
+          call("flag_contradiction", facts=["C3", "F11"], explanation="The items add up to 25,000, not 30,000."),
           call("flag_contradiction", facts=["F4", "F8"], explanation="The painting bill predates the move-out."),
           call("check_quotation", fact="F10", words="the deposit shall be adjusted against repainting at the end of the term", doc="D1"),
           call("close_gap", gap="G1", facts=["F8"])),
@@ -124,7 +127,7 @@ SECOND_REVIEW = [
         {"subject": "terms", "first_id": "F2", "second_id": "F3", "explanation": "Both hold.", "both_can_be_true": True},
         {"subject": "invalid", "first_id": "F2", "second_id": "F99", "explanation": "Bad ID.", "both_can_be_true": False},
     ]})] * 3,  # never repaired, so only valid items may be kept
-    says({"challenges": [{"title": "Refund was on time", "objection": "The keys came back on 9 October.",
+    says({"challenges": [{"title": "Refund was on time", "helps": "the other side", "objection": "The keys came back on 9 October.",
                           "strength": "moderate", "targets": ["F7"], "answer_with": "The signed checklist."}]}),
     says({"subject": "Balance of security deposit", "sentences": [
         {"text": "The deductions you list add up to INR 25,000.", "role": "claim", "cites": ["C3"], "paragraph": 1},
