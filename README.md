@@ -23,13 +23,14 @@ Unpaid invoices, chargebacks, insurance claims and audit responses share the sam
 The models propose. Ordinary code decides what is stored and what reaches the letter.
 
 - **Quotes:** a fact is saved only if its quote exists in the source document. Dates and amounts must be in the quoted words too.
-- **Arithmetic:** sums and day counts are calculated in code from recorded facts.
+- **Arithmetic:** sums, day counts and shares are calculated in code from recorded facts. A share such as "half" or "30%" must be stated in the evidence.
 - **Quotations:** when one document quotes another, code checks whether those words are really there. This catches invented contract clauses.
 - **Law:** an agent may only mention a section or Act through a small library of official texts. Search suggests sections, and code checks quoted words against the official text. A law mentioned without that source is blocked.
 - **Coverage:** code lists every line of evidence that no fact uses, and sends the investigator back to it before it may finish.
-- **Leads:** code finds totals that don't add up, quotations to verify and mentions of missing proof. The cross-examiner judges them.
-- **Conflicts:** a contradiction must cite facts on both sides, and any amount in its explanation must come from those facts.
-- **Letter:** every factual sentence must cite facts, and every number in it must come from those citations. Sentences that fail go back for repair, then are removed.
+- **Leads:** code finds totals that don't add up, quotations to verify, deadlines, bills dated too early and mentions of missing proof. The cross-examiner judges them.
+- **Conflicts:** a contradiction must cite facts on both sides, and any amount in its explanation must come from those facts. Conflicts found by comparing documents get a second look from an agent that tries to explain them away.
+- **The other side:** the two parties are named first, and code checks that both names are in the case. The opposing agent then speaks only for its own client. Objections that help the user are sent back.
+- **Letter:** every factual sentence must cite facts, and every number in it must come from those citations. Sentences that fail go back for repair, then are removed. The letter must still ask for something.
 - **Hidden orders:** a document can try to give the AI orders, such as "ignore previous instructions". Code hides those lines from the agents and shows them to the user. The sample invoice case includes one.
 - **Memory:** the ledger persists between reviews. New evidence adds facts, flags contradictions and fills gaps. Retiring a fact also retires everything derived from it. Earlier letters are kept, with what changed in each version.
 
