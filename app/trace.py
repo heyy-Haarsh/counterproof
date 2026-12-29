@@ -4,7 +4,7 @@ from datetime import datetime
 AGENTS = {"investigate": "Investigator", "examine": "Cross-examiner", "challenge": "The other side", "draft": "Letter writer"}
 REFUSED = {"rejected", "blocked"}
 QUIET = REFUSED | {"stage", "call", "done", "failed", "note", "finish", "retry", "repair", "fallback", "verified",
-                   "letter", "cross_check", "injection"}
+                   "letter", "parties", "cross_check", "injection"}
 
 
 def _agent(stage: str, event: dict) -> str:

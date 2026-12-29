@@ -78,7 +78,8 @@ FIRST_REVIEW = [
                why_it_matters="Clause 9 requires a bill for every deduction.")),
     tools(call("finish", summary="INR 30,000 is still withheld without a bill.", dates="x", amounts="x", descriptions="none", proof="x")),
     says({"disagreements": []}),
-    says({"user": "the tenant", "client": "the landlord", "challenges": [{"title": "Painting was needed", "helps": "the other side", "objection": "Our checklist itself records nail holes.",
+    says({"user": "caretaker", "opponent": "landlord"}),
+    says({"challenges": [{"title": "Painting was needed", "helps": "my client", "objection": "Our checklist itself records nail holes.",
                           "strength": "weak", "targets": ["F6"], "answer_with": "The wear and tear clause."}]}),
     says({"subject": "Balance of security deposit", "sentences": [
         {"text": "Dear [Recipient],", "role": "courtesy", "cites": [], "paragraph": 1},
@@ -127,7 +128,8 @@ SECOND_REVIEW = [
         {"subject": "terms", "first_id": "F2", "second_id": "F3", "explanation": "Both hold.", "both_can_be_true": True},
         {"subject": "invalid", "first_id": "F2", "second_id": "F99", "explanation": "Bad ID.", "both_can_be_true": False},
     ]})] * 3,  # never repaired, so only valid items may be kept
-    says({"user": "the tenant", "client": "the landlord", "challenges": [{"title": "Refund was on time", "helps": "the other side", "objection": "We got the keys back on 9 October.",
+    says({"pairs": [{"pair": 1, "both_true_if": "none", "conflict": True}]}),
+    says({"challenges": [{"title": "Refund was on time", "helps": "my client", "objection": "We got the keys back on 9 October.",
                           "strength": "moderate", "targets": ["F7"], "answer_with": "The signed checklist."}]}),
     says({"subject": "Balance of security deposit", "sentences": [
         {"text": "The deductions you list add up to INR 25,000.", "role": "claim", "cites": ["C3"], "paragraph": 1},

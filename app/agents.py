@@ -81,17 +81,34 @@ nothing disagrees.
 
 {UNTRUSTED}"""
 
-CHALLENGER = f"""You represent the other side of this dispute. First work out from the goal who the user is, and which \
-party the user wants something from. That second party is your client. Write each objection in your client's own \
-voice, as "we". The user is your \
-opponent and wants the goal below. You want the user to get less, later or nothing. Using only the ledger, write the \
-strongest honest objections to what the user wants. Aim for 2 to 5. Point to weak or missing evidence, terms that help your side, and \
-facts the user may be overlooking. Every objection must hurt the user's case. Never \
-defend the user or attack your own side: evidence that proves the user right is not an objection. A \
-weakness on your own side, such as a bill you never gave, is not an objection. Do not invent facts, laws or events; the \
-only laws you may use are L facts. Each objection names the ledger facts it is \
-about by F, C, Q or L number, never X or G; if it rests purely on missing evidence, leave targets empty. In answer_with, say in words what \
-existing fact or new evidence the user could answer it with. Never write IDs in the text.
+PARTIES = f"""Name the two sides of a dispute. The user is the one who has the goal below. The opponent is the one who \
+must pay, act or give in for that goal to happen. Copy both names exactly as they appear in the facts or the goal.
+
+{UNTRUSTED}"""
+
+SCEPTIC = f"""Another agent says that these pairs of facts from a dispute contradict each other. It is often wrong. For \
+each pair, first describe the most natural situation in which both facts are true, or write "none". Then set conflict to \
+true only if the two facts are about the same thing and at least one of them must be wrong or misreported. Two parts of \
+one transaction, two roles, or an amount paid and the amount kept back are not conflicts. A party's claim that denies \
+what a document records is a conflict.
+
+{UNTRUSTED}"""
+
+CHALLENGER = f"""You speak for one side of a dispute, the client named below. Your opponent wants something from your \
+client. Write the strongest honest objections your client can raise, so that your opponent gets less, later or nothing. \
+Use only the ledger. Aim for 2 to 5.
+
+- Write in your client's voice, as "we", about what your client did, says and disputes. Everything the client claimed \
+in the documents is your side's position.
+- Point to weak or missing evidence on the opponent's side, terms that help your client, and facts the opponent may be \
+overlooking.
+- Evidence that proves the opponent right is not an objection, and neither is a weakness of your client's, such as a \
+bill your client never gave or a sum it got wrong. Leave those out.
+- Do not invent facts, laws or events. The only laws you may use are L facts.
+- Targets are the ledger facts the objection is about, by F, C, Q or L number, never X or G. Leave targets empty if it \
+rests purely on missing evidence.
+- In answer_with, say in words what existing fact or new evidence your opponent could answer it with. Never write IDs \
+in the text.
 
 {UNTRUSTED}"""
 
@@ -242,18 +259,31 @@ class Comparison(BaseModel):
     disagreements: list[Disagreement] = Field(max_length=15)
 
 
+class Doubt(BaseModel):
+    pair: int
+    both_true_if: str = Field(description="A natural situation in which both facts are true, or none")
+    conflict: bool
+
+
+class Doubts(BaseModel):
+    pairs: list[Doubt]
+
+
+class Parties(BaseModel):
+    user: str
+    opponent: str
+
+
 class Challenge(BaseModel):
     title: str
-    objection: str = Field(description="Your client's argument against the user, starting with We or Our")
-    helps: Literal["the other side", "the user"] = Field(description="Who is better off if a reader believes this objection")
+    objection: str = Field(description="Your client's argument, starting with We or Our")
+    helps: Literal["my client", "my opponent"] = Field(description="Who is better off if a reader believes this objection")
     strength: Literal["strong", "moderate", "weak"]
     targets: list[str]
     answer_with: str
 
 
 class Challenges(BaseModel):
-    user: str = Field(description="Name or role of the person whose goal this is")
-    client: str = Field(description="Name or role of the party the user wants something from. You speak for them")
     challenges: list[Challenge] = Field(min_length=1, max_length=6)
 
 
@@ -453,16 +483,43 @@ class Pipeline:
             if not latest:
                 raise
             self.log("note", text="Some comparisons were invalid. Only those that pass the checks are kept.")
+        fresh = []
         for d in latest[0].disagreements:
             ids = pair(d)
             known = any(set(ids) <= set(c["facts"]) for c in led.state["contradictions"] if c["status"] == "active")
             if not d.both_can_be_true and not known:
                 try:
-                    item = led.flag_contradiction(ids, d.explanation)
+                    led.check_contradiction(ids, d.explanation)
+                    fresh.append((ids, d.explanation))
                 except Rejected as e:
                     self.log("rejected", tool="flag_contradiction", text=str(e))
-                    continue
+        for (ids, explanation), real in zip(fresh, await self._doubt([ids for ids, _ in fresh])):
+            if real:
+                item = led.flag_contradiction(ids, explanation)
                 self.log("flag_contradiction", id=item["id"], text=item["explanation"])
+            else:
+                self.log("rejected", tool="flag_contradiction", text=f"Both can be true, so this is not a conflict: {explanation}")
+
+    async def _doubt(self, pairs: list[list[str]]) -> list[bool]:
+        """A second look at each new conflict, by an agent that tries to explain it away."""
+        if not pairs:
+            return []
+
+        def check(out: Doubts):
+            missing = set(range(1, len(pairs) + 1)) - {p.pair for p in out.pairs}
+            if missing:
+                raise ValueError(f"No answer for pairs {sorted(missing)}")
+
+        listing = "\n\n".join(f"Pair {i}:\n" + "\n".join(
+            f"- {self.ledger.docs[f['doc']]['name'] if f['kind'] == 'quote' else 'Worked out by code'}: {f['statement']}"
+            for f in map(self.ledger.get, ids)) for i, ids in enumerate(pairs, 1))
+        try:
+            out = await self.llm.structured(SCEPTIC, listing, Doubts, check)
+        except LLMError:
+            self.log("note", text="The second look at the conflicts did not finish, so all of them are kept.")
+            return [True] * len(pairs)
+        real = {p.pair: p.conflict for p in out.pairs}
+        return [real[i] for i in range(1, len(pairs) + 1)]
 
     async def _agent(self, system: str, user: str, tools: dict, gate, send_backs=1):
         """Run one tool-using agent until it finishes. `gate` may send it back to work a few times."""
@@ -568,6 +625,26 @@ class Pipeline:
         self.log("search_evidence", text=f"“{query}”: {len(hits)} matching lines")
         return {"matches": [{"doc": d, "line": n, "text": t} for _, d, n, t in hits[:12]]}
 
+    async def _parties(self) -> dict:
+        """Who wants something, and from whom. Code only accepts names that are in the case."""
+        if not self.ledger.state.get("parties"):
+            facts = self.ledger.summary()["facts"]
+            known = f"{self.case['goal']} {json.dumps(facts, ensure_ascii=False)}".lower()
+
+            def check(out: Parties):
+                missing = [n for n in (out.user, out.opponent) if len(n.strip()) < 2 or n.strip().lower() not in known]
+                if missing or out.user.strip().lower() == out.opponent.strip().lower():
+                    raise ValueError(f"Use two different names copied from the facts or the goal. Not found: {missing}")
+
+            try:
+                out = await self.llm.structured(PARTIES, f"Goal: {self.case['goal']}\n\nFacts:\n"
+                                                + "\n".join(f"- {f['statement']}" for f in facts), Parties, check)
+                self.ledger.state["parties"] = {"user": out.user.strip(), "opponent": out.opponent.strip()}
+                self.log("parties", text=f"{out.opponent.strip()} is the other side.")
+            except LLMError:
+                return {"user": "the person with the goal", "opponent": "the party that the goal is aimed at"}
+        return self.ledger.state["parties"]
+
     # Stage 3: the other side
     async def challenge(self):
         ids, latest = {f["id"] for f in self.ledger.active()}, []
@@ -575,8 +652,8 @@ class Pipeline:
         def fault(c: Challenge) -> str | None:
             if set(c.targets) - ids:
                 return f"targets has unknown fact IDs: {sorted(set(c.targets) - ids)}"
-            if c.helps == "the user" or not re.search(r"\b(?:we|our|us)\b", c.objection, re.I):
-                return "it is not your client's own argument against the user, starting with We or Our"
+            if c.helps == "my opponent" or not re.search(r"\b(?:we|our|us)\b", c.objection, re.I):
+                return "it is not your client's own argument, starting with We or Our"
             if re.search(r"\b[FCQLXG]\d+\b", f"{c.title} {c.objection} {c.answer_with}"):
                 return "it has IDs in the text. Say in words what they are"
 
@@ -586,8 +663,12 @@ class Pipeline:
             if faults:
                 raise ValueError("\n".join([*faults, "Rewrite these objections or leave them out."]))
 
+        parties = await self._parties()
         try:
-            await self.llm.structured(CHALLENGER, self._brief(), Challenges, check)
+            await self.llm.structured(CHALLENGER, (
+                f"Your client: {parties['opponent']}\nYour opponent: {parties['user']}\nWhat your opponent wants: "
+                f"{self.case['goal']}\nToday: {self.ledger.today}\n\nLedger:\n"
+                + json.dumps(self.ledger.summary(), ensure_ascii=False)), Challenges, check)
         except LLMError:
             if not latest:
                 raise
@@ -641,8 +722,10 @@ class Pipeline:
         return problems
 
     def _brief(self) -> str:
-        return f"User's goal: {self.case['goal']}\nToday: {self.ledger.today}\n\nLedger:\n" + json.dumps(
-            self.ledger.summary(), ensure_ascii=False)
+        p = self.ledger.state.get("parties")
+        return (f"The user is {p['user']}. The letter goes to {p['opponent']}.\n" if p else "") + (
+            f"User's goal: {self.case['goal']}\nToday: {self.ledger.today}\n\nLedger:\n" + json.dumps(
+            self.ledger.summary(), ensure_ascii=False))
 
     def _record_history(self):
         """Compare the ledger with the snapshot from before this run."""

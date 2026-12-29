@@ -428,9 +428,29 @@ def test_an_objection_that_helps_the_user_is_sent_back(web):
     cid = web.post("/api/cases/sample").json()["id"]
     script = copy.deepcopy(list(FIRST_REVIEW))
     i = next(n for n, r in enumerate(script) if "challenges" in str(r))
-    wrong = {"title": "The tenant is right", "objection": "x", "helps": "the user", "strength": "weak", "targets": [], "answer_with": "x"}
-    review(web, f"/api/cases/{cid}/runs", [*script[:i], says({"user": "x", "client": "y", "challenges": [wrong]}), *script[i:]])
+    wrong = {"title": "The tenant is right", "objection": "x", "helps": "my opponent", "strength": "weak", "targets": [], "answer_with": "x"}
+    review(web, f"/api/cases/{cid}/runs", [*script[:i], says({"challenges": [wrong]}), *script[i:]])
     assert "not your client" in str(web.fake.requests) and len(web.get(f"/api/cases/{cid}").json()["state"]["challenges"]) == 1
+
+
+def test_a_second_look_removes_false_conflicts(web):
+    cid = web.post("/api/cases/sample").json()["id"]
+    review(web, f"/api/cases/{cid}/runs", FIRST_REVIEW)
+    web.post(f"/api/cases/{cid}/sample-reply")
+    second = copy.deepcopy(list(SECOND_REVIEW))
+    i = next(n for n, r in enumerate(second) if "both_true_if" in str(r))
+    second[i] = says({"pairs": [{"pair": 1, "both_true_if": "They describe two parts of one refund.", "conflict": False}]})
+    run = review(web, f"/api/cases/{cid}/runs", second)
+    assert run["status"] == "done" and any("Both can be true" in e.get("text", "") for e in run["events"])
+    assert len(web.get(f"/api/cases/{cid}").json()["state"]["contradictions"]) == 3
+
+
+def test_the_two_sides_must_be_named_in_the_case(web):
+    cid = web.post("/api/cases/sample").json()["id"]
+    script = copy.deepcopy(list(FIRST_REVIEW))
+    i = next(n for n, r in enumerate(script) if "opponent" in str(r))
+    assert review(web, f"/api/cases/{cid}/runs", [*script[:i], says({"user": "Bob", "opponent": "ACME"}), *script[i:]])["status"] == "done"
+    assert web.get(f"/api/cases/{cid}").json()["state"]["parties"] == {"user": "caretaker", "opponent": "landlord"}
 
 
 def test_the_letter_must_ask_for_something(web):
