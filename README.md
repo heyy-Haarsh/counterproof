@@ -197,6 +197,6 @@ Run one server process, because reviews run inside it.
 
 ## Credits
 
-Libraries: FastAPI, Uvicorn, Pydantic, SQLAlchemy, Psycopg, HTTPX, pypdf, python-multipart, the MCP Python SDK and pytest. Fonts: Familjen Grotesk and Literata, from Google Fonts. Models: Gemini API, with OpenAI as an optional fallback. No starter template was used. The idea of testing clean cases alongside faulty ones was inspired by [Heimdall](https://github.com/prathameshk421/Heimdall); no code was taken from it.
+Libraries: FastAPI, Uvicorn, Pydantic, SQLAlchemy, Psycopg, HTTPX, pypdf, python-multipart, the MCP Python SDK and pytest. Fonts: Bricolage Grotesque and Literata, from Google Fonts. Models: Gemini API, with OpenAI as an optional fallback. No starter template was used. The idea of testing clean cases alongside faulty ones was inspired by [Heimdall](https://github.com/prathameshk421/Heimdall); no code was taken from it.
 
 Code, prompts and tests were developed in December 2026 with the help of Claude, an AI assistant. The documents in `sample/` are fictional.
