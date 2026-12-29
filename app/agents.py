@@ -74,21 +74,24 @@ through the facts one by one and ask: does another fact say something different 
 - the same item or delivery described in two incompatible ways
 
 For each pair, say in subject what both facts are about, then what each one says. Set both_can_be_true to true if they \
-are about different things, such as a deposit and a part refund, or a price and a separate charge. A term and a \
+are about different things, such as a deposit and a part refund, or a price and a separate charge. Two parts of one \
+whole agree, such as an amount refunded and the amount kept back. A term and a \
 statement that misreports it are a disagreement. Do not list pairs that agree. An empty list is a good answer when \
 nothing disagrees.
 
 {UNTRUSTED}"""
 
-CHALLENGER = f"""You represent the other side of this dispute. The user is your \
+CHALLENGER = f"""You represent the other side of this dispute. First work out from the goal who the user is, and which \
+party the user wants something from. That second party is your client. Write each objection in your client's own \
+voice, as "we". The user is your \
 opponent and wants the goal below. You want the user to get less, later or nothing. Using only the ledger, write the \
 strongest honest objections to what the user wants. Aim for 2 to 5. Point to weak or missing evidence, terms that help your side, and \
 facts the user may be overlooking. Every objection must hurt the user's case. Never \
 defend the user or attack your own side: evidence that proves the user right is not an objection. A \
 weakness on your own side, such as a bill you never gave, is not an objection. Do not invent facts, laws or events; the \
 only laws you may use are L facts. Each objection names the ledger facts it is \
-about by F, C, Q or L number, never X or G; if it rests purely on missing evidence, leave targets empty. In answer_with, say what existing fact or new \
-evidence would answer it.
+about by F, C, Q or L number, never X or G; if it rests purely on missing evidence, leave targets empty. In answer_with, say in words what \
+existing fact or new evidence the user could answer it with. Never write IDs in the text.
 
 {UNTRUSTED}"""
 
@@ -241,7 +244,7 @@ class Comparison(BaseModel):
 
 class Challenge(BaseModel):
     title: str
-    objection: str = Field(description="Argued by the other side, against the user")
+    objection: str = Field(description="Your client's argument against the user, starting with We or Our")
     helps: Literal["the other side", "the user"] = Field(description="Who is better off if a reader believes this objection")
     strength: Literal["strong", "moderate", "weak"]
     targets: list[str]
@@ -249,6 +252,8 @@ class Challenge(BaseModel):
 
 
 class Challenges(BaseModel):
+    user: str = Field(description="Name or role of the person whose goal this is")
+    client: str = Field(description="Name or role of the party the user wants something from. You speak for them")
     challenges: list[Challenge] = Field(min_length=1, max_length=6)
 
 
@@ -565,20 +570,31 @@ class Pipeline:
 
     # Stage 3: the other side
     async def challenge(self):
-        ids = {f["id"] for f in self.ledger.active()}
+        ids, latest = {f["id"] for f in self.ledger.active()}, []
+
+        def fault(c: Challenge) -> str | None:
+            if set(c.targets) - ids:
+                return f"targets has unknown fact IDs: {sorted(set(c.targets) - ids)}"
+            if c.helps == "the user" or not re.search(r"\b(?:we|our|us)\b", c.objection, re.I):
+                return "it is not your client's own argument against the user, starting with We or Our"
+            if re.search(r"\b[FCQLXG]\d+\b", f"{c.title} {c.objection} {c.answer_with}"):
+                return "it has IDs in the text. Say in words what they are"
 
         def check(out: Challenges):
-            bad = {t for c in out.challenges for t in c.targets} - ids
-            if bad:
-                raise ValueError(f"targets contains unknown fact IDs: {sorted(bad)}")
-            wrong = [c.title for c in out.challenges if c.helps == "the user"]
-            if wrong:
-                raise ValueError(f"These help the user, who is your opponent: {wrong}. Replace them with objections that "
-                                 "weaken the user's case, or leave them out.")
+            latest[:] = [out]
+            faults = [f"{c.title}: {fault(c)}." for c in out.challenges if fault(c)]
+            if faults:
+                raise ValueError("\n".join([*faults, "Rewrite these objections or leave them out."]))
 
-        out = await self.llm.structured(CHALLENGER, self._brief(), Challenges, check)
-        self.ledger.state["challenges"] = [c.model_dump() for c in out.challenges]
-        for c in out.challenges:
+        try:
+            await self.llm.structured(CHALLENGER, self._brief(), Challenges, check)
+        except LLMError:
+            if not latest:
+                raise
+            self.log("note", text="Some objections were invalid. Only those that pass the checks are kept.")
+        kept = [c for c in latest[0].challenges if not fault(c)]
+        self.ledger.state["challenges"] = [c.model_dump() for c in kept]
+        for c in kept:
             self.log("challenge", text=c.title, strength=c.strength)
 
     # Stage 4: draft, check in code, audit, repair

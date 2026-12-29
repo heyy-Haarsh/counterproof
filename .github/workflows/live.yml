@@ -8,7 +8,7 @@ on:
         description: What to run
         type: choice
         default: samples
-        options: [samples, evidence test, unseen test (once only)]
+        options: [samples, sample invoice, sample deposit, sample mou, evidence test, unseen test (once only)]
 permissions:
   contents: write
 concurrency: live
@@ -30,6 +30,7 @@ jobs:
         run: |
           case "$WHAT" in
             samples) python -m bench.samples ;;
+            "sample "*) python -m bench.samples "${WHAT#sample }" ;;
             "evidence test") python -m bench.run --live ;;
             *) if ls bench/results/live-holdout-* >/dev/null 2>&1; then echo "The unseen test has already been run."; exit 1; fi
                python -m bench.run --live --case holdout ;;

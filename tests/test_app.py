@@ -429,8 +429,8 @@ def test_an_objection_that_helps_the_user_is_sent_back(web):
     script = copy.deepcopy(list(FIRST_REVIEW))
     i = next(n for n, r in enumerate(script) if "challenges" in str(r))
     wrong = {"title": "The tenant is right", "objection": "x", "helps": "the user", "strength": "weak", "targets": [], "answer_with": "x"}
-    review(web, f"/api/cases/{cid}/runs", [*script[:i], says({"challenges": [wrong]}), *script[i:]])
-    assert "your opponent" in str(web.fake.requests) and len(web.get(f"/api/cases/{cid}").json()["state"]["challenges"]) == 1
+    review(web, f"/api/cases/{cid}/runs", [*script[:i], says({"user": "x", "client": "y", "challenges": [wrong]}), *script[i:]])
+    assert "not your client" in str(web.fake.requests) and len(web.get(f"/api/cases/{cid}").json()["state"]["challenges"]) == 1
 
 
 def test_the_letter_must_ask_for_something(web):
