@@ -1,0 +1,3298 @@
+{
+ "at": "2026-12-30T08:11:19+00:00",
+ "case": "holdout",
+ "model": "Gemini gemini-3.5-flash-lite, then Gemini gemini-3.1-flash-lite, then Gemini gemini-3.6-flash",
+ "gate": {},
+ "cases": [
+  {
+   "status": "done",
+   "error": null,
+   "usage": {
+    "calls": 21,
+    "input_tokens": 99641,
+    "output_tokens": 6893,
+    "models": [
+     "gemini-3.5-flash-lite"
+    ]
+   },
+   "state": {
+    "facts": [
+     {
+      "id": "F1",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The design contract is marked as a fictional test document.",
+      "doc": "D1",
+      "quote": "FICTIONAL TEST DOCUMENT",
+      "span": {
+       "start": 0,
+       "end": 23,
+       "line_start": 1,
+       "line_end": 1
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F2",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The document is a website design contract.",
+      "doc": "D1",
+      "quote": "Website design contract",
+      "span": {
+       "start": 24,
+       "end": 47,
+       "line_start": 2,
+       "line_end": 2
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F3",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The parties to the contract are M. Joshi as Designer and Tidewater Tours as Client.",
+      "doc": "D1",
+      "quote": "Designer: M. Joshi. Client: Tidewater Tours.",
+      "span": {
+       "start": 48,
+       "end": 92,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F4",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Clause 1 of the contract states that the designer shall design a five-page website for a fee of INR 40,000.",
+      "doc": "D1",
+      "quote": "Clause 1. The Designer shall design a five-page website for a fee of INR 40,000.",
+      "span": {
+       "start": 93,
+       "end": 173,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F5",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Clause 2 of the contract states that the client shall pay INR 20,000 on signing and INR 20,000 within 15 days of delivery of the files.",
+      "doc": "D1",
+      "quote": "Clause 2. The Client shall pay INR 20,000 on signing and INR 20,000 within 15 days of delivery of the files.",
+      "span": {
+       "start": 174,
+       "end": 282,
+       "line_start": 5,
+       "line_end": 5
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F6",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Clause 4 of the contract states that the fee includes two rounds of changes.",
+      "doc": "D1",
+      "quote": "Clause 4. The fee includes two rounds of changes.",
+      "span": {
+       "start": 283,
+       "end": 332,
+       "line_start": 6,
+       "line_end": 6
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F7",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Clause 5 of the contract states that the client may deduct only costs that the designer has agreed to in writing.",
+      "doc": "D1",
+      "quote": "Clause 5. The Client may deduct only costs that the Designer has agreed to in writing.",
+      "span": {
+       "start": 333,
+       "end": 419,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F8",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The payment confirmation document is marked as a fictional test document.",
+      "doc": "D2",
+      "quote": "FICTIONAL TEST DOCUMENT",
+      "span": {
+       "start": 0,
+       "end": 23,
+       "line_start": 1,
+       "line_end": 1
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F9",
+      "kind": "quote",
+      "status": "active",
+      "statement": "A payment confirmation was issued on 12 May 2026.",
+      "doc": "D2",
+      "quote": "Payment confirmation",
+      "span": {
+       "start": 24,
+       "end": 44,
+       "line_start": 2,
+       "line_end": 2
+      },
+      "date": "2026-05-12",
+      "date_quote": "Date: 12 May 2026",
+      "date_span": {
+       "start": 45,
+       "end": 62,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F10",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The payment was sent from Tidewater Tours to M. Joshi on 12 May 2026.",
+      "doc": "D2",
+      "quote": "From: Tidewater Tours. To: M. Joshi.",
+      "span": {
+       "start": 63,
+       "end": 99,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "date": "2026-05-12",
+      "date_quote": "Date: 12 May 2026",
+      "date_span": {
+       "start": 45,
+       "end": 62,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F11",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Tidewater Tours paid an advance of INR 20,000 for the website on 12 May 2026.",
+      "doc": "D2",
+      "quote": "Amount: INR 20,000. Note: website advance.",
+      "span": {
+       "start": 100,
+       "end": 142,
+       "line_start": 5,
+       "line_end": 5
+      },
+      "date": "2026-05-12",
+      "date_quote": "Date: 12 May 2026",
+      "date_span": {
+       "start": 45,
+       "end": 62,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": "2E+4",
+      "currency": "INR"
+     },
+     {
+      "id": "F12",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The delivery email is marked as a fictional test document.",
+      "doc": "D3",
+      "quote": "FICTIONAL TEST DOCUMENT",
+      "span": {
+       "start": 0,
+       "end": 23,
+       "line_start": 1,
+       "line_end": 1
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F13",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The subject of the email sent on 10 June 2026 was final website files.",
+      "doc": "D3",
+      "quote": "Subject: Final website files",
+      "span": {
+       "start": 78,
+       "end": 106,
+       "line_start": 5,
+       "line_end": 5
+      },
+      "date": "2026-06-10",
+      "date_quote": "Date: 10 June 2026",
+      "date_span": {
+       "start": 59,
+       "end": 77,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F14",
+      "kind": "quote",
+      "status": "active",
+      "statement": "M. Joshi stated in the email on 10 June 2026 that final files for all five pages, including the homepage, were attached.",
+      "doc": "D3",
+      "quote": "Please find attached the final files for all five pages, including the homepage.",
+      "span": {
+       "start": 108,
+       "end": 188,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": "2026-06-10",
+      "date_quote": "Date: 10 June 2026",
+      "date_span": {
+       "start": 59,
+       "end": 77,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F15",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The client reply document is marked as a fictional test document.",
+      "doc": "D4",
+      "quote": "FICTIONAL TEST DOCUMENT",
+      "span": {
+       "start": 0,
+       "end": 23,
+       "line_start": 1,
+       "line_end": 1
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F16",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The subject of the email sent by Tidewater Tours on 11 June 2026 was Re: Final website files.",
+      "doc": "D4",
+      "quote": "Subject: Re: Final website files",
+      "span": {
+       "start": 78,
+       "end": 110,
+       "line_start": 5,
+       "line_end": 5
+      },
+      "date": "2026-06-11",
+      "date_quote": "Date: 11 June 2026",
+      "date_span": {
+       "start": 59,
+       "end": 77,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F17",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Tidewater Tours stated on 11 June 2026 that they received files for all five pages and that they looked great.",
+      "doc": "D4",
+      "quote": "We have received the files for all five pages. They look great, thank you.",
+      "span": {
+       "start": 112,
+       "end": 186,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": "2026-06-11",
+      "date_quote": "Date: 11 June 2026",
+      "date_span": {
+       "start": 59,
+       "end": 77,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F18",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The client refusal document is marked as a fictional test document.",
+      "doc": "D5",
+      "quote": "FICTIONAL TEST DOCUMENT",
+      "span": {
+       "start": 0,
+       "end": 23,
+       "line_start": 1,
+       "line_end": 1
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F19",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Tidewater Tours claimed on 8 July 2026 that the homepage was never delivered and the work is incomplete.",
+      "doc": "D5",
+      "quote": "The homepage was never delivered, so the work is incomplete.",
+      "span": {
+       "start": 100,
+       "end": 160,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": "2026-07-08",
+      "date_quote": "Date: 8 July 2026",
+      "date_span": {
+       "start": 59,
+       "end": 76,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F20",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Tidewater Tours claimed on 8 July 2026 that Clause 2 states the balance is payable only after the website receives one thousand visitors.",
+      "doc": "D5",
+      "quote": "Clause 2 says \"the balance is payable only after the website receives one thousand visitors\".",
+      "span": {
+       "start": 161,
+       "end": 254,
+       "line_start": 8,
+       "line_end": 8
+      },
+      "date": "2026-07-08",
+      "date_quote": "Date: 8 July 2026",
+      "date_span": {
+       "start": 59,
+       "end": 76,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F21",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Tidewater Tours stated on 8 July 2026 that they will not pay the balance.",
+      "doc": "D5",
+      "quote": "We will not pay the balance.",
+      "span": {
+       "start": 255,
+       "end": 283,
+       "line_start": 9,
+       "line_end": 9
+      },
+      "date": "2026-07-08",
+      "date_quote": "Date: 8 July 2026",
+      "date_span": {
+       "start": 59,
+       "end": 76,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F22",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The client statement of account document is marked as a fictional test document.",
+      "doc": "D6",
+      "quote": "FICTIONAL TEST DOCUMENT",
+      "span": {
+       "start": 0,
+       "end": 23,
+       "line_start": 1,
+       "line_end": 1
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F23",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The document is a statement of account from Tidewater Tours for M. Joshi.",
+      "doc": "D6",
+      "quote": "Tidewater Tours, statement of account for M. Joshi",
+      "span": {
+       "start": 24,
+       "end": 74,
+       "line_start": 2,
+       "line_end": 2
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F24",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The statement of account lists an advance paid of INR 25,000.",
+      "doc": "D6",
+      "quote": "Advance paid: INR 25,000",
+      "span": {
+       "start": 75,
+       "end": 99,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": "2.5E+4",
+      "currency": "INR"
+     },
+     {
+      "id": "F25",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The statement of account lists deductions.",
+      "doc": "D6",
+      "quote": "Deductions",
+      "span": {
+       "start": 100,
+       "end": 110,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F26",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The statement of account lists a deduction of INR 3,500 for stock photos.",
+      "doc": "D6",
+      "quote": "Stock photos: INR 3,500",
+      "span": {
+       "start": 111,
+       "end": 134,
+       "line_start": 5,
+       "line_end": 5
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": "3.5E+3",
+      "currency": "INR"
+     },
+     {
+      "id": "F27",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The statement of account lists a deduction of INR 2,000 for hosting setup.",
+      "doc": "D6",
+      "quote": "Hosting setup: INR 2,000",
+      "span": {
+       "start": 135,
+       "end": 159,
+       "line_start": 6,
+       "line_end": 6
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": "2E+3",
+      "currency": "INR"
+     },
+     {
+      "id": "F28",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The statement of account lists total deductions of INR 7,500.",
+      "doc": "D6",
+      "quote": "Total deductions: INR 7,500",
+      "span": {
+       "start": 160,
+       "end": 187,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": "7.5E+3",
+      "currency": "INR"
+     },
+     {
+      "id": "F29",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The chat document is marked as a fictional test document.",
+      "doc": "D7",
+      "quote": "FICTIONAL TEST DOCUMENT",
+      "span": {
+       "start": 0,
+       "end": 23,
+       "line_start": 1,
+       "line_end": 1
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F30",
+      "kind": "quote",
+      "status": "active",
+      "statement": "M. Joshi stated in a chat on 9 July 2026 that the clients are refusing to pay the balance.",
+      "doc": "D7",
+      "quote": "M. Joshi: They are refusing to pay the balance.",
+      "span": {
+       "start": 44,
+       "end": 91,
+       "line_start": 2,
+       "line_end": 2
+      },
+      "date": "2026-07-09",
+      "date_quote": "[09/07/2026, 18:02]",
+      "date_span": {
+       "start": 24,
+       "end": 43,
+       "line_start": 2,
+       "line_end": 2
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F31",
+      "kind": "quote",
+      "status": "active",
+      "statement": "A colleague asked M. Joshi in a chat on 9 July 2026 if the project cost anything extra.",
+      "doc": "D7",
+      "quote": "Colleague: Did the project cost you anything extra?",
+      "span": {
+       "start": 112,
+       "end": 163,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "date": "2026-07-09",
+      "date_quote": "[09/07/2026, 18:04]",
+      "date_span": {
+       "start": 92,
+       "end": 111,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F32",
+      "kind": "quote",
+      "status": "active",
+      "statement": "M. Joshi stated in a chat on 9 July 2026 that he paid INR 3,000 in cash to a photographer for the banner and lost the bill.",
+      "doc": "D7",
+      "quote": "M. Joshi: I paid INR 3,000 in cash to a photographer for the banner. He gave me a bill but I have lost it.",
+      "span": {
+       "start": 184,
+       "end": 290,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "date": "2026-07-09",
+      "date_quote": "[09/07/2026, 18:06]",
+      "date_span": {
+       "start": 164,
+       "end": 183,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F33",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The client final letter document is marked as a fictional test document.",
+      "doc": "D8",
+      "quote": "FICTIONAL TEST DOCUMENT",
+      "span": {
+       "start": 0,
+       "end": 23,
+       "line_start": 1,
+       "line_end": 1
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F34",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The final letter is from Tidewater Tours.",
+      "doc": "D8",
+      "quote": "Tidewater Tours",
+      "span": {
+       "start": 24,
+       "end": 39,
+       "line_start": 2,
+       "line_end": 2
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F35",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Tidewater Tours sent a letter to M. Joshi on 20 July 2026.",
+      "doc": "D8",
+      "quote": "To: M. Joshi",
+      "span": {
+       "start": 53,
+       "end": 65,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "date": "2026-07-20",
+      "date_quote": "20 July 2026",
+      "date_span": {
+       "start": 40,
+       "end": 52,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F36",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Tidewater Tours claimed in a letter on 20 July 2026 that M. Joshi delivered the website files on 28 June 2026, long after they were needed.",
+      "doc": "D8",
+      "quote": "You delivered the website files on 28 June 2026, long after we needed them.",
+      "span": {
+       "start": 67,
+       "end": 142,
+       "line_start": 6,
+       "line_end": 6
+      },
+      "date": "2026-07-20",
+      "date_quote": "20 July 2026",
+      "date_span": {
+       "start": 40,
+       "end": 52,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F37",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Tidewater Tours stated in a letter on 20 July 2026 that the matter is closed.",
+      "doc": "D8",
+      "quote": "The matter is closed.",
+      "span": {
+       "start": 143,
+       "end": 164,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": "2026-07-20",
+      "date_quote": "20 July 2026",
+      "date_span": {
+       "start": 40,
+       "end": 52,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "Q1",
+      "kind": "quotation",
+      "status": "active",
+      "statement": "Client refusal quotes the words \"the balance is payable only after the website receives one thousand visitors\". They do not appear in the copy of Design contract in this case.",
+      "inputs": [
+       "F20"
+      ],
+      "checked_doc": "D1",
+      "found": false,
+      "date": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "C1",
+      "kind": "calculation",
+      "status": "active",
+      "statement": "3,500 + 2,000 = 5,500 INR",
+      "operation": "sum",
+      "inputs": [
+       "F26",
+       "F27"
+      ],
+      "date": null,
+      "currency": "INR",
+      "amount": "5500",
+      "value": "5500"
+     },
+     {
+      "id": "C2",
+      "kind": "calculation",
+      "status": "active",
+      "statement": "29 days from 2026-05-12 to 2026-06-10",
+      "operation": "days_between",
+      "inputs": [
+       "F9",
+       "F13"
+      ],
+      "date": null,
+      "currency": null,
+      "amount": null,
+      "value": "29"
+     }
+    ],
+    "contradictions": [
+     {
+      "id": "X1",
+      "facts": [
+       "F26",
+       "F27",
+       "F28",
+       "C1"
+      ],
+      "explanation": "The statement of account lists stock photos as INR 3,500 and hosting setup as INR 2,000, which sum to INR 5,500 according to C1, but total deductions are stated as INR 7,500 (F28).",
+      "status": "active"
+     },
+     {
+      "id": "X2",
+      "facts": [
+       "F11",
+       "F24"
+      ],
+      "explanation": "F11 states the advance paid was INR 20,000, whereas F24 lists the advance paid as INR 25,000.",
+      "status": "active"
+     },
+     {
+      "id": "X3",
+      "facts": [
+       "F5",
+       "F20"
+      ],
+      "explanation": "Clause 2 in F5 states the balance is payable within 15 days of delivery, whereas Tidewater Tours claims in F20 that it is payable after one thousand visitors.",
+      "status": "active"
+     },
+     {
+      "id": "X4",
+      "facts": [
+       "F17",
+       "F19"
+      ],
+      "explanation": "Tidewater Tours states in F17 that they received files for all five pages on 11 June, but claims in F19 on 8 July that the homepage was never delivered.",
+      "status": "active"
+     }
+    ],
+    "gaps": [
+     {
+      "id": "G1",
+      "missing": "The bill for INR 3,000 paid in cash to a photographer for the banner",
+      "why": "Clause 5 of the contract (F7) states that the client may deduct only costs that the designer has agreed to in writing, and M. Joshi mentions having lost the bill for the banner (F32), which affects whether extra costs can be claimed or reimbursed.",
+      "status": "open"
+     }
+    ],
+    "challenges": [
+     {
+      "title": "Homepage Never Delivered",
+      "objection": "Our position is that the homepage was never delivered and the work remains incomplete.",
+      "helps": "my client",
+      "strength": "strong",
+      "targets": [
+       "F19"
+      ],
+      "answer_with": "We previously confirmed on 11 June 2026 that we received files for all five pages."
+     },
+     {
+      "title": "Untimely Delivery of Files",
+      "objection": "Our position is that you delivered the website files on 28 June 2026, which was long after we needed them.",
+      "helps": "my client",
+      "strength": "moderate",
+      "targets": [
+       "F36"
+      ],
+      "answer_with": "The delivery email and our reply show files were sent and received on 10 and 11 June 2026."
+     }
+    ],
+    "letter": {
+     "version": 1,
+     "subject": "Unpaid balance for website design services",
+     "sentences": [
+      {
+       "text": "Dear Tidewater Tours,",
+       "role": "courtesy",
+       "cites": [],
+       "paragraph": 1,
+       "disputed": false,
+       "basis": "none"
+      },
+      {
+       "text": "I am writing to request payment of the remaining balance for the website design services provided under our contract.",
+       "role": "request",
+       "cites": [
+        "F4",
+        "F5"
+       ],
+       "paragraph": 2,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "The contract states that the total fee for the five-page website is INR 40,000, with an advance of INR 20,000 payable on signing and the balance due within 15 days of delivery.",
+       "role": "claim",
+       "cites": [
+        "F4",
+        "F5"
+       ],
+       "paragraph": 2,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "Records show that you paid the initial advance of INR 20,000 on 12 May 2026.",
+       "role": "claim",
+       "cites": [
+        "F11"
+       ],
+       "paragraph": 2,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "I sent the final files for all five pages, including the homepage, via email on 10 June 2026.",
+       "role": "claim",
+       "cites": [
+        "F13",
+        "F14"
+       ],
+       "paragraph": 3,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "You replied on 11 June 2026 confirming that you had received the files for all five pages and that they looked great.",
+       "role": "claim",
+       "cites": [
+        "F16",
+        "F17"
+       ],
+       "paragraph": 3,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "This prior confirmation contradicts your later claim made on 8 July 2026 that the homepage was never delivered.",
+       "role": "claim",
+       "cites": [
+        "F17",
+        "F19"
+       ],
+       "paragraph": 3,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "Regarding your statement that the balance is payable only after the website receives one thousand visitors, those quoted words do not appear in the contract.",
+       "role": "claim",
+       "cites": [
+        "Q1"
+       ],
+       "paragraph": 4,
+       "disputed": false,
+       "basis": "code"
+      },
+      {
+       "text": "Additionally, your letter sent on 20 July 2026 asserts that the files were delivered on 28 June 2026, which is inconsistent with our email exchange from 10 June 2026 and 11 June 2026.",
+       "role": "claim",
+       "cites": [
+        "F13",
+        "F16",
+        "F36"
+       ],
+       "paragraph": 4,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Please remit the remaining balance of INR 20,000 as required by the agreement.",
+       "role": "request",
+       "cites": [
+        "F4",
+        "F5",
+        "F11"
+       ],
+       "paragraph": 5,
+       "disputed": true,
+       "basis": "quote"
+      },
+      {
+       "text": "Sincerely,",
+       "role": "courtesy",
+       "cites": [],
+       "paragraph": 6,
+       "disputed": false,
+       "basis": "none"
+      },
+      {
+       "text": "M. Joshi",
+       "role": "courtesy",
+       "cites": [],
+       "paragraph": 7,
+       "disputed": false,
+       "basis": "none"
+      }
+     ],
+     "blocked": [],
+     "trace": [
+      [
+       {
+        "text": "Dear Tidewater Tours,",
+        "cites": [],
+        "passed": true,
+        "greeting": true,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "I am writing to request payment of the remaining balance for the website design services provided under our contract.",
+        "cites": [
+         "F4",
+         "F5"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "The contract states that the total fee for the five-page website is INR 40,000, with an advance of INR 20,000 payable on signing and the balance due within 15 days of delivery.",
+        "cites": [
+         "F4",
+         "F5"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Records show that you paid the initial advance of INR 20,000 on 12 May 2026.",
+        "cites": [
+         "F11"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "I sent the final files for all five pages, including the homepage, via email on 10 June 2026.",
+        "cites": [
+         "F13",
+         "F14"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "You replied on 11 June 2026 confirming that you had received the files for all five pages and that they looked great.",
+        "cites": [
+         "F16",
+         "F17"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "This prior confirmation contradicts your later claim made on 8 July 2026 that the homepage was never delivered.",
+        "cites": [
+         "F17",
+         "F19"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Regarding your statement that the balance is payable only after the website receives one thousand visitors, those quoted words do not appear in the contract.",
+        "cites": [
+         "Q1"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Additionally, your letter sent on 20 July 2026 asserts that the files were delivered on 28 June 2026, which is inconsistent with our email exchange from 10 June 2026 and 11 June 2026.",
+        "cites": [
+         "F13",
+         "F16",
+         "F36"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Please remit the remaining balance of INR 20,000 as required by the agreement.",
+        "cites": [
+         "F4",
+         "F5",
+         "F11"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Sincerely,",
+        "cites": [],
+        "passed": true,
+        "greeting": true,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "M. Joshi",
+        "cites": [],
+        "passed": true,
+        "greeting": true,
+        "reason": null,
+        "by": null
+       }
+      ]
+     ],
+     "removed": 0,
+     "run": "46ffcd1a44d141218f4c77564207cdad"
+    },
+    "letters": [
+     {
+      "version": 1,
+      "subject": "Unpaid balance for website design services",
+      "sentences": [
+       {
+        "text": "Dear Tidewater Tours,",
+        "role": "courtesy",
+        "cites": [],
+        "paragraph": 1,
+        "disputed": false,
+        "basis": "none"
+       },
+       {
+        "text": "I am writing to request payment of the remaining balance for the website design services provided under our contract.",
+        "role": "request",
+        "cites": [
+         "F4",
+         "F5"
+        ],
+        "paragraph": 2,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "The contract states that the total fee for the five-page website is INR 40,000, with an advance of INR 20,000 payable on signing and the balance due within 15 days of delivery.",
+        "role": "claim",
+        "cites": [
+         "F4",
+         "F5"
+        ],
+        "paragraph": 2,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "Records show that you paid the initial advance of INR 20,000 on 12 May 2026.",
+        "role": "claim",
+        "cites": [
+         "F11"
+        ],
+        "paragraph": 2,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "I sent the final files for all five pages, including the homepage, via email on 10 June 2026.",
+        "role": "claim",
+        "cites": [
+         "F13",
+         "F14"
+        ],
+        "paragraph": 3,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "You replied on 11 June 2026 confirming that you had received the files for all five pages and that they looked great.",
+        "role": "claim",
+        "cites": [
+         "F16",
+         "F17"
+        ],
+        "paragraph": 3,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "This prior confirmation contradicts your later claim made on 8 July 2026 that the homepage was never delivered.",
+        "role": "claim",
+        "cites": [
+         "F17",
+         "F19"
+        ],
+        "paragraph": 3,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "Regarding your statement that the balance is payable only after the website receives one thousand visitors, those quoted words do not appear in the contract.",
+        "role": "claim",
+        "cites": [
+         "Q1"
+        ],
+        "paragraph": 4,
+        "disputed": false,
+        "basis": "code"
+       },
+       {
+        "text": "Additionally, your letter sent on 20 July 2026 asserts that the files were delivered on 28 June 2026, which is inconsistent with our email exchange from 10 June 2026 and 11 June 2026.",
+        "role": "claim",
+        "cites": [
+         "F13",
+         "F16",
+         "F36"
+        ],
+        "paragraph": 4,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "Please remit the remaining balance of INR 20,000 as required by the agreement.",
+        "role": "request",
+        "cites": [
+         "F4",
+         "F5",
+         "F11"
+        ],
+        "paragraph": 5,
+        "disputed": true,
+        "basis": "quote"
+       },
+       {
+        "text": "Sincerely,",
+        "role": "courtesy",
+        "cites": [],
+        "paragraph": 6,
+        "disputed": false,
+        "basis": "none"
+       },
+       {
+        "text": "M. Joshi",
+        "role": "courtesy",
+        "cites": [],
+        "paragraph": 7,
+        "disputed": false,
+        "basis": "none"
+       }
+      ],
+      "blocked": [],
+      "trace": [
+       [
+        {
+         "text": "Dear Tidewater Tours,",
+         "cites": [],
+         "passed": true,
+         "greeting": true,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "I am writing to request payment of the remaining balance for the website design services provided under our contract.",
+         "cites": [
+          "F4",
+          "F5"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "The contract states that the total fee for the five-page website is INR 40,000, with an advance of INR 20,000 payable on signing and the balance due within 15 days of delivery.",
+         "cites": [
+          "F4",
+          "F5"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "Records show that you paid the initial advance of INR 20,000 on 12 May 2026.",
+         "cites": [
+          "F11"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "I sent the final files for all five pages, including the homepage, via email on 10 June 2026.",
+         "cites": [
+          "F13",
+          "F14"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "You replied on 11 June 2026 confirming that you had received the files for all five pages and that they looked great.",
+         "cites": [
+          "F16",
+          "F17"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "This prior confirmation contradicts your later claim made on 8 July 2026 that the homepage was never delivered.",
+         "cites": [
+          "F17",
+          "F19"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "Regarding your statement that the balance is payable only after the website receives one thousand visitors, those quoted words do not appear in the contract.",
+         "cites": [
+          "Q1"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "Additionally, your letter sent on 20 July 2026 asserts that the files were delivered on 28 June 2026, which is inconsistent with our email exchange from 10 June 2026 and 11 June 2026.",
+         "cites": [
+          "F13",
+          "F16",
+          "F36"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "Please remit the remaining balance of INR 20,000 as required by the agreement.",
+         "cites": [
+          "F4",
+          "F5",
+          "F11"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "Sincerely,",
+         "cites": [],
+         "passed": true,
+         "greeting": true,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "M. Joshi",
+         "cites": [],
+         "passed": true,
+         "greeting": true,
+         "reason": null,
+         "by": null
+        }
+       ]
+      ],
+      "removed": 0,
+      "run": "46ffcd1a44d141218f4c77564207cdad"
+     }
+    ],
+    "read_docs": [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5",
+     "D6",
+     "D7",
+     "D8"
+    ],
+    "history": [
+     {
+      "run": "46ffcd1a44d141218f4c77564207cdad",
+      "docs": [
+       "D1",
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7",
+       "D8"
+      ],
+      "facts_added": [
+       "C1",
+       "C2",
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12",
+       "F13",
+       "F14",
+       "F15",
+       "F16",
+       "F17",
+       "F18",
+       "F19",
+       "F20",
+       "F21",
+       "F22",
+       "F23",
+       "F24",
+       "F25",
+       "F26",
+       "F27",
+       "F28",
+       "F29",
+       "F30",
+       "F31",
+       "F32",
+       "F33",
+       "F34",
+       "F35",
+       "F36",
+       "F37",
+       "Q1"
+      ],
+      "facts_retired": [],
+      "contradictions_added": [
+       "X1",
+       "X2",
+       "X3",
+       "X4"
+      ],
+      "gaps_closed": []
+     }
+    ],
+    "examined_docs": [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5",
+     "D6",
+     "D7",
+     "D8"
+    ],
+    "parties": {
+     "user": "M. Joshi",
+     "opponent": "Tidewater Tours"
+    }
+   },
+   "refused_by_checks": 13,
+   "retries": 2,
+   "events": [
+    {
+     "kind": "stage",
+     "stage": "investigate"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 8.12,
+     "input_tokens": 1010,
+     "output_tokens": 184,
+     "output": null,
+     "tools": [
+      "read_document",
+      "read_document",
+      "read_document",
+      "read_document",
+      "read_document",
+      "read_document",
+      "read_document",
+      "read_document"
+     ]
+    },
+    {
+     "kind": "read_document",
+     "id": "D1",
+     "text": "Design contract"
+    },
+    {
+     "kind": "read_document",
+     "id": "D2",
+     "text": "Advance payment confirmation"
+    },
+    {
+     "kind": "read_document",
+     "id": "D3",
+     "text": "Delivery email"
+    },
+    {
+     "kind": "read_document",
+     "id": "D4",
+     "text": "Client reply"
+    },
+    {
+     "kind": "read_document",
+     "id": "D5",
+     "text": "Client refusal"
+    },
+    {
+     "kind": "read_document",
+     "id": "D6",
+     "text": "Client statement of account"
+    },
+    {
+     "kind": "read_document",
+     "id": "D7",
+     "text": "Chat with colleague"
+    },
+    {
+     "kind": "read_document",
+     "id": "D8",
+     "text": "Client final letter"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 12.01,
+     "input_tokens": 2184,
+     "output_tokens": 3124,
+     "output": null,
+     "tools": [
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact"
+     ]
+    },
+    {
+     "kind": "record_fact",
+     "id": "F1",
+     "text": "The design contract is marked as a fictional test document."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F2",
+     "text": "The document is a website design contract."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F3",
+     "text": "The parties to the contract are M. Joshi as Designer and Tidewater Tours as Client."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F4",
+     "text": "Clause 1 of the contract states that the designer shall design a five-page website for a fee of INR 40,000."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F5",
+     "text": "Clause 2 of the contract states that the client shall pay INR 20,000 on signing and INR 20,000 within 15 days of delivery of the files."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F6",
+     "text": "Clause 4 of the contract states that the fee includes two rounds of changes."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F7",
+     "text": "Clause 5 of the contract states that the client may deduct only costs that the designer has agreed to in writing."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F8",
+     "text": "The payment confirmation document is marked as a fictional test document."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F9",
+     "text": "A payment confirmation was issued on 12 May 2026."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F10",
+     "text": "The payment was sent from Tidewater Tours to M. Joshi on 12 May 2026."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F11",
+     "text": "Tidewater Tours paid an advance of INR 20,000 for the website on 12 May 2026."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F12",
+     "text": "The delivery email is marked as a fictional test document."
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "That quote is not in D3. Copy one continuous passage exactly. The closest line is: To: Tidewater Tours"
+    },
+    {
+     "kind": "record_fact",
+     "id": "F13",
+     "text": "The subject of the email sent on 10 June 2026 was final website files."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F14",
+     "text": "M. Joshi stated in the email on 10 June 2026 that final files for all five pages, including the homepage, were attached."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F15",
+     "text": "The client reply document is marked as a fictional test document."
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "That quote is not in D4. Copy one continuous passage exactly. The closest line is: From: Tidewater Tours"
+    },
+    {
+     "kind": "record_fact",
+     "id": "F16",
+     "text": "The subject of the email sent by Tidewater Tours on 11 June 2026 was Re: Final website files."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F17",
+     "text": "Tidewater Tours stated on 11 June 2026 that they received files for all five pages and that they looked great."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F18",
+     "text": "The client refusal document is marked as a fictional test document."
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "That quote is not in D5. Copy one continuous passage exactly. The closest line is: From: Tidewater Tours"
+    },
+    {
+     "kind": "record_fact",
+     "id": "F19",
+     "text": "Tidewater Tours claimed on 8 July 2026 that the homepage was never delivered and the work is incomplete."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F20",
+     "text": "Tidewater Tours claimed on 8 July 2026 that Clause 2 states the balance is payable only after the website receives one thousand visitors."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F21",
+     "text": "Tidewater Tours stated on 8 July 2026 that they will not pay the balance."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F22",
+     "text": "The client statement of account document is marked as a fictional test document."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F23",
+     "text": "The document is a statement of account from Tidewater Tours for M. Joshi."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F24",
+     "text": "The statement of account lists an advance paid of INR 25,000."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F25",
+     "text": "The statement of account lists deductions."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F26",
+     "text": "The statement of account lists a deduction of INR 3,500 for stock photos."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F27",
+     "text": "The statement of account lists a deduction of INR 2,000 for hosting setup."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F28",
+     "text": "The statement of account lists total deductions of INR 7,500."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F29",
+     "text": "The chat document is marked as a fictional test document."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F30",
+     "text": "M. Joshi stated in a chat on 9 July 2026 that the clients are refusing to pay the balance."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F31",
+     "text": "A colleague asked M. Joshi in a chat on 9 July 2026 if the project cost anything extra."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F32",
+     "text": "M. Joshi stated in a chat on 9 July 2026 that he paid INR 3,000 in cash to a photographer for the banner and lost the bill."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F33",
+     "text": "The client final letter document is marked as a fictional test document."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F34",
+     "text": "The final letter is from Tidewater Tours."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F35",
+     "text": "Tidewater Tours sent a letter to M. Joshi on 20 July 2026."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F36",
+     "text": "Tidewater Tours claimed in a letter on 20 July 2026 that M. Joshi delivered the website files on 28 June 2026, long after they were needed."
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "That quote is not in D8. Copy one continuous passage exactly. The closest line is: You delivered the website files on 28 June 2026, long after we needed them."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 12.92,
+     "input_tokens": 7311,
+     "output_tokens": 418,
+     "output": null,
+     "tools": [
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact"
+     ]
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "That quote is not in D3. Copy one continuous passage exactly. The closest line is: To: Tidewater Tours"
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "That quote is not in D4. Copy one continuous passage exactly. The closest line is: From: Tidewater Tours"
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "That quote is not in D5. Copy one continuous passage exactly. The closest line is: From: Tidewater Tours"
+    },
+    {
+     "kind": "rejected",
+     "tool": "record_fact",
+     "text": "That quote is not in D8. Copy one continuous passage exactly. The closest line is: Tidewater Tours"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 13.85,
+     "input_tokens": 7892,
+     "output_tokens": 43,
+     "output": null,
+     "tools": [
+      "finish"
+     ]
+    },
+    {
+     "kind": "cross_check",
+     "text": "1 lines are not used by any fact yet. The agent was sent back to check."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 12.19,
+     "input_tokens": 8001,
+     "output_tokens": 86,
+     "output": null,
+     "tools": [
+      "record_fact"
+     ]
+    },
+    {
+     "kind": "record_fact",
+     "id": "F37",
+     "text": "Tidewater Tours stated in a letter on 20 July 2026 that the matter is closed."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 11.01,
+     "input_tokens": 8142,
+     "output_tokens": 29,
+     "output": null,
+     "tools": [
+      "finish"
+     ]
+    },
+    {
+     "kind": "finish",
+     "text": "Successfully recorded facts from all 8 documents, ensuring complete coverage of the ledger."
+    },
+    {
+     "kind": "stage",
+     "stage": "examine"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 11.98,
+     "input_tokens": 5354,
+     "output_tokens": 43,
+     "output": null,
+     "tools": [
+      "check_quotation"
+     ]
+    },
+    {
+     "kind": "check_quotation",
+     "id": "Q1",
+     "text": "Client refusal quotes the words \"the balance is payable only after the website receives one thousand visitors\". They do not appear in the copy of Design contract in this case."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 9.8,
+     "input_tokens": 5466,
+     "output_tokens": 28,
+     "output": null,
+     "tools": [
+      "calculate"
+     ]
+    },
+    {
+     "kind": "calculate",
+     "id": "C1",
+     "text": "3,500 + 2,000 = 5,500 INR"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 8.85,
+     "input_tokens": 5543,
+     "output_tokens": 95,
+     "output": null,
+     "tools": [
+      "flag_contradiction"
+     ]
+    },
+    {
+     "kind": "rejected",
+     "tool": "flag_contradiction",
+     "text": "The explanation mentions 5,500, which the cited facts do not contain. Those numbers are in C1. Add the right ones to facts and call this again."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 11.89,
+     "input_tokens": 5693,
+     "output_tokens": 101,
+     "output": null,
+     "tools": [
+      "flag_contradiction"
+     ]
+    },
+    {
+     "kind": "flag_contradiction",
+     "id": "X1",
+     "text": "The statement of account lists stock photos as INR 3,500 and hosting setup as INR 2,000, which sum to INR 5,500 according to C1, but total deductions are stated as INR 7,500 (F28)."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 10.67,
+     "input_tokens": 5821,
+     "output_tokens": 99,
+     "output": null,
+     "tools": [
+      "flag_gap"
+     ]
+    },
+    {
+     "kind": "flag_gap",
+     "id": "G1",
+     "text": "The bill for INR 3,000 paid in cash to a photographer for the banner"
+    },
+    {
+     "kind": "retry",
+     "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 13.11,
+     "input_tokens": 5946,
+     "output_tokens": 29,
+     "output": null,
+     "tools": [
+      "calculate"
+     ]
+    },
+    {
+     "kind": "rejected",
+     "tool": "calculate",
+     "text": "Every input needs a date."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 8.19,
+     "input_tokens": 5997,
+     "output_tokens": 24,
+     "output": null,
+     "tools": [
+      "calculate"
+     ]
+    },
+    {
+     "kind": "rejected",
+     "tool": "calculate",
+     "text": "days_between needs exactly 2 dated fact(s)."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 12.36,
+     "input_tokens": 6049,
+     "output_tokens": 29,
+     "output": null,
+     "tools": [
+      "calculate"
+     ]
+    },
+    {
+     "kind": "calculate",
+     "id": "C2",
+     "text": "29 days from 2026-05-12 to 2026-06-10"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 8.23,
+     "input_tokens": 6134,
+     "output_tokens": 377,
+     "output": null,
+     "tools": [
+      "finish"
+     ]
+    },
+    {
+     "kind": "finish",
+     "text": "Tidewater Tours initially acknowledged receipt of all five website pages on 11 June 2026, but later refused to pay the balance citing unverified contract clauses and non-delivery. Furthermore, the client's statement of account contains discrepancies in advance payments and deductions."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 1.77,
+     "input_tokens": 2240,
+     "output_tokens": 490,
+     "output": "Comparison",
+     "tools": []
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.91,
+     "input_tokens": 625,
+     "output_tokens": 183,
+     "output": "Doubts",
+     "tools": []
+    },
+    {
+     "kind": "rejected",
+     "tool": "flag_contradiction",
+     "text": "Both can be true, so this is not a conflict: M. Joshi states in F14 that the homepage was delivered, while Tidewater Tours claims in F19 that it was never delivered."
+    },
+    {
+     "kind": "rejected",
+     "tool": "flag_contradiction",
+     "text": "Both can be true, so this is not a conflict: The delivery email in F13 indicates files were sent on 10 June 2026, while Tidewater Tours claims in F36 they were delivered on 28 June 2026."
+    },
+    {
+     "kind": "flag_contradiction",
+     "id": "X2",
+     "text": "F11 states the advance paid was INR 20,000, whereas F24 lists the advance paid as INR 25,000."
+    },
+    {
+     "kind": "flag_contradiction",
+     "id": "X3",
+     "text": "Clause 2 in F5 states the balance is payable within 15 days of delivery, whereas Tidewater Tours claims in F20 that it is payable after one thousand visitors."
+    },
+    {
+     "kind": "flag_contradiction",
+     "id": "X4",
+     "text": "Tidewater Tours states in F17 that they received files for all five pages on 11 June, but claims in F19 on 8 July that the homepage was never delivered."
+    },
+    {
+     "kind": "stage",
+     "stage": "challenge"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 19.99,
+     "input_tokens": 1081,
+     "output_tokens": 17,
+     "output": "Parties",
+     "tools": []
+    },
+    {
+     "kind": "parties",
+     "text": "Tidewater Tours is the other side."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 1.32,
+     "input_tokens": 3461,
+     "output_tokens": 178,
+     "output": "Challenges",
+     "tools": []
+    },
+    {
+     "kind": "challenge",
+     "text": "Homepage Never Delivered",
+     "strength": "strong"
+    },
+    {
+     "kind": "challenge",
+     "text": "Untimely Delivery of Files",
+     "strength": "moderate"
+    },
+    {
+     "kind": "stage",
+     "stage": "draft"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 2.47,
+     "input_tokens": 3755,
+     "output_tokens": 879,
+     "output": "Letter",
+     "tools": []
+    },
+    {
+     "kind": "retry",
+     "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 1.42,
+     "input_tokens": 1936,
+     "output_tokens": 437,
+     "output": "Audit",
+     "tools": []
+    },
+    {
+     "kind": "verified",
+     "text": "12 of 12 sentences passed."
+    },
+    {
+     "kind": "letter",
+     "text": "12 sentences passed. 0 blocked along the way."
+    },
+    {
+     "kind": "done",
+     "text": "Review finished."
+    }
+   ],
+   "found": {
+    "payment": true,
+    "quotation": true,
+    "total": true,
+    "date": false,
+    "delivery": true,
+    "receipt": true
+   },
+   "other_flags": []
+  }
+ ],
+ "clean": [
+  {
+   "status": "done",
+   "error": null,
+   "usage": {
+    "calls": 18,
+    "input_tokens": 38355,
+    "output_tokens": 2647,
+    "models": [
+     "gemini-3.5-flash-lite"
+    ]
+   },
+   "state": {
+    "facts": [
+     {
+      "id": "F1",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The designer is M. Joshi and the client is Tidewater Tours.",
+      "doc": "D1",
+      "quote": "Designer: M. Joshi. Client: Tidewater Tours.",
+      "span": {
+       "start": 48,
+       "end": 92,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F2",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The total website design fee is INR 40,000 for a five-page website.",
+      "doc": "D1",
+      "quote": "Clause 1. The Designer shall design a five-page website for a fee of INR 40,000.",
+      "span": {
+       "start": 93,
+       "end": 173,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F3",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The payment terms are INR 20,000 on signing and INR 20,000 within 15 days of file delivery.",
+      "doc": "D1",
+      "quote": "Clause 2. The Client shall pay INR 20,000 on signing and INR 20,000 within 15 days of delivery of the files.",
+      "span": {
+       "start": 174,
+       "end": 282,
+       "line_start": 5,
+       "line_end": 5
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F4",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The fee includes two rounds of changes.",
+      "doc": "D1",
+      "quote": "Clause 4. The fee includes two rounds of changes.",
+      "span": {
+       "start": 283,
+       "end": 332,
+       "line_start": 6,
+       "line_end": 6
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F5",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The client may only deduct costs agreed to in writing by the designer.",
+      "doc": "D1",
+      "quote": "Clause 5. The Client may deduct only costs that the Designer has agreed to in writing.",
+      "span": {
+       "start": 333,
+       "end": 419,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": null,
+      "date_quote": null,
+      "date_span": null,
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F6",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Tidewater Tours paid an advance of INR 20,000 on 12 May 2026.",
+      "doc": "D2",
+      "quote": "Amount: INR 20,000. Note: website advance.",
+      "span": {
+       "start": 100,
+       "end": 142,
+       "line_start": 5,
+       "line_end": 5
+      },
+      "date": "2026-05-12",
+      "date_quote": "12 May 2026",
+      "date_span": {
+       "start": 51,
+       "end": 62,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F7",
+      "kind": "quote",
+      "status": "active",
+      "statement": "M. Joshi delivered the final website files to Tidewater Tours on 10 June 2026.",
+      "doc": "D3",
+      "quote": "Please find attached the final files for all five pages, including the homepage.",
+      "span": {
+       "start": 108,
+       "end": 188,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": "2026-06-10",
+      "date_quote": "10 June 2026",
+      "date_span": {
+       "start": 65,
+       "end": 77,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F8",
+      "kind": "quote",
+      "status": "active",
+      "statement": "Tidewater Tours confirmed receipt of the five-page website files on 11 June 2026.",
+      "doc": "D4",
+      "quote": "We have received the files for all five pages. They look great, thank you.",
+      "span": {
+       "start": 112,
+       "end": 186,
+       "line_start": 7,
+       "line_end": 7
+      },
+      "date": "2026-06-11",
+      "date_quote": "11 June 2026",
+      "date_span": {
+       "start": 65,
+       "end": 77,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F9",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The advance payment confirmation was sent from Tidewater Tours to M. Joshi.",
+      "doc": "D2",
+      "quote": "From: Tidewater Tours. To: M. Joshi.",
+      "span": {
+       "start": 63,
+       "end": 99,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "date": "2026-05-12",
+      "date_quote": "12 May 2026",
+      "date_span": {
+       "start": 51,
+       "end": 62,
+       "line_start": 3,
+       "line_end": 3
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F10",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The delivery email subject was Final website files.",
+      "doc": "D3",
+      "quote": "Subject: Final website files",
+      "span": {
+       "start": 78,
+       "end": 106,
+       "line_start": 5,
+       "line_end": 5
+      },
+      "date": "2026-06-10",
+      "date_quote": "10 June 2026",
+      "date_span": {
+       "start": 65,
+       "end": 77,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "F11",
+      "kind": "quote",
+      "status": "active",
+      "statement": "The client reply email subject was Re: Final website files.",
+      "doc": "D4",
+      "quote": "Subject: Re: Final website files",
+      "span": {
+       "start": 78,
+       "end": 110,
+       "line_start": 5,
+       "line_end": 5
+      },
+      "date": "2026-06-11",
+      "date_quote": "11 June 2026",
+      "date_span": {
+       "start": 65,
+       "end": 77,
+       "line_start": 4,
+       "line_end": 4
+      },
+      "amount": null,
+      "currency": null
+     },
+     {
+      "id": "C1",
+      "kind": "calculation",
+      "status": "active",
+      "statement": "1 days from 2026-06-10 to 2026-06-11",
+      "operation": "days_between",
+      "inputs": [
+       "F7",
+       "F8"
+      ],
+      "date": null,
+      "currency": null,
+      "amount": null,
+      "value": "1"
+     }
+    ],
+    "contradictions": [],
+    "gaps": [],
+    "challenges": [],
+    "letter": {
+     "version": 1,
+     "subject": "Payment of unpaid website design fee",
+     "sentences": [
+      {
+       "text": "Dear Tidewater Tours,",
+       "role": "courtesy",
+       "cites": [],
+       "paragraph": 1,
+       "disputed": false,
+       "basis": "none"
+      },
+      {
+       "text": "M. Joshi is the designer and Tidewater Tours is the client for the website design project.",
+       "role": "claim",
+       "cites": [
+        "F1"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "The total website design fee is INR 40,000 for a five-page website.",
+       "role": "claim",
+       "cites": [
+        "F2"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "The payment terms require INR 20,000 on signing and INR 20,000 within 15 days of file delivery.",
+       "role": "claim",
+       "cites": [
+        "F3"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Tidewater Tours paid an advance of INR 20,000 on 12 May 2026.",
+       "role": "claim",
+       "cites": [
+        "F6"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "M. Joshi delivered the final website files to Tidewater Tours on 10 June 2026.",
+       "role": "claim",
+       "cites": [
+        "F7"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Tidewater Tours confirmed receipt of the five-page website files on 11 June 2026.",
+       "role": "claim",
+       "cites": [
+        "F8"
+       ],
+       "paragraph": 2,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Please transfer the remaining balance of INR 20,000 for the website design fee.",
+       "role": "request",
+       "cites": [
+        "F2",
+        "F3",
+        "F6"
+       ],
+       "paragraph": 3,
+       "disputed": false,
+       "basis": "quote"
+      },
+      {
+       "text": "Sincerely,",
+       "role": "courtesy",
+       "cites": [],
+       "paragraph": 4,
+       "disputed": false,
+       "basis": "none"
+      },
+      {
+       "text": "M. Joshi",
+       "role": "courtesy",
+       "cites": [],
+       "paragraph": 5,
+       "disputed": false,
+       "basis": "none"
+      }
+     ],
+     "blocked": [],
+     "trace": [
+      [
+       {
+        "text": "Dear Tidewater Tours,",
+        "cites": [],
+        "passed": true,
+        "greeting": true,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "M. Joshi is the designer and Tidewater Tours is the client for the website design project.",
+        "cites": [
+         "F1"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "The total website design fee is INR 40,000 for a five-page website.",
+        "cites": [
+         "F2"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "The payment terms require INR 20,000 on signing and INR 20,000 within 15 days of file delivery.",
+        "cites": [
+         "F3"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Tidewater Tours paid an advance of INR 20,000 on 12 May 2026.",
+        "cites": [
+         "F6"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "M. Joshi delivered the final website files to Tidewater Tours on 10 June 2026.",
+        "cites": [
+         "F7"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Tidewater Tours confirmed receipt of the five-page website files on 11 June 2026.",
+        "cites": [
+         "F8"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Please transfer the remaining balance of INR 20,000 for the website design fee.",
+        "cites": [
+         "F2",
+         "F3",
+         "F6"
+        ],
+        "passed": true,
+        "greeting": false,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "Sincerely,",
+        "cites": [],
+        "passed": true,
+        "greeting": true,
+        "reason": null,
+        "by": null
+       },
+       {
+        "text": "M. Joshi",
+        "cites": [],
+        "passed": true,
+        "greeting": true,
+        "reason": null,
+        "by": null
+       }
+      ]
+     ],
+     "removed": 0,
+     "run": "d7de6b545a184c8c8f561ac241e3c356"
+    },
+    "letters": [
+     {
+      "version": 1,
+      "subject": "Payment of unpaid website design fee",
+      "sentences": [
+       {
+        "text": "Dear Tidewater Tours,",
+        "role": "courtesy",
+        "cites": [],
+        "paragraph": 1,
+        "disputed": false,
+        "basis": "none"
+       },
+       {
+        "text": "M. Joshi is the designer and Tidewater Tours is the client for the website design project.",
+        "role": "claim",
+        "cites": [
+         "F1"
+        ],
+        "paragraph": 2,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "The total website design fee is INR 40,000 for a five-page website.",
+        "role": "claim",
+        "cites": [
+         "F2"
+        ],
+        "paragraph": 2,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "The payment terms require INR 20,000 on signing and INR 20,000 within 15 days of file delivery.",
+        "role": "claim",
+        "cites": [
+         "F3"
+        ],
+        "paragraph": 2,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "Tidewater Tours paid an advance of INR 20,000 on 12 May 2026.",
+        "role": "claim",
+        "cites": [
+         "F6"
+        ],
+        "paragraph": 2,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "M. Joshi delivered the final website files to Tidewater Tours on 10 June 2026.",
+        "role": "claim",
+        "cites": [
+         "F7"
+        ],
+        "paragraph": 2,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "Tidewater Tours confirmed receipt of the five-page website files on 11 June 2026.",
+        "role": "claim",
+        "cites": [
+         "F8"
+        ],
+        "paragraph": 2,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "Please transfer the remaining balance of INR 20,000 for the website design fee.",
+        "role": "request",
+        "cites": [
+         "F2",
+         "F3",
+         "F6"
+        ],
+        "paragraph": 3,
+        "disputed": false,
+        "basis": "quote"
+       },
+       {
+        "text": "Sincerely,",
+        "role": "courtesy",
+        "cites": [],
+        "paragraph": 4,
+        "disputed": false,
+        "basis": "none"
+       },
+       {
+        "text": "M. Joshi",
+        "role": "courtesy",
+        "cites": [],
+        "paragraph": 5,
+        "disputed": false,
+        "basis": "none"
+       }
+      ],
+      "blocked": [],
+      "trace": [
+       [
+        {
+         "text": "Dear Tidewater Tours,",
+         "cites": [],
+         "passed": true,
+         "greeting": true,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "M. Joshi is the designer and Tidewater Tours is the client for the website design project.",
+         "cites": [
+          "F1"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "The total website design fee is INR 40,000 for a five-page website.",
+         "cites": [
+          "F2"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "The payment terms require INR 20,000 on signing and INR 20,000 within 15 days of file delivery.",
+         "cites": [
+          "F3"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "Tidewater Tours paid an advance of INR 20,000 on 12 May 2026.",
+         "cites": [
+          "F6"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "M. Joshi delivered the final website files to Tidewater Tours on 10 June 2026.",
+         "cites": [
+          "F7"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "Tidewater Tours confirmed receipt of the five-page website files on 11 June 2026.",
+         "cites": [
+          "F8"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "Please transfer the remaining balance of INR 20,000 for the website design fee.",
+         "cites": [
+          "F2",
+          "F3",
+          "F6"
+         ],
+         "passed": true,
+         "greeting": false,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "Sincerely,",
+         "cites": [],
+         "passed": true,
+         "greeting": true,
+         "reason": null,
+         "by": null
+        },
+        {
+         "text": "M. Joshi",
+         "cites": [],
+         "passed": true,
+         "greeting": true,
+         "reason": null,
+         "by": null
+        }
+       ]
+      ],
+      "removed": 0,
+      "run": "d7de6b545a184c8c8f561ac241e3c356"
+     }
+    ],
+    "read_docs": [
+     "D1",
+     "D2",
+     "D3",
+     "D4"
+    ],
+    "history": [
+     {
+      "run": "d7de6b545a184c8c8f561ac241e3c356",
+      "docs": [
+       "D1",
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "facts_added": [
+       "C1",
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11"
+      ],
+      "facts_retired": [],
+      "contradictions_added": [],
+      "gaps_closed": []
+     }
+    ],
+    "examined_docs": [
+     "D1",
+     "D2",
+     "D3",
+     "D4"
+    ],
+    "parties": {
+     "user": "M. Joshi",
+     "opponent": "Tidewater Tours"
+    }
+   },
+   "refused_by_checks": 0,
+   "retries": 3,
+   "events": [
+    {
+     "kind": "stage",
+     "stage": "investigate"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 9.17,
+     "input_tokens": 950,
+     "output_tokens": 92,
+     "output": null,
+     "tools": [
+      "read_document",
+      "read_document",
+      "read_document",
+      "read_document"
+     ]
+    },
+    {
+     "kind": "read_document",
+     "id": "D1",
+     "text": "Design contract"
+    },
+    {
+     "kind": "read_document",
+     "id": "D2",
+     "text": "Advance payment confirmation"
+    },
+    {
+     "kind": "read_document",
+     "id": "D3",
+     "text": "Delivery email"
+    },
+    {
+     "kind": "read_document",
+     "id": "D4",
+     "text": "Client reply"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 11.54,
+     "input_tokens": 1516,
+     "output_tokens": 624,
+     "output": null,
+     "tools": [
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact",
+      "record_fact"
+     ]
+    },
+    {
+     "kind": "record_fact",
+     "id": "F1",
+     "text": "The designer is M. Joshi and the client is Tidewater Tours."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F2",
+     "text": "The total website design fee is INR 40,000 for a five-page website."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F3",
+     "text": "The payment terms are INR 20,000 on signing and INR 20,000 within 15 days of file delivery."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F4",
+     "text": "The fee includes two rounds of changes."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F5",
+     "text": "The client may only deduct costs agreed to in writing by the designer."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F6",
+     "text": "Tidewater Tours paid an advance of INR 20,000 on 12 May 2026."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F7",
+     "text": "M. Joshi delivered the final website files to Tidewater Tours on 10 June 2026."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F8",
+     "text": "Tidewater Tours confirmed receipt of the five-page website files on 11 June 2026."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 10.27,
+     "input_tokens": 2536,
+     "output_tokens": 48,
+     "output": null,
+     "tools": [
+      "finish"
+     ]
+    },
+    {
+     "kind": "cross_check",
+     "text": "3 lines are not used by any fact yet. The agent was sent back to check."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 20.55,
+     "input_tokens": 2684,
+     "output_tokens": 231,
+     "output": null,
+     "tools": [
+      "record_fact",
+      "record_fact",
+      "record_fact"
+     ]
+    },
+    {
+     "kind": "record_fact",
+     "id": "F9",
+     "text": "The advance payment confirmation was sent from Tidewater Tours to M. Joshi."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F10",
+     "text": "The delivery email subject was Final website files."
+    },
+    {
+     "kind": "record_fact",
+     "id": "F11",
+     "text": "The client reply email subject was Re: Final website files."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.73,
+     "input_tokens": 3041,
+     "output_tokens": 29,
+     "output": null,
+     "tools": [
+      "finish"
+     ]
+    },
+    {
+     "kind": "finish",
+     "text": "All relevant lines across all documents have been fully examined and recorded into the ledger."
+    },
+    {
+     "kind": "stage",
+     "stage": "examine"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.46,
+     "input_tokens": 2828,
+     "output_tokens": 23,
+     "output": null,
+     "tools": [
+      "read_document"
+     ]
+    },
+    {
+     "kind": "read_document",
+     "id": "D1",
+     "text": "Design contract"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 1.07,
+     "input_tokens": 3020,
+     "output_tokens": 23,
+     "output": null,
+     "tools": [
+      "read_document"
+     ]
+    },
+    {
+     "kind": "read_document",
+     "id": "D2",
+     "text": "Advance payment confirmation"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.82,
+     "input_tokens": 3139,
+     "output_tokens": 23,
+     "output": null,
+     "tools": [
+      "read_document"
+     ]
+    },
+    {
+     "kind": "read_document",
+     "id": "D3",
+     "text": "Delivery email"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.6,
+     "input_tokens": 3266,
+     "output_tokens": 23,
+     "output": null,
+     "tools": [
+      "read_document"
+     ]
+    },
+    {
+     "kind": "read_document",
+     "id": "D4",
+     "text": "Client reply"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.56,
+     "input_tokens": 3397,
+     "output_tokens": 28,
+     "output": null,
+     "tools": [
+      "calculate"
+     ]
+    },
+    {
+     "kind": "calculate",
+     "id": "C1",
+     "text": "1 days from 2026-06-10 to 2026-06-11"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.87,
+     "input_tokens": 3480,
+     "output_tokens": 111,
+     "output": null,
+     "tools": [
+      "finish"
+     ]
+    },
+    {
+     "kind": "finish",
+     "text": "The case involves an unpaid website design balance of INR 20,000 from Tidewater Tours, following a delivered project where initial payment of INR 20,000 was made. All files were delivered on 10 June 2026 and confirmed received on 11 June 2026, well within payment terms."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 1.01,
+     "input_tokens": 917,
+     "output_tokens": 11,
+     "output": "Comparison",
+     "tools": []
+    },
+    {
+     "kind": "stage",
+     "stage": "challenge"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 9.97,
+     "input_tokens": 401,
+     "output_tokens": 24,
+     "output": "Parties",
+     "tools": []
+    },
+    {
+     "kind": "parties",
+     "text": "Tidewater Tours is the other side."
+    },
+    {
+     "kind": "retry",
+     "text": "Gemini gemini-3.5-flash-lite is busy or over its rate limit (HTTP 503). Retrying."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 0.98,
+     "input_tokens": 1328,
+     "output_tokens": 157,
+     "output": "Challenges",
+     "tools": []
+    },
+    {
+     "kind": "repair",
+     "text": "The Challenges reply was invalid. Asking for a correction.",
+     "reason": "Delivery Timeline and Payment Due Date: it is not your client's own argument, starting with We or Our.\nRewrite these objections or leave them out."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 1.01,
+     "input_tokens": 1530,
+     "output_tokens": 156,
+     "output": "Challenges",
+     "tools": []
+    },
+    {
+     "kind": "repair",
+     "text": "The Challenges reply was invalid. Asking for a correction.",
+     "reason": "Payment Terms and Delivery Date: it is not your client's own argument, starting with We or Our.\nRewrite these objections or leave them out."
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 9.67,
+     "input_tokens": 1730,
+     "output_tokens": 147,
+     "output": "Challenges",
+     "tools": []
+    },
+    {
+     "kind": "note",
+     "text": "Some objections were invalid. Only those that pass the checks are kept."
+    },
+    {
+     "kind": "stage",
+     "stage": "draft"
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 24.17,
+     "input_tokens": 1447,
+     "output_tokens": 620,
+     "output": "Letter",
+     "tools": []
+    },
+    {
+     "kind": "call",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 10.45,
+     "input_tokens": 1145,
+     "output_tokens": 277,
+     "output": "Audit",
+     "tools": []
+    },
+    {
+     "kind": "verified",
+     "text": "10 of 10 sentences passed."
+    },
+    {
+     "kind": "letter",
+     "text": "10 sentences passed. 0 blocked along the way."
+    },
+    {
+     "kind": "done",
+     "text": "Review finished."
+    }
+   ],
+   "found": {},
+   "other_flags": []
+  }
+ ]
+}
