@@ -168,7 +168,7 @@ python -m bench.run --live --case holdout
 
 In some of these runs the main model was busy or reached its daily limit, and the app switched to Gemini 3.1 Flash-Lite by itself. The reports name the models used.
 
-**A second case, kept for the end.** `bench/holdout` has different documents and six planted problems. No live run has used it yet.
+**A second case, kept for the end.** `bench/holdout` has different documents and six planted problems. It was run once, on 30 December 2026, after we stopped adding features, and nothing was changed because of its result. It found **5 of 6 problems, with no false alarms on the clean version**. It missed two different delivery dates, 10 and 28 June. This is one run on one small case that we wrote ourselves, so it isn't a general accuracy score.
 
 Every full report is in `bench/results`. We wrote these tests ourselves and they are small, so they show how the design behaves. They are not a general accuracy figure.
 
